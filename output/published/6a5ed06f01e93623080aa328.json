@@ -1,0 +1,49 @@
+{
+  "printify_product_id": "6a5ed06f01e93623080aa328",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "fixed",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Kitchen Rules Emblem",
+    "visual_description": "A circular outdoor emblem badge in classic vintage park-service style, thick forest-green outer ring with a mustard rope-twist border. Inside, a warm-brown wooden pickleball paddle crosses a cream pickleball at the center, surrounded by small carved sunburst rays in warm rust radiating outward like an old trailhead sign. Curved along the top inner arc, bold condensed slab-serif cream letters reading 'DINK RESPONSIBLY' sit directly on the forest-green ring, the cream text strongly contrasting the dark green background. At the bottom of the circle, a mustard ribbon banner with warm-brown edges curves upward, holding warm-brown condensed slab-serif letters reading 'KITCHEN RULES' — the deep brown text contrasting cleanly against the mustard ribbon.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "custom pickleball mug",
+      "funny pickleball mug"
+    ],
+    "long_tails": [
+      "pickleball mug personalized",
+      "pickleball mom mug",
+      "pickleball retirement gift",
+      "pickleball coach gift",
+      "pickleball tournament gift"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-07-21T01:52:24.979981Z",
+  "variant_paths": {
+    "Dad": "output/approved/pickleball_20260721T014347492961_retry_approved/variants/Dad.png",
+    "Mom": "output/approved/pickleball_20260721T014347492961_retry_approved/variants/Mom.png",
+    "Grandpa": "output/approved/pickleball_20260721T014347492961_retry_approved/variants/Grandpa.png",
+    "Grandma": "output/approved/pickleball_20260721T014347492961_retry_approved/variants/Grandma.png",
+    "Papa": "output/approved/pickleball_20260721T014347492961_retry_approved/variants/Papa.png",
+    "Uncle": "output/approved/pickleball_20260721T014347492961_retry_approved/variants/Uncle.png"
+  },
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": null,
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a5ed06f01e93623080aa328/33719/6400/dink-responsibly-mug-add-your-name-custom-pickleball-retirement-gift-idea.jpg?camera_label=front",
+    "output/mockups/6a5ed06f01e93623080aa328/mug_07.png",
+    "output/mockups/6a5ed06f01e93623080aa328/mug_09.png"
+  ]
+}

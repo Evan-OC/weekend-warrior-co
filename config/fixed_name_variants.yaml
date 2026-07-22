@@ -1,0 +1,23 @@
+# Popular names to pre-bake into designs (Track A personalization — fixed variants).
+# Track B (Printify overlay) covers everything else — buyer types any name at checkout.
+# This list is for the pre-generation step only; keep it short so we don't explode SKU count.
+#
+# Intentionally short (6, cut down from 19 on 2026-07-10): the relational
+# terms (Dad/Mom/Grandpa/Grandma/Papa/Uncle) cover the overwhelming majority
+# of gift-buyer intent per BLUEPRINT's own emotional-register framing ("this
+# is who my dad is") — specific first names (Mike, Chris, Bob, Tom, ...)
+# each individually cover a much smaller slice of buyers while still costing
+# a full pre-generated SKU apiece. Track B (buyer-typed overlay) already
+# covers every name Track A doesn't bother pre-baking, so cutting this list
+# loses no coverage — it only trims low-yield SKUs.
+common_gift_names:
+  - Dad
+  - Mom
+  - Grandpa
+  - Grandma
+  - Papa
+  - Uncle
+
+# Per-design SKU explosion: 15 variants × ~30 designs × 8 lanes = ~3600 pre-baked SKUs
+# is too many. Track A is opt-in per design — set fixed_variants: true in sport_lanes.yaml
+# only for lanes where it makes sense.

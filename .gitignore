@@ -1,0 +1,34 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+etsy_mug_shop.egg-info/
+
+# Local Claude Code session config — machine-specific, not part of the
+# pipeline itself.
+.claude/
+
+# Bulky generated images (candidates/rejected/approved/mockups) — not
+# needed for pipeline operation, only local review during development.
+# Regenerated fresh every run; excluded to keep the repo lean. The small
+# JSON audit records in output/published/ and output/publish_queue/ ARE
+# tracked (see below) since they're tiny and useful history.
+output/candidates/
+output/rejected/
+output/approved/
+output/mockups/
+
+logs/
+
+# 2026-07-22: state/ used to be entirely gitignored — carved back to just
+# this one file (real OAuth secrets) so state/cadence_state.json and
+# state/etsy_client_state.json CAN be tracked. A cloud routine needs those
+# two (daily publish budget/rotation cursor, weekly Etsy query-cap counter)
+# to persist between runs; this repo is how that persistence works, per
+# the 2026-07-22 cloud-routine migration plan (see HANDOFF.md).
+state/etsy_tokens.json

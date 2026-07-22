@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a6113bc375e888edd0fd9bb",
+  "etsy_url": null,
+  "lane": "golf",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "golf",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Home Course Legend",
+    "visual_description": "A varsity-style shield badge in forest green with a thick cream border, centered on crossed golf clubs behind a golf ball nestled in a stylized grass tuft. The shield's outer top edge curves with bold condensed slab-serif text reading 'HOME COURSE HERO' in cream lettering that strongly contrasts against the forest green shield background. Below the shield hangs a warm rust ribbon banner with mustard-colored condensed sans text reading 'TEE TIME LEGEND', the mustard strongly contrasting the rust banner. Fine halftone screenprint distress texture overlays the whole badge at low opacity for a worn vintage look.",
+    "seo_anchor_keyword": "golf mug handmade"
+  },
+  "keyword_allocation": {
+    "primary": "golf mug handmade",
+    "secondary": [
+      "golf team mug",
+      "golf mug with spoon golf club"
+    ],
+    "long_tails": [
+      "golf mug for women",
+      "golf mug fathers day",
+      "funny golf mug",
+      "golf retirement gift for men",
+      "golf mug for men"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-07-22T19:04:13.681228Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/golf_20260722T130019564405_retry_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a6113bc375e888edd0fd9bb/33719/6400/golf-mug-handmade-home-course-legend-vintage-badge-design.jpg?camera_label=front",
+    "output/mockups/6a6113bc375e888edd0fd9bb/mug_44.png",
+    "output/mockups/6a6113bc375e888edd0fd9bb/mug_45.png",
+    "output/mockups/6a6113bc375e888edd0fd9bb/mug_46.png",
+    "output/mockups/6a6113bc375e888edd0fd9bb/mug_47.png",
+    "output/mockups/6a6113bc375e888edd0fd9bb/mug_07.png"
+  ]
+}

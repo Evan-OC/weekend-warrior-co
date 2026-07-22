@@ -1,0 +1,282 @@
+# Sport lane definitions. Rotation order (top to bottom) is the default cursor sequence.
+# Each lane defines personalization tracks + seed search terms for SEO Agent bootstrap.
+#
+# personalization_probability (2026-07-10): the chance a given day's design
+# for this lane gets personalized at all (Track A/B/C, per fixed_variants/
+# buyer_overlay/dropdowns above) rather than routed to PersonalizationTrack
+# "none" (no name, same $22 list price) — rolled once per lane per design
+# attempt in src/pipeline/orchestrator.py. Values reflect how central a name
+# feels to each lane's gift-buying occasion: boating (0.6) leans hardest into
+# personalization (boat-naming is the whole point), skiing/camping (0.2)
+# lean hardest into "just a cool design," matching BLUEPRINT §7's broader
+# non-personalized-appeal goals.
+
+lanes:
+  pickleball:
+    palette: woodsy
+    personalization:
+      fixed_variants: true
+      buyer_overlay: true
+      dropdowns: []
+      personalization_probability: 0.4
+    season_peak: [spring, summer]
+    seed_search_terms:
+      - "pickleball mug"
+      - "pickleball gift for dad"
+      - "pickleball mom mug"
+      - "personalized pickleball mug"
+      - "pickleball coach gift"
+      - "funny pickleball mug"
+      - "custom pickleball mug"
+      - "pickleball player gift"
+      - "pickleball lover gift"
+      - "dink responsibly mug"
+      - "pickleball retirement gift"
+      - "pickleball tournament gift"
+      - "pickleball team mug"
+      - "pickleball birthday gift"
+      - "pickleball christmas gift"
+
+  golf:
+    palette: woodsy
+    personalization:
+      fixed_variants: true
+      buyer_overlay: true
+      dropdowns:
+        - name: home_course
+          required: false
+      personalization_probability: 0.5
+    season_peak: [spring, summer]
+    seed_search_terms:
+      - "golf mug"
+      - "personalized golf mug"
+      - "golf gift for dad"
+      - "golf mug fathers day"
+      - "funny golf mug"
+      - "custom golf mug"
+      - "golfer gift"
+      - "golf lover gift"
+      - "golf retirement gift"
+      - "golf tournament gift"
+      - "golf coach gift"
+      - "golf team mug"
+      - "golf birthday gift"
+      - "golf christmas gift"
+      - "hole in one gift"
+
+  freshwater_fishing:
+    palette: woodsy
+    personalization:
+      fixed_variants: true
+      buyer_overlay: true
+      dropdowns:
+        - name: fish_species
+          required: true
+          options:
+            - Largemouth Bass
+            - Smallmouth Bass
+            - Rainbow Trout
+            - Brown Trout
+            - Brook Trout
+            - Walleye
+            - Muskie
+            - Crappie
+            - Catfish
+            - Northern Pike
+            - Salmon
+      personalization_probability: 0.3
+    season_peak: [spring, summer, fall]
+    seed_search_terms:
+      - "fishing mug"
+      - "bass fishing mug"
+      - "trout fishing mug"
+      - "fly fishing mug"
+      - "personalized fishing mug"
+      - "fishing gift for dad"
+      - "funny fishing mug"
+      - "custom fishing mug"
+      - "fisherman gift"
+      - "fishing lover gift"
+      - "fishing tournament gift"
+      - "fishing birthday gift"
+      - "fishing christmas gift"
+      - "walleye fishing mug"
+      - "muskie fishing mug"
+
+  saltwater_fishing:
+    palette: nautical
+    personalization:
+      fixed_variants: true
+      buyer_overlay: true
+      dropdowns:
+        - name: fish_species
+          required: true
+          options:
+            - Marlin
+            - Sailfish
+            - Tuna
+            - Mahi
+            - Tarpon
+            - Redfish
+            - Snook
+            - Snapper
+            - Grouper
+            - Wahoo
+      personalization_probability: 0.3
+    season_peak: [spring, summer, fall]
+    seed_search_terms:
+      - "saltwater fishing mug"
+      - "offshore fishing mug"
+      - "deep sea fishing gift"
+      - "marlin mug"
+      - "tarpon mug"
+      - "inshore fishing gift"
+      - "custom saltwater fishing mug"
+      - "offshore fisherman gift"
+      - "fishing captain gift"
+      - "boat fishing mug"
+      - "sport fishing gift"
+      - "redfish fishing mug"
+      - "snook fishing mug"
+      - "mahi mahi fishing mug"
+      - "tuna fishing gift"
+
+  boating:
+    palette: nautical
+    personalization:
+      fixed_variants: false  # boat mugs almost always personalized — skip fixed variants
+      buyer_overlay: true
+      dropdowns:
+        - name: boat_type
+          required: true
+          options:
+            - Center Console
+            - Bay Boat
+            - Cabin Cruiser
+            - Bass Boat
+            - Pontoon
+            - Sailboat
+            - Sport Fisher
+            - Jon Boat
+            - Yacht
+            - Ski Boat
+            - Pilothouse
+            - Trawler
+      personalization_probability: 0.6
+    season_peak: [spring, summer, fall]
+    seed_search_terms:
+      - "boat mug"
+      - "personalized boat mug"
+      - "boat name mug"
+      - "boating gift for dad"
+      - "sailboat mug"
+      - "pontoon mug"
+      - "funny boat mug"
+      - "custom boat mug"
+      - "boat captain gift"
+      - "boat lover gift"
+      - "yacht owner gift"
+      - "boat retirement gift"
+      - "boat birthday gift"
+      - "pontoon boat mug"
+      - "sport fisher mug"
+
+  hunting:
+    palette: woodsy
+    personalization:
+      fixed_variants: true
+      buyer_overlay: true
+      dropdowns:
+        - name: species
+          required: true
+          options:
+            - Whitetail Deer
+            - Elk
+            - Duck
+            - Turkey
+            - Bear
+            - Waterfowl
+            - Pheasant
+            - Bow Hunting
+      personalization_probability: 0.4
+    season_peak: [fall]
+    seed_search_terms:
+      - "hunting mug"
+      - "deer hunting gift"
+      - "personalized hunting mug"
+      - "duck hunting mug"
+      - "bow hunter gift"
+      - "funny hunting mug"
+      - "custom hunting mug"
+      - "hunter gift"
+      - "hunting camp mug"
+      - "hunting lover gift"
+      - "elk hunting mug"
+      - "turkey hunting gift"
+      - "waterfowl hunter mug"
+      - "hunting season gift"
+      - "hunting christmas gift"
+
+  skiing:
+    palette: woodsy
+    personalization:
+      fixed_variants: true
+      buyer_overlay: true
+      dropdowns:
+        - name: mountain
+          required: false
+      personalization_probability: 0.2
+    season_peak: [winter]
+    seed_search_terms:
+      - "skiing mug"
+      - "ski gift"
+      - "personalized ski mug"
+      - "snowboarding mug"
+      - "apres ski mug"
+      - "funny ski mug"
+      - "custom ski mug"
+      - "skier gift"
+      - "ski lover gift"
+      - "mountain lover mug"
+      - "ski resort mug"
+      - "ski instructor gift"
+      - "ski season gift"
+      - "snowboarder gift"
+      - "ski birthday gift"
+
+  camping_hiking:
+    palette: woodsy
+    personalization:
+      fixed_variants: true
+      buyer_overlay: true
+      dropdowns: []
+      personalization_probability: 0.2
+    season_peak: [spring, summer, fall, winter]
+    seed_search_terms:
+      - "camping mug"
+      - "hiking mug"
+      - "outdoor mug"
+      - "adventure mug"
+      - "national park mug"
+      - "funny camping mug"
+      - "custom camping mug"
+      - "hiker gift"
+      - "camper gift"
+      - "national park lover mug"
+      - "backpacking gift"
+      - "trail runner mug"
+      - "mountain hiking mug"
+      - "camping birthday gift"
+      - "outdoor lover gift"
+
+# Rotation cursor cycles through lanes in the order above.
+# One lane max per day (BLUEPRINT §7). With 3/day cadence, each lane cycles ~every 3 days.
+rotation_order:
+  - pickleball
+  - boating
+  - freshwater_fishing
+  - golf
+  - saltwater_fishing
+  - camping_hiking
+  - hunting
+  - skiing

@@ -1,0 +1,54 @@
+{
+  "printify_product_id": "6a56db6e6bc9acb8490b27aa",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "fixed",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Dink Patrol Badge",
+    "visual_description": "A vintage police shield badge in forest green with a warm rust border, centered on a crossed pair of pickleball paddles behind a mustard pickleball riddled with holes. The shield's outer arc curves with the top text 'DINK RESPONSIBLY' rendered in bold cream condensed slab serif letters that strongly contrast against the forest green shield background. Below the crossed paddles, a warm rust ribbon banner sweeps across the lower shield bearing the bottom text 'COURT PATROL' in crisp cream lettering, contrasting sharply against the rust ribbon. Fine halftone screenprint distress texture at 15 percent opacity gives the whole badge a subtle aged, screen-printed look. The badge has a thick cream inner ring separating the shield edge from the central emblem, mimicking a law-enforcement shield's layered rings.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "funny pickleball mug",
+      "pickleball mug personalized"
+    ],
+    "long_tails": [
+      "personalized pickleball mug",
+      "pickleball team mug",
+      "custom pickleball mug",
+      "pickleball mom mug",
+      "pickleball retirement gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Pickleball Player",
+      "style": "Funny",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "'Dink responsibly mug' is the top-scoring, lowest-competition term and fits a witty woodsy pickleball design perfectly, while the secondary and long-tail picks balance strong search volume with personalization and gifting angles that suit custom mug listings.",
+    "degraded": false
+  },
+  "published_at": "2026-07-15T01:00:53.318481Z",
+  "variant_paths": {
+    "Dad": "output/approved/pickleball_20260715T005430565221_retry_approved/variants/Dad.png",
+    "Mom": "output/approved/pickleball_20260715T005430565221_retry_approved/variants/Mom.png",
+    "Grandpa": "output/approved/pickleball_20260715T005430565221_retry_approved/variants/Grandpa.png",
+    "Grandma": "output/approved/pickleball_20260715T005430565221_retry_approved/variants/Grandma.png",
+    "Papa": "output/approved/pickleball_20260715T005430565221_retry_approved/variants/Papa.png",
+    "Uncle": "output/approved/pickleball_20260715T005430565221_retry_approved/variants/Uncle.png"
+  },
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": null,
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a56db6e6bc9acb8490b27aa/33719/6400/dink-responsibly-mug-add-his-name-funny-pickleball-retirement-gift-idea.jpg?camera_label=front"
+  ]
+}

@@ -1,0 +1,60 @@
+# Claude model selection per agent.
+# Defaults optimize for cost — Sonnet 5 everywhere.
+# Upgrade Design Concept to Opus 4.8 if concept quality is weak after week 1.
+# QC Judge stays on Sonnet (called 4× per design — cost sensitive).
+#
+# NOTE: 'temperature' fields are inert on claude-sonnet-5 (only 1.0 accepted).
+# Left in place as documentation of intent. Behavior enforced via prompting
+# per IMPLEMENTATION.md §5.
+
+agents:
+  seo:
+    model: "claude-sonnet-5"
+    temperature: 0.3
+    max_tokens: 4096
+
+  market_research:
+    model: "claude-sonnet-5"
+    temperature: 0.5
+    max_tokens: 4096
+
+  design_concept:
+    model: "claude-sonnet-5"
+    temperature: 0.8            # higher for creative variance
+    # 2048 was too tight: this call asks for 3 FULL candidates (each with a
+    # visual_description, 3 text_elements, and a long ideogram_prompt_string)
+    # in one response — verified live (2026-07-08 stability sprint) that
+    # 2048 truncated mid-JSON partway through just the first candidate.
+    # 4096 matches the other content-heavy agents (seo/market_research/
+    # sales_analyst) below.
+    max_tokens: 4096
+    # If concepts feel derivative after 1 week: switch to "claude-opus-4-8"
+
+  qc_judge:
+    model: "claude-sonnet-5"    # vision-capable, called 4x per design
+    temperature: 0.1            # low for consistent evaluation
+    # 1024 was sized for booleans + short rationales only. After splitting
+    # QC into two calls and adding expected_top_text/expected_bottom_text
+    # verification (reading text off the image and comparing verbatim),
+    # responses run longer per candidate — verified live (2026-07-09 dry run)
+    # that 1024 truncated mid-JSON-string on candidates 2 and 3. 4096 matches
+    # the other content-heavy agents (design_concept/seo/market_research/
+    # sales_analyst) above.
+    max_tokens: 4096
+
+  listing_writer:
+    model: "claude-sonnet-5"
+    temperature: 0.4
+    max_tokens: 2048
+
+  sales_analyst:
+    model: "claude-sonnet-5"
+    temperature: 0.3
+    max_tokens: 4096
+
+# Global retry policy for all Claude API calls.
+retry:
+  max_attempts: 3
+  backoff_base_seconds: 2.0
+  backoff_factor: 2.0
+  retry_on_status: [429, 500, 502, 503, 504]

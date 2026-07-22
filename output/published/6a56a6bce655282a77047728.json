@@ -1,0 +1,47 @@
+{
+  "printify_product_id": "6a56a6bce655282a77047728",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Paddle Patrol Shield",
+    "visual_description": "A varsity shield badge in forest green with a cream border, crossed pickleball paddles behind a mustard pickleball at center, forming an X below the top arc. The shield has a scalloped warm-rust edge with subtle halftone distress texture throughout. Curving along the top arc of the shield is the phrase 'DINK RESPONSIBLY' rendered in bold retro condensed slab serif cream lettering that strongly contrasts against the forest-green shield background. Below the crossed paddles, a warm-rust ribbon banner unfurls across the lower portion of the shield with the phrase 'PADDLE PATROL' in cream condensed sans lettering, contrasting sharply against the rust banner. Small mustard stars flank the shield sides. Overall composition is symmetrical, bold, and screenprint-style vintage with no blank or reserved space anywhere.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "pickleball team mug",
+      "funny pickleball mug"
+    ],
+    "long_tails": [
+      "custom pickleball mug",
+      "personalized pickleball mug",
+      "pickleball mom mug",
+      "pickleball retirement gift",
+      "pickleball tournament gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Pickleball Player",
+      "style": "Funny",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "Dink responsibly mug leads with a low-competition, high-rank funny angle that fits a woodsy palette well, while team and funny pickleball mug broaden reach with strong autocomplete rank and manageable competition. Long tails target personalization and niche gifting occasions (mom, retirement, tournament) where results counts are lower and buyer intent is high.",
+    "degraded": false
+  },
+  "published_at": "2026-07-14T21:14:43.218985Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/pickleball_20260714T210728664855_retry_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a56a6bce655282a77047728/33719/6400/dink-responsibly-mug-paddle-patrol-shield-pickleball-team-retirement-gift-idea.jpg?camera_label=front"
+  ]
+}

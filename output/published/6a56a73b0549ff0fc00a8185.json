@@ -1,0 +1,54 @@
+{
+  "printify_product_id": "6a56a73b0549ff0fc00a8185",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "fixed",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Paddle & Star Sentinel",
+    "visual_description": "A five-pointed star-shaped crest badge in forest green with a warm-brown rope-textured border, halftone screenprint distress overlay at low opacity. At the crest's center, two crossed pickleball paddles overlap a single pickleball, rendered in mustard and cream with subtle vintage engraving linework. Curving along the top point of the star crest, condensed slab-serif text reads 'DINK RESPONSIBLY' in cream letters that pop hard against the forest-green star surface. Beneath the crossed paddles, a warm-rust ribbon banner stretches horizontally across the lower third of the star, bearing bottom-arc text 'PADDLE PATROL' in cream letters that contrast sharply against the rust banner. Cream dot accents mark the star's five outer points like sentinel studs. No blank space is left anywhere on the badge; the entire star crest is a finished, self-contained illustration.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "funny pickleball mug",
+      "pickleball mug"
+    ],
+    "long_tails": [
+      "custom pickleball mug",
+      "personalized pickleball mug",
+      "pickleball team mug",
+      "pickleball mom mug",
+      "pickleball lover gift"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Pickleball Player",
+      "style": "Funny",
+      "primary_color": "green",
+      "secondary_color": "brown",
+      "personalization_type": "Name"
+    },
+    "rationale": "The low-competition, high-rank 'dink responsibly mug' leads as primary since it's a distinctive pickleball pun with only 98 results, backed by funny and general pickleball mug terms for reach, plus personalization and niche gift long-tails to capture custom and family-specific searches.",
+    "degraded": false
+  },
+  "published_at": "2026-07-14T21:16:45.251836Z",
+  "variant_paths": {
+    "Dad": "output/approved/pickleball_20260714T211411377490_approved/variants/Dad.png",
+    "Mom": "output/approved/pickleball_20260714T211411377490_approved/variants/Mom.png",
+    "Grandpa": "output/approved/pickleball_20260714T211411377490_approved/variants/Grandpa.png",
+    "Grandma": "output/approved/pickleball_20260714T211411377490_approved/variants/Grandma.png",
+    "Papa": "output/approved/pickleball_20260714T211411377490_approved/variants/Papa.png",
+    "Uncle": "output/approved/pickleball_20260714T211411377490_approved/variants/Uncle.png"
+  },
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": null,
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a56a73b0549ff0fc00a8185/33719/6400/dink-responsibly-mug-add-your-name-funny-pickleball-player-gift.jpg?camera_label=front"
+  ]
+}

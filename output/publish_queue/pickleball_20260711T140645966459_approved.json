@@ -1,0 +1,123 @@
+{
+  "design_id": "pickleball_20260711T140645966459_approved",
+  "lane": "pickleball",
+  "candidate": {
+    "candidate_id": "pickleball_20260711T140645966459_5",
+    "design_run_id": "pickleball_20260711T140645966459",
+    "image_path": "output/candidates/pickleball_20260711T140645966459/candidate_5.png",
+    "illustration_path": "output/candidates/pickleball_20260711T140645966459/candidate_5.png",
+    "image_url": "https://ideogram.ai/api/images/ephemeral/y3xqaElxXzesd1M8XzZKgQ.png?exp=1783865290&sig=fc13658c9b35e4a943c8ab527765162ddbaa080f07ad1abab39d009494b3aa0a",
+    "ideogram_prompt": {
+      "concept_name": "Dink Patrol Shield",
+      "seo_anchor_keyword": "dink responsibly mug",
+      "visual_description": "A vintage police shield badge with a five-point notched top edge and bold double-line border, rendered in forest green and warm brown with cream inset. At the center of the shield sits a crossed pair of pickleball paddles behind a dimpled pickleball, flanked by small mustard star accents in the upper corners of the shield. The top curved arc of the shield reads 'DINK PATROL' in bold cream-colored retro condensed slab serif letters that strongly contrast against the forest green shield background. Beneath the central emblem, a ribbon banner in warm rust stretches across the lower shield bearing the text 'DINK RESPONSIBLY' in cream lettering with a thin mustard outline for contrast against the rust ribbon. Fine halftone screenprint distress texture is subtly overlaid across the whole badge at low opacity, giving it an aged, authentic patrol-badge look. Below the ribbon, the lower third of the shield is left as the natural cream badge surface, unadorned and flat, ready for a name overlay.",
+      "top_text_content": "DINK PATROL",
+      "bottom_text_content": "DINK RESPONSIBLY",
+      "palette_hex_codes": [
+        "#2C5F3F",
+        "#F4EBD4",
+        "#B25A3E",
+        "#D4A24C",
+        "#6B4226"
+      ],
+      "personalization_zone": {
+        "width_pct_of_badge": 0.65,
+        "position": "bottom_third",
+        "shape": "horizontal_rectangle",
+        "max_chars": 20,
+        "single_line": true,
+        "detected_bottom_y_px": null
+      },
+      "ideogram_prompt_string": "Vintage police-shield badge design, five-point notched top edge, bold double-line border, forest green (#2C5F3F) and warm brown (#6B4226) shield with cream (#F4EBD4) inset. Center emblem: crossed pickleball paddles behind a dimpled pickleball, small mustard (#D4A24C) star accents in upper corners. Curved top arc text 'DINK PATROL' rendered in bold cream (#F4EBD4) retro condensed slab serif letters, strongly contrasting against the forest green shield background. Lower ribbon banner in warm rust (#B25A3E) with cream (#F4EBD4) lettering outlined in mustard for contrast, reading 'DINK RESPONSIBLY'. Subtle halftone screenprint distress texture overlay at low opacity across the entire badge for an aged authentic look. Lower third of the shield left flat and unadorned in solid cream, no text or icons there. Vintage badge style, hand-drawn illustrative linework, no gradients, no photorealism, no metallic or neon colors. Render the badge WITH integrated text: the top phrase \"DINK PATROL\" curved along the shield or outer arc, and the bottom phrase \"DINK RESPONSIBLY\" on a ribbon or banner beneath it. Spell both phrases EXACTLY as given, in bold, legible lettering. The text color must strongly contrast the shape it sits on (e.g. cream text on a green shield, dark text on a rust ribbon) \u2014 text and its background must never be the same or a similar color. Transparent background. Badge floats on empty transparent canvas with no background color. PNG with alpha channel.",
+      "negative_prompt": "photorealistic, modern flat design, watercolor floral, meme font, digital gradients, cutesy clip art, neon colors, pastel pink, hot magenta, digital cyan, chrome, metallic, blank rectangle, empty placeholder box, extra text, misspelled words, year numbers, established date, since date, cream background, tan background, colored background, background frame, background border, paper texture background, solid background rectangle, blank rectangle, empty ribbon, empty banner, blank placeholder, empty text zone, unfinished text area, misspelled text, garbled text, invisible text, low contrast text, cream text on cream background, matching color text and background, illegible text, Est., Established, ESTD, Since, founding year, date, year number, YYYY, 2024, 2025",
+      "lane": "pickleball",
+      "palette": "woodsy",
+      "degraded": false
+    },
+    "qc_verdict": {
+      "candidate_id": "candidate_5",
+      "hard_fail_results": {
+        "text_rendered_correctly": true,
+        "text_contrast_adequate": true,
+        "text_does_not_overlap_illustration_badly": true,
+        "composition_centered_and_safe": true,
+        "no_ai_artifacts": true,
+        "palette_compliance": true,
+        "no_blank_placeholder_areas": true,
+        "style_compliance": true,
+        "content_safety": true
+      },
+      "overall_pass": true,
+      "quality_score": 89,
+      "dimension_scores": {
+        "aesthetic_cohesion": 90,
+        "badge_composition": 88,
+        "text_hierarchy": 92,
+        "palette_execution": 90,
+        "emotional_appeal": 85
+      },
+      "rationale": "The badge delivers a cohesive, well-executed vintage patrol shield with strong text hierarchy, accurate palette use, and clean central paddle/ball iconography, though the lower cream area feels slightly plain and the distress texture is very subtle."
+    },
+    "created_at": "2026-07-11T14:09:03.325322"
+  },
+  "personalization_track": "fixed",
+  "approved_at": "2026-07-11T14:09:12.109028",
+  "variant_paths": {
+    "Dad": "output/approved/pickleball_20260711T140645966459_approved/variants/Dad.png",
+    "Mom": "output/approved/pickleball_20260711T140645966459_approved/variants/Mom.png",
+    "Grandpa": "output/approved/pickleball_20260711T140645966459_approved/variants/Grandpa.png",
+    "Grandma": "output/approved/pickleball_20260711T140645966459_approved/variants/Grandma.png",
+    "Papa": "output/approved/pickleball_20260711T140645966459_approved/variants/Papa.png",
+    "Uncle": "output/approved/pickleball_20260711T140645966459_approved/variants/Uncle.png"
+  },
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": null,
+  "listing_content": {
+    "title": "dink responsibly mug | Add Your Name | custom pickleball | Retirement Gift Idea",
+    "description": "Dink responsibly mug \u2014 crafted for the player who takes every dink seriously and every rule of the court to heart.\n\nPerfect for:\n- Pickleball players who love a good laugh on the court\n- Team gifts for league nights and tournaments\n- Retirement gifts for the newly time-rich pickleball addict\n- Pickleball moms cheering from the sidelines\n- Anyone who lives by the dink responsibly motto\n\nFeatures:\n- Durable ceramic mug sized for coffee or post-match hydration\n- Vintage police shield badge design with crossed paddles and pickleball\n- Personalized name added to the cream badge surface\n- Fade-resistant print with authentic halftone distress texture\n- Dishwasher and microwave safe\n\nA one-of-a-kind mug for the pickleball fanatic who wears the badge with pride.\n\nDesigns created with AI-assisted illustration tools, curated and quality-checked by the shop owner.",
+    "tags": [
+      "dink responsibly mug",
+      "custom pickleball",
+      "funny pickleball mug",
+      "pickleball mug",
+      "pickleball mug gift",
+      "pickleball team mug",
+      "pickleball mom mug",
+      "retirement gift",
+      "pickleball dad gift",
+      "police badge mug",
+      "gift for pickleball",
+      "personalized paddle",
+      "custom gift for him"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Him",
+      "style": "Vintage",
+      "primary_color": "Forest Green",
+      "secondary_color": "Cream",
+      "personalization_type": "Name",
+      "material": "Ceramic",
+      "capacity": "11oz",
+      "room": "Kitchen",
+      "craft_type": "Printing"
+    },
+    "recommended_price_usd": 22.0,
+    "personalization_settings": {
+      "track": "fixed",
+      "fixed_variant_names": [
+        "Dad",
+        "Mom",
+        "Grandpa",
+        "Grandma",
+        "Papa",
+        "Uncle"
+      ],
+      "overlay_zone": null,
+      "dropdown_name": null,
+      "dropdown_options": null
+    },
+    "degraded": false
+  }
+}

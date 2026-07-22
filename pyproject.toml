@@ -1,0 +1,79 @@
+[project]
+name = "etsy-mug-shop"
+version = "0.1.0"
+description = "Automated Etsy POD mug shop pipeline — vintage-badge outdoor-hobby mugs, Ideogram + Printify, orchestrated by Claude Code on Mac."
+requires-python = ">=3.9"
+readme = "README.md"
+
+dependencies = [
+    "anthropic>=0.40.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.6.0",
+    "pyyaml>=6.0.1",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "selectolax>=0.3.20",
+    "pillow>=10.2.0",
+    "python-dotenv>=1.0.0",
+    "rembg>=2.0.61",
+    "onnxruntime>=1.19.2",
+    "pytesseract>=0.3.10",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-mock>=3.12.0",
+    "ruff>=0.4.0",
+    "mypy>=1.9.0",
+    "types-PyYAML",
+]
+
+[project.scripts]
+pipeline = "src.cli:app"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+ignore = ["E501"]  # let long strings exist (prompts are long)
+
+[[tool.mypy.overrides]]
+# rembg ships no py.typed marker / type stubs (no types-rembg package exists
+# either) — same "declare the gap, don't fight it" approach as types-PyYAML
+# above for a package that does have stubs.
+module = ["rembg", "rembg.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# pytesseract ships no py.typed marker / stubs either (no types-pytesseract
+# package exists) — same gap as rembg above.
+module = ["pytesseract", "pytesseract.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+# Stability sprint 2 (2026-07-08): the `live` marker's own docstring below
+# says these tests are "not part of the default suite gate," but nothing
+# previously enforced that — a plain `pytest` run executed every live-marked
+# test (and, worse, one live-hitting test that had only a skipif, no marker
+# at all) whenever real API keys were present in .env, silently spending
+# real money on every default test run. This addopts line is what actually
+# makes `-m live` opt-in instead of opt-out.
+addopts = "-m 'not live'"
+markers = [
+    "live: hits the real Claude/Printify API — needs a real API key, costs money. Run explicitly with `pytest -m live`; not part of the default suite gate (each such test self-skips cleanly when its required env var isn't set).",
+]

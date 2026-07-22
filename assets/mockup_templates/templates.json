@@ -1,0 +1,200 @@
+{
+  "templates": [
+    {
+      "label": "mug_07",
+      "background_image": "mug_07.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        1098.0,
+        730.0,
+        1525.0,
+        1279.0
+      ],
+      "warp_style": "warpCylinder",
+      "theta_max": 0.5723
+    },
+    {
+      "label": "mug_09",
+      "background_image": "mug_09.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        704.7339279841124,
+        562.8947786116734,
+        1368.2660720158876,
+        1277.1052213883265
+      ],
+      "warp_style": "warpNone",
+      "theta_max": 0.0
+    },
+    {
+      "label": "mug_22",
+      "background_image": "mug_22.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        834.0,
+        492.0,
+        1382.0,
+        1162.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.293
+    },
+    {
+      "label": "mug_26",
+      "background_image": "mug_26.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        676.0,
+        440.0,
+        1414.0,
+        1334.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.1752
+    },
+    {
+      "label": "mug_28",
+      "background_image": "mug_28.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        788.0,
+        746.0,
+        1330.0,
+        1359.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.316
+    },
+    {
+      "label": "mug_39",
+      "background_image": "mug_39.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        800.0,
+        619.0,
+        1348.0,
+        1287.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.2792
+    },
+    {
+      "label": "mug_40",
+      "background_image": "mug_40.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        676.0,
+        611.0,
+        1138.0,
+        1146.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.1663
+    },
+    {
+      "label": "mug_41",
+      "background_image": "mug_41.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        843.9999999999998,
+        666.0,
+        1390.0,
+        1302.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.1761
+    },
+    {
+      "label": "mug_42",
+      "background_image": "mug_42.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        687.9999999999998,
+        557.0,
+        1273.0,
+        1184.0
+      ],
+      "warp_style": "warpNone",
+      "theta_max": 0.0
+    },
+    {
+      "label": "mug_43",
+      "background_image": "mug_43.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        855.9999999999999,
+        646.0,
+        1354.0,
+        1227.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.3078
+    },
+    {
+      "label": "mug_44",
+      "background_image": "mug_44.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        696.9999999999999,
+        713.0,
+        1212.0,
+        1264.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.0163
+    },
+    {
+      "label": "mug_45",
+      "background_image": "mug_45.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        735.9999999999999,
+        548.0,
+        1294.0,
+        1178.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.2024
+    },
+    {
+      "label": "mug_46",
+      "background_image": "mug_46.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        747.9999999999999,
+        505.0,
+        1270.0,
+        1144.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.2711
+    },
+    {
+      "label": "mug_47",
+      "background_image": "mug_47.png",
+      "canvas_width": 2000,
+      "canvas_height": 1600,
+      "quad": [
+        792.0,
+        634.0,
+        1260.0,
+        1191.0
+      ],
+      "warp_style": "warpCustom",
+      "theta_max": 0.2126
+    }
+  ]
+}

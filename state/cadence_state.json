@@ -1,0 +1,21 @@
+{
+  "last_daily_run": "2026-07-22T13:00:19.562944Z",
+  "published_today": 1,
+  "lane_rotation_cursor": 4,
+  "fallback_mode": false,
+  "fallback_reason": null,
+  "last_weekly_run": null,
+  "archetype_cursors": {
+    "pickleball": 1,
+    "boating": 4,
+    "freshwater_fishing": 2,
+    "golf": 2
+  },
+  "lanes_published_today": [
+    "golf"
+  ],
+  "qc_retry_count_today": {
+    "golf": 1
+  },
+  "mockup_template_cursor": 1
+}

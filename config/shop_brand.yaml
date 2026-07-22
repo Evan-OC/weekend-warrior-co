@@ -1,0 +1,107 @@
+# Shop brand configuration — single source of truth for visual + voice rules.
+# Referenced by Design Concept Agent, QC Judge, and Listing Writer.
+
+shop_name: "TBD"  # see BLUEPRINT.md §1 candidates
+
+positioning: >
+  Vintage-badge ceramic mugs for people obsessed with their outdoor hobby.
+  The gift for the guy (or gal) who won't shut up about pickleball, their
+  bass boat, or their tree stand.
+
+voice:
+  tone: "prideful identity-marker"
+  emotional_register: "This is who I am / who my dad is / who I'm buying this for"
+  banned_registers:
+    - sarcastic
+    - negging
+    - crude
+    - aggressive
+    - meme-humor
+  approved_phrasings:
+    - "Certified ___"
+    - "Home Court"
+    - "[Name]'s ___"
+    - "___ Legends"
+    - "Task Force"
+  # 2026-07-11: a fixed founding year is meaningless clutter on a shop
+  # selling to many buyers over time — never appears on any output. See
+  # src/agents/design_concept.py's NO_YEAR_REFERENCES_RULE (system prompt),
+  # _contains_banned_year_reference() (programmatic post-hoc rejection), and
+  # NEGATIVE_YEAR_TERMS (Ideogram negative prompt) for the enforcement layers.
+  banned_phrasings:
+    - "Est."
+    - "Established"
+    - "EST."
+    - "ESTD"
+    - "Since"
+    - 'year references (e.g. "2024", "Est. 2024", "Since 1985", etc.)'
+
+visual:
+  style: vintage_badge
+  badge_variants:
+    - circular_outdoor_emblem  # renamed 2026-07-09 from national_park_circular — see design_concept.py's ARCHETYPES
+    - varsity_shield_with_banner
+    - nautical_emblem
+    - star_shaped_crest  # renamed 2026-07-09 from ranger_badge — see design_concept.py's ARCHETYPES
+    - vintage_sports_crest
+  distress_texture:
+    enabled: true
+    opacity: 0.15
+    type: halftone_screenprint
+  banned_styles:
+    - photorealistic
+    - modern_flat
+    - watercolor_floral
+    - meme_font
+    - digital_gradients
+    - cutesy_clip_art
+
+palettes:
+  woodsy:
+    forest_green: "#2C5F3F"
+    cream: "#F4EBD4"
+    warm_rust: "#B25A3E"
+    mustard: "#D4A24C"
+    warm_brown: "#6B4226"
+    used_for: [pickleball, golf, freshwater_fishing, hunting, skiing, camping_hiking]
+  nautical:
+    navy: "#1D3557"
+    weathered_white: "#F1E7D0"
+    rust: "#B25A3E"
+    rope_tan: "#C9A96E"
+    deep_teal: "#2A6F73"
+    used_for: [saltwater_fishing, boating]
+
+bridge_colors: [cream, rust]  # appear in both palettes for shop cohesion
+
+banned_colors:
+  - neon
+  - pastel_pink
+  - hot_magenta
+  - digital_cyan
+  - chrome
+  - metallic
+
+typography:
+  decorative:
+    role: "curved arcs, top/bottom of badge; static, baked into design"
+    style_families: [retro_condensed_slab_serif, vintage_condensed_sans]
+    reference_faces: [Trade Gothic, Alfa Slab One, Playfair, Bebas Neue]
+  personalization_zone:
+    role: "flat name banner; Printify overlay target"
+    style_family: condensed_sans
+    max_chars: 20
+    single_line: true
+
+composition:
+  badge_area_pct_of_mug_print_area: 0.70
+  safe_margin_pct: 0.15
+  personalization_zone:
+    width_pct_of_badge: 0.65
+    position: bottom_third
+    shape: horizontal_rectangle
+    must_be_flat: true  # curved overlays not supported by Printify
+
+etsy_ai_disclosure_line: >
+  Designs created with AI-assisted illustration tools, curated and quality-checked
+  by the shop owner.

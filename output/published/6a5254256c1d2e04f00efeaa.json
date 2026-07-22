@@ -1,0 +1,51 @@
+{
+  "printify_product_id": "6a5254256c1d2e04f00efeaa",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "fixed",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Crest of the Dink",
+    "visual_description": "A heraldic shield-shaped crest divided into quarters, centered on crossed pickleball paddles behind a pickleball rendered like a heraldic orb, flanked by two laurel branches. The shield is outlined in thick warm-brown, filled with forest-green and cream quarters, with mustard rivet-like studs along the shield edge for a vintage medallion feel. Above the shield, the phrase 'DINK RESPONSIBLY' curves along the top arc in bold cream retro condensed slab serif letters that sit directly on a forest-green ribbon band, giving strong contrast. Below the shield, a ribbon banner in warm-rust curves along the bottom holding the phrase 'PADDLE PROUD' in cream vintage condensed sans letters, again strongly contrasting against the rust banner. Fine halftone screenprint distress texture overlays the whole badge at low opacity for an aged, screen-printed look. The lower third of the badge beneath the ribbon is left as clean open cream space with no text or texture drawn there, reserved for later personalization.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "funny pickleball mug",
+      "pickleball mug personalized"
+    ],
+    "long_tails": [
+      "custom pickleball mug",
+      "personalized pickleball mug",
+      "pickleball mom mug",
+      "pickleball retirement gift",
+      "pickleball coach gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Pickleball Player",
+      "style": "Funny",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "'Dink responsibly mug' has the strongest blend of top autocomplete rank and low competition, making it ideal for a woodsy-palette pickleball design, while 'funny pickleball mug' and personalized variants capture broader complementary search volume; long tails target personalization and niche gifting occasions with lower competition for easier ranking.",
+    "degraded": false
+  },
+  "published_at": "2026-07-11T14:33:11.898532Z",
+  "variant_paths": {
+    "Dad": "output/approved/pickleball_20260711T143059231783_approved/variants/Dad.png",
+    "Mom": "output/approved/pickleball_20260711T143059231783_approved/variants/Mom.png",
+    "Grandpa": "output/approved/pickleball_20260711T143059231783_approved/variants/Grandpa.png",
+    "Grandma": "output/approved/pickleball_20260711T143059231783_approved/variants/Grandma.png",
+    "Papa": "output/approved/pickleball_20260711T143059231783_approved/variants/Papa.png",
+    "Uncle": "output/approved/pickleball_20260711T143059231783_approved/variants/Uncle.png"
+  },
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": null
+}
