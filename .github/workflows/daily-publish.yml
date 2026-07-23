@@ -1,14 +1,14 @@
 name: Daily Publish
 
-# Fires at both 01:00 and 02:00 UTC to cover 9pm EDT (UTC-4, summer) and 9pm
+# Fires at both 13:00 and 14:00 UTC to cover 9am EDT (UTC-4, summer) and 9am
 # EST (UTC-5, winter) without needing manual DST adjustment twice a year —
 # the check-time job below checks the real US-Eastern local hour and only
-# lets the publish job proceed when it's actually 9pm there, so exactly one
+# lets the publish job proceed when it's actually 9am there, so exactly one
 # of these two triggers per day ever does real work.
 on:
   schedule:
-    - cron: "0 1 * * *"
-    - cron: "0 2 * * *"
+    - cron: "0 13 * * *"
+    - cron: "0 14 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -29,11 +29,11 @@ jobs:
       - id: check
         run: |
           hour=$(TZ="America/New_York" date +%H)
-          if [ "$hour" = "21" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$hour" = "09" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "proceed=true" >> "$GITHUB_OUTPUT"
           else
             echo "proceed=false" >> "$GITHUB_OUTPUT"
-            echo "US-Eastern hour is $hour, not 21 (9pm) — skipping (this is the DST-duplicate cron trigger)."
+            echo "US-Eastern hour is $hour, not 09 (9am) — skipping (this is the DST-duplicate cron trigger)."
           fi
 
   publish:
