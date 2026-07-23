@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a624bb55757e2aaba0c86c8",
+  "etsy_url": null,
+  "lane": "boating",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "boating",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Anchor & Pontoon Legends Shield",
+    "visual_description": "A classic seven-point vintage police shield in weathered-white with a thick navy border, distress halftone texture throughout. At the shield's core is a large crossed anchor and pontoon boat steering wheel emblem in rust, layered over a deep teal wave band. The top arc of the shield reads 'LAKE LEGENDS' in bold navy condensed slab serif letters, strongly contrasting the pale weathered-white background. A lower banner ribbon in navy sweeps beneath the emblem with 'PONTOON CREW' lettered in weathered-white condensed sans, popping brightly against the dark navy ribbon. Rope-tan rivets decorate the shield's outer points for authentic badge detailing. Below the ribbon, a flat, texture-free weathered-white rectangle is left open for later personalization.",
+    "seo_anchor_keyword": "pontoon boat mug"
+  },
+  "keyword_allocation": {
+    "primary": "pontoon boat mug",
+    "secondary": [
+      "boat name mug",
+      "custom boat mug"
+    ],
+    "long_tails": [
+      "personalized boat mug",
+      "funny boat mug",
+      "boat retirement gift",
+      "yacht owner gift",
+      "boating gift for dad"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-07-23T17:15:35.527206Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/boating_20260723T170438462104_retry_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a624bb55757e2aaba0c86c8/33719/6400/pontoon-boat-boating-mug-anchor-pontoon-legends-shield-vintage-badge-design.jpg?camera_label=front",
+    "output/mockups/6a624bb55757e2aaba0c86c8/mug_22.png",
+    "output/mockups/6a624bb55757e2aaba0c86c8/mug_26.png",
+    "output/mockups/6a624bb55757e2aaba0c86c8/mug_28.png",
+    "output/mockups/6a624bb55757e2aaba0c86c8/mug_39.png",
+    "output/mockups/6a624bb55757e2aaba0c86c8/mug_40.png"
+  ]
+}

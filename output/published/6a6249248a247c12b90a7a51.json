@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a6249248a247c12b90a7a51",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Sip & Serve Varsity Shield",
+    "visual_description": "A bold varsity-style shield badge outlined in warm rust with a mustard trim, flanked by two simple laurel branches in forest green. At the shield's center sits a rustic warm-brown mug brimming with cream-colored foam shaped like tiny pickleball dimples, with two crossed pickleball paddles in mustard and forest green tucked behind the mug. A sunburst of thin cream rays radiates from the shield's center background. Curved along the top arc of the shield, bold condensed slab-serif letters read 'DINK RESPONSIBLY' in cream, strongly contrasting against the forest-green shield background. Below the mug, a warm-rust ribbon banner sweeps across the lower third of the badge with mustard condensed-sans lettering reading 'SIP & SERVE', the mustard text popping clearly against the rust ribbon. Fine halftone screenprint distress texture is layered subtly over the whole badge at low opacity for a worn vintage look.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "pickleball team mug",
+      "custom pickleball mug"
+    ],
+    "long_tails": [
+      "personalized pickleball mug",
+      "pickleball mom mug",
+      "pickleball mug personalized",
+      "funny pickleball mug",
+      "pickleball tournament gift"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-07-23T17:04:38.461663Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/pickleball_20260723T165808738129_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a6249248a247c12b90a7a51/33719/6400/dink-responsibly-pickleball-mug-sip-serve-varsity-shield-retro-badge-design.jpg?camera_label=front",
+    "output/mockups/6a6249248a247c12b90a7a51/mug_45.png",
+    "output/mockups/6a6249248a247c12b90a7a51/mug_46.png",
+    "output/mockups/6a6249248a247c12b90a7a51/mug_47.png",
+    "output/mockups/6a6249248a247c12b90a7a51/mug_07.png",
+    "output/mockups/6a6249248a247c12b90a7a51/mug_09.png"
+  ]
+}
