@@ -1,0 +1,111 @@
+name: Daily Publish
+
+# Fires at both 01:00 and 02:00 UTC to cover 9pm EDT (UTC-4, summer) and 9pm
+# EST (UTC-5, winter) without needing manual DST adjustment twice a year —
+# the check-time job below checks the real US-Eastern local hour and only
+# lets the publish job proceed when it's actually 9pm there, so exactly one
+# of these two triggers per day ever does real work.
+on:
+  schedule:
+    - cron: "0 1 * * *"
+    - cron: "0 2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# Never run two publishes concurrently — a manual test run and a scheduled
+# one landing close together should queue, not race on state/cadence_state.json.
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+jobs:
+  check-time:
+    runs-on: ubuntu-latest
+    outputs:
+      proceed: ${{ steps.check.outputs.proceed }}
+    steps:
+      - id: check
+        run: |
+          hour=$(TZ="America/New_York" date +%H)
+          if [ "$hour" = "21" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            echo "US-Eastern hour is $hour, not 21 (9pm) — skipping (this is the DST-duplicate cron trigger)."
+          fi
+
+  publish:
+    needs: check-time
+    if: needs.check-time.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # pytesseract shells out to a real tesseract binary — not pip-installable.
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+
+      # rembg downloads a ~176MB background-removal model on first use;
+      # caching it (keyed on pyproject.toml so a dependency bump busts the
+      # cache) avoids re-downloading it on every single daily run.
+      - name: Cache rembg model + pip
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.u2net
+            ~/.cache/pip
+          key: ${{ runner.os }}-rembg-pip-${{ hashFiles('pyproject.toml') }}
+
+      - name: Install Python dependencies
+        run: pip install -e .
+
+      - name: Run daily pipeline
+        env:
+          # Real secrets — configured via `gh secret set` (GitHub Settings →
+          # Secrets and variables → Actions), never committed to this repo.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IDEOGRAM_API_KEY: ${{ secrets.IDEOGRAM_API_KEY }}
+          PRINTIFY_API_KEY: ${{ secrets.PRINTIFY_API_KEY }}
+          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+          ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
+          ETSY_SHARED_SECRET: ${{ secrets.ETSY_SHARED_SECRET }}
+          # Plain config, not sensitive — matches config/.env.template's
+          # defaults. Edit here (not in GitHub Secrets) if these ever change.
+          PRINTIFY_BLUEPRINT_ID: "68"
+          PRINTIFY_PROVIDER_ID: "1"
+          SHOP_NAME: "ShopWeekendWarriorCo"
+          PRICE_FIXED_VARIANT_USD: "22"
+          PRICE_BUYER_PERSONALIZED_USD: "24"
+          PRICE_DROPDOWN_PERSONALIZED_USD: "26"
+          SHOP_WIDE_DISCOUNT_PCT: "20"
+          WEEKLY_QUERY_CAP: "500"
+          LOG_LEVEL: "INFO"
+          DRY_RUN_MODE: "false"
+        run: python -m src.cli daily
+
+      # Runs even if the pipeline step above fails/exits non-zero (a lane
+      # hitting skipped_error still advances the rotation cursor and updates
+      # qc_retry_count_today — that partial progress must not be lost).
+      # GitHub's own "email on failed scheduled workflow" behavior is the
+      # failure-notification equivalent of the local setup's macOS banner.
+      - name: Commit updated state back to the repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add state/cadence_state.json state/etsy_client_state.json state/etsy_tokens.json output/published/ output/publish_queue/
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "Automated state update from daily publish run"
+            git pull --rebase origin main
+            git push
+          fi

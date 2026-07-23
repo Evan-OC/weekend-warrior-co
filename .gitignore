@@ -25,10 +25,14 @@ output/mockups/
 
 logs/
 
-# 2026-07-22: state/ used to be entirely gitignored — carved back to just
-# this one file (real OAuth secrets) so state/cadence_state.json and
-# state/etsy_client_state.json CAN be tracked. A cloud routine needs those
-# two (daily publish budget/rotation cursor, weekly Etsy query-cap counter)
-# to persist between runs; this repo is how that persistence works, per
-# the 2026-07-22 cloud-routine migration plan (see HANDOFF.md).
-state/etsy_tokens.json
+# 2026-07-22: state/ used to be entirely gitignored — carved back so
+# state/cadence_state.json and state/etsy_client_state.json CAN be tracked.
+# A cloud routine needs those two (daily publish budget/rotation cursor,
+# weekly Etsy query-cap counter) to persist between runs.
+#
+# 2026-07-23: state/etsy_tokens.json is now ALSO tracked (deliberately, not
+# an oversight) — Evan chose the "commit refreshed OAuth tokens back to the
+# repo" approach for the GitHub Actions migration over maintaining a
+# separate secrets-updating flow. This means live Etsy OAuth credentials
+# live in git history from this point on. Known and accepted tradeoff, not
+# a mistake — see HANDOFF.md's "What changed 2026-07-23" for the reasoning.
