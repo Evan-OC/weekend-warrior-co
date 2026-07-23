@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a6211e2ade15e22ae08dac9",
+  "etsy_url": null,
+  "lane": "camping_hiking",
+  "personalization_track": "fixed",
+  "design_brief": {
+    "lane": "camping_hiking",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Camp Kitchen Crest",
+    "visual_description": "A varsity shield badge in forest green with a bold warm-rust border, centered on a mustard enamel-mug-and-crossed-wooden-spoon emblem flanked by small pine tree silhouettes. The shield's upper curved arc bears the text 'TRAIL COOK CREW' in cream condensed slab serif letters that strongly contrast the forest-green shield background. Below the central emblem, a warm-brown ribbon banner sweeps across the shield's lower point bearing the text 'CAMP KITCHEN CLUB' in mustard condensed sans letters that strongly contrast the dark ribbon. Halftone screenprint distress texture at low opacity gives the whole badge a vintage, hand-pressed look.",
+    "seo_anchor_keyword": "camping mug cookie cutter"
+  },
+  "keyword_allocation": {
+    "primary": "camping mug cookie cutter",
+    "secondary": [
+      "camping mugs bulk",
+      "custom camping mugs with logo"
+    ],
+    "long_tails": [
+      "custom camping mug with lid",
+      "national park lover mug",
+      "mountain hiking mug",
+      "camper gifts for girls",
+      "camping mug dog"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-07-23T13:08:38.671999Z",
+  "variant_paths": {
+    "Dad": "output/approved/camping_hiking_20260723T130007539966_retry_approved/variants/Dad.png",
+    "Mom": "output/approved/camping_hiking_20260723T130007539966_retry_approved/variants/Mom.png",
+    "Grandpa": "output/approved/camping_hiking_20260723T130007539966_retry_approved/variants/Grandpa.png",
+    "Grandma": "output/approved/camping_hiking_20260723T130007539966_retry_approved/variants/Grandma.png",
+    "Papa": "output/approved/camping_hiking_20260723T130007539966_retry_approved/variants/Papa.png",
+    "Uncle": "output/approved/camping_hiking_20260723T130007539966_retry_approved/variants/Uncle.png"
+  },
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": null,
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a6211e2ade15e22ae08dac9/33719/6400/camping-mug-cookie-cutter-camp-kitchen-crest-vintage-badge-design.jpg?camera_label=front",
+    "output/mockups/6a6211e2ade15e22ae08dac9/mug_40.png",
+    "output/mockups/6a6211e2ade15e22ae08dac9/mug_41.png",
+    "output/mockups/6a6211e2ade15e22ae08dac9/mug_42.png",
+    "output/mockups/6a6211e2ade15e22ae08dac9/mug_43.png",
+    "output/mockups/6a6211e2ade15e22ae08dac9/mug_44.png"
+  ]
+}
