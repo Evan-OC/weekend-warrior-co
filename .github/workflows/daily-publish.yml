@@ -1,44 +1,43 @@
 name: Daily Publish
 
-# Fires at both 13:00 and 14:00 UTC to cover 9am EDT (UTC-4, summer) and 9am
-# EST (UTC-5, winter) without needing manual DST adjustment twice a year —
-# the check-time job below checks the real US-Eastern local hour and only
-# lets the publish job proceed when it's actually 9am there, so exactly one
-# of these two triggers per day ever does real work.
+# Fires at both 13:13 and 14:13 UTC — approximately 9am EDT (UTC-4, summer)
+# and 9am EST (UTC-5, winter), covering DST without manual adjustment twice a
+# year. Minutes are offset from :00 per GitHub's own guidance (scheduled
+# workflows queued at the top of the hour hit the highest congestion and get
+# delayed the most).
+#
+# 2026-07-25 fix: this used to also gate on a strict "is the real US-Eastern
+# hour exactly 9am" check, meant to let only one of the two seasonal triggers
+# through per day. It backfired — GitHub's scheduling delay for these two
+# triggers was observed at 53-100 minutes (both land at the literal top of
+# the hour, the worst-congestion slot), which pushed the real Eastern hour to
+# 10am/11am by the time each one actually ran, so the strict gate skipped
+# *every single scheduled run* since the migration. Widening the gate's
+# window to tolerate that delay would just make both seasonal triggers
+# overlap every day instead. The actual fix: no time gate at all — both
+# scheduled triggers go straight to `publish`, and `state/cadence_state.json`
+# `DEFAULT_DAILY_LIMIT = 3` is the real, already-proven safety net (verified
+# twice on 2026-07-23: no double-publish, no budget overrun). Whichever
+# trigger fires first each day does the real work; a later one that day just
+# sees `published_today` already at budget and no-ops in seconds.
 on:
   schedule:
-    - cron: "0 13 * * *"
-    - cron: "0 14 * * *"
+    - cron: "13 13 * * *"
+    - cron: "13 14 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
-# Never run two publishes concurrently — a manual test run and a scheduled
-# one landing close together should queue, not race on state/cadence_state.json.
+# Never run two publishes concurrently — the two scheduled triggers landing
+# close together (or a manual test run overlapping one of them) queue
+# sequentially instead of racing on state/cadence_state.json.
 concurrency:
   group: daily-publish
   cancel-in-progress: false
 
 jobs:
-  check-time:
-    runs-on: ubuntu-latest
-    outputs:
-      proceed: ${{ steps.check.outputs.proceed }}
-    steps:
-      - id: check
-        run: |
-          hour=$(TZ="America/New_York" date +%H)
-          if [ "$hour" = "09" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "proceed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "proceed=false" >> "$GITHUB_OUTPUT"
-            echo "US-Eastern hour is $hour, not 09 (9am) — skipping (this is the DST-duplicate cron trigger)."
-          fi
-
   publish:
-    needs: check-time
-    if: needs.check-time.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
