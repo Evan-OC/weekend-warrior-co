@@ -1,0 +1,104 @@
+{
+  "design_id": "skiing_20260726T152815075080_retry_approved",
+  "lane": "skiing",
+  "candidate": {
+    "candidate_id": "skiing_20260726T152815075080_retry_0",
+    "design_run_id": "skiing_20260726T152815075080_retry",
+    "image_path": "output/candidates/skiing_20260726T152815075080_retry/candidate_0.png",
+    "illustration_path": "output/candidates/skiing_20260726T152815075080_retry/candidate_0.png",
+    "image_url": "https://ideogram.ai/api/images/ephemeral/6O-sR47eXNibK3tSioLHww.png?exp=1785166292&sig=e55418fd5db9852ab72e57d92bd5b084c059f2eb30b23e9e150779991f01e72f",
+    "ideogram_prompt": {
+      "concept_name": "Powder Patrol Lodge Badge",
+      "seo_anchor_keyword": "custom ski mug",
+      "visual_description": "A circular vintage sports-crest badge bordered by a rope-twist ring in warm-brown. Inside, a cozy A-frame ski lodge with a cream roof and warm-rust log walls sits centered against a forest-green mountain backdrop, flanked by two tall mustard-outlined pine trees. Small cream snowflakes are scattered in the sky area. Curving along the top inside the circular border, bold retro condensed slab-serif text reads 'MOUNTAIN PATROL' in mustard lettering, strongly contrasting the forest-green sky behind it. At the bottom, a curved cream ribbon banner reads 'POWDER CHASERS' in forest-green condensed slab-serif letters, contrasting sharply against the cream ribbon. A fine halftone screenprint distress texture is layered over the entire badge at low opacity for a worn vintage patch look.",
+      "top_text_content": "MOUNTAIN PATROL",
+      "bottom_text_content": "POWDER CHASERS",
+      "palette_hex_codes": [
+        "#2C5F3F",
+        "#F4EBD4",
+        "#B25A3E",
+        "#D4A24C",
+        "#6B4226"
+      ],
+      "personalization_zone": {
+        "width_pct_of_badge": 0.65,
+        "position": "bottom_third",
+        "shape": "horizontal_rectangle",
+        "max_chars": 20,
+        "single_line": true,
+        "detected_bottom_y_px": null
+      },
+      "ideogram_prompt_string": "Vintage circular sports-crest badge design with a rope-twist border in warm-brown (#6B4226), centered A-frame ski lodge with cream (#F4EBD4) roof and warm-rust (#B25A3E) log walls against a forest-green (#2C5F3F) mountain backdrop, two tall mustard (#D4A24C) outlined pine trees flanking the lodge, small cream snowflakes scattered in the sky, curved top-arc text 'MOUNTAIN PATROL' in bold retro condensed slab-serif mustard lettering with strong contrast against the forest-green sky background, bottom curved ribbon banner in cream reading 'POWDER CHASERS' in forest-green condensed slab-serif letters with strong contrast against the cream ribbon, fine halftone screenprint distress texture overlay at low opacity, vintage badge illustration style, complete self-contained circular design with no blank space, no photorealism, no metallic effects, no digital gradients Render the badge WITH integrated text: the top phrase \"MOUNTAIN PATROL\" curved along the shield or outer arc, and the bottom phrase \"POWDER CHASERS\" on a ribbon or banner beneath it. Spell both phrases EXACTLY as given, in bold, legible lettering. The text color must strongly contrast the shape it sits on (e.g. cream text on a green shield, dark text on a rust ribbon) \u2014 text and its background must never be the same or a similar color. Transparent background. Badge floats on empty transparent canvas with no background color. PNG with alpha channel.",
+      "negative_prompt": "photorealistic, modern flat design, watercolor floral, meme font, digital gradients, cutesy clip art, neon colors, pastel pink, hot magenta, digital cyan, chrome, metallic, blank rectangle, empty placeholder, low contrast text, blurry text, misspelled words, extra limbs, deformed shapes, year numbers, founding date, established text, cream background, tan background, colored background, background frame, background border, paper texture background, solid background rectangle, blank rectangle, empty ribbon, empty banner, blank placeholder, empty text zone, unfinished text area, misspelled text, garbled text, invisible text, low contrast text, cream text on cream background, matching color text and background, illegible text, Est., Established, ESTD, Since, founding year, date, year number, YYYY, 2024, 2025",
+      "lane": "skiing",
+      "palette": "woodsy",
+      "degraded": false
+    },
+    "qc_verdict": {
+      "candidate_id": "candidate_0",
+      "hard_fail_results": {
+        "text_rendered_correctly": true,
+        "text_contrast_adequate": true,
+        "text_does_not_overlap_illustration_badly": true,
+        "composition_centered_and_safe": true,
+        "no_ai_artifacts": true,
+        "palette_compliance": true,
+        "no_blank_placeholder_areas": true,
+        "style_compliance": true,
+        "content_safety": true
+      },
+      "overall_pass": true,
+      "quality_score": 85,
+      "dimension_scores": {
+        "aesthetic_cohesion": 86,
+        "badge_composition": 85,
+        "text_hierarchy": 88,
+        "palette_execution": 82,
+        "emotional_appeal": 84
+      },
+      "rationale": "A well-executed vintage ski lodge badge with strong retro typography and clean composition, though the sky color leans teal-blue rather than the specified forest-green and the rope border reads orange-red rather than warm-brown, slightly deviating from the assigned palette."
+    },
+    "created_at": "2026-07-26T15:31:47.066848"
+  },
+  "personalization_track": "none",
+  "approved_at": "2026-07-26T15:32:28.452892",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/skiing_20260726T152815075080_retry_approved/design.png",
+  "listing_content": {
+    "title": "Skiing Mug | Powder Patrol Lodge Badge, Retro Badge Design",
+    "description": "Custom ski mug \u2014 features a cozy A-frame lodge badge that captures every powder day spent chasing fresh tracks in the mountains.\n\nPerfect for:\n- The mountain lover who plans every season around snowfall\n- Ski instructors ready for a well-earned coffee break\n- Apres ski hangouts by the fire after a long day on the slopes\n- Snowboarders who call the mountain their second home\n- Anyone counting down the days until ski season opens\n\nFeatures:\n- Circular vintage sports-crest badge design with rope-twist border detail\n- Retro condensed slab-serif lettering reads MOUNTAIN PATROL and POWDER CHASERS\n- Warm woodsy palette of forest-green, mustard, and rust for a lodge-cabin feel\n- Fine halftone distress texture gives it a worn, well-loved patch look\n- Durable ceramic mug, dishwasher and microwave safe for daily use\n\nA warm nod to mountain life that makes a thoughtful gift for the ski season ahead.\n\nDesigns created with AI-assisted illustration tools, curated and quality-checked by the shop owner.",
+    "tags": [
+      "skiing mug gift",
+      "gift for him",
+      "mountain lover mug",
+      "ski instructor gift",
+      "apres ski mug",
+      "ski season gift",
+      "snowboarder gift",
+      "ski birthday gift",
+      "ski lodge mug gift",
+      "winter cabin mug",
+      "gift for skier",
+      "ski gift idea",
+      "gift for snowboarder"
+    ],
+    "attributes": {
+      "occasion": "Christmas",
+      "recipient": "Him",
+      "style": "Retro",
+      "primary_color": "Forest Green",
+      "secondary_color": "Cream",
+      "personalization_type": "None",
+      "material": "Ceramic",
+      "capacity": "11oz",
+      "room": "Kitchen",
+      "craft_type": "Printing",
+      "holiday": "Christmas"
+    },
+    "recommended_price_usd": 22.0,
+    "personalization_settings": null,
+    "degraded": false
+  }
+}
