@@ -1,0 +1,104 @@
+{
+  "design_id": "saltwater_fishing_20260726T145634225832_retry_approved",
+  "lane": "saltwater_fishing",
+  "candidate": {
+    "candidate_id": "saltwater_fishing_20260726T145634225832_retry_0",
+    "design_run_id": "saltwater_fishing_20260726T145634225832_retry",
+    "image_path": "output/candidates/saltwater_fishing_20260726T145634225832_retry/candidate_0.png",
+    "illustration_path": "output/candidates/saltwater_fishing_20260726T145634225832_retry/candidate_0.png",
+    "image_url": "https://ideogram.ai/api/images/ephemeral/9ac0ARnvVFSWLTz9k_E_LA.png?exp=1785164326&sig=277af7633d8ed92ab4397a69e95116b0da4adfe03c247e87304ca22edf15ad3a",
+    "ideogram_prompt": {
+      "concept_name": "Compass Star Deep Sea Crest",
+      "seo_anchor_keyword": "custom saltwater fishing mug",
+      "visual_description": "A star-shaped crest badge where the five points form a mariner's compass rose silhouette, rendered in navy and rope_tan with a deep_teal center medallion showing a leaping swordfish breaking through stylized wave lines. Halftone distress texture gives it an aged screenprint look. Along the top curved arc of the star, bold vintage condensed sans lettering spells 'DEEP SEA HUNTER' in rust that pops against the weathered_white compass background. A bottom ribbon banner shaped like a nautical flag pennant stretches across the lowest star point, reading 'REEL LEGENDS' in navy letters that contrast sharply against the weathered_white banner fill. The entire crest is complete and fully illustrated with no empty zones.",
+      "top_text_content": "DEEP SEA HUNTER",
+      "bottom_text_content": "REEL LEGENDS",
+      "palette_hex_codes": [
+        "#1D3557",
+        "#F1E7D0",
+        "#B25A3E",
+        "#C9A96E",
+        "#2A6F73"
+      ],
+      "personalization_zone": {
+        "width_pct_of_badge": 0.65,
+        "position": "bottom_third",
+        "shape": "horizontal_rectangle",
+        "max_chars": 20,
+        "single_line": true,
+        "detected_bottom_y_px": null
+      },
+      "ideogram_prompt_string": "Vintage badge design, star-shaped crest archetype: a five-pointed star badge styled as a mariner's compass rose, outlined in navy (#1D3557) with rope_tan (#C9A96E) point accents. Center medallion in deep_teal (#2A6F73) features a leaping swordfish breaking through stylized wave lines, with halftone screenprint distress texture at 15% opacity for an aged look. Along the top curved arc of the star, bold vintage condensed sans text reads 'DEEP SEA HUNTER' in rust (#B25A3E), strongly contrasting against the weathered_white (#F1E7D0) compass background. A pennant-shaped ribbon banner across the bottom star point reads 'REEL LEGENDS' in navy (#1D3557) text, high contrast against the weathered_white banner fill. Retro screenprint poster style, flat bold vector shapes, no gradients, no photorealism, no metallic or neon colors. Render the badge WITH integrated text: the top phrase \"DEEP SEA HUNTER\" curved along the shield or outer arc, and the bottom phrase \"REEL LEGENDS\" on a ribbon or banner beneath it. Spell both phrases EXACTLY as given, in bold, legible lettering. The text color must strongly contrast the shape it sits on (e.g. cream text on a green shield, dark text on a rust ribbon) \u2014 text and its background must never be the same or a similar color. Transparent background. Badge floats on empty transparent canvas with no background color. PNG with alpha channel.",
+      "negative_prompt": "photorealistic, modern flat design, watercolor floral, meme font, digital gradients, cutesy clip art, neon colors, pastel pink, hot magenta, digital cyan, chrome, metallic, blank rectangle, empty placeholder, blurry, low detail, extra limbs, distorted text, misspelled words, year numbers, established date, since date, cream background, tan background, colored background, background frame, background border, paper texture background, solid background rectangle, blank rectangle, empty ribbon, empty banner, blank placeholder, empty text zone, unfinished text area, misspelled text, garbled text, invisible text, low contrast text, cream text on cream background, matching color text and background, illegible text, Est., Established, ESTD, Since, founding year, date, year number, YYYY, 2024, 2025",
+      "lane": "saltwater_fishing",
+      "palette": "nautical",
+      "degraded": false
+    },
+    "qc_verdict": {
+      "candidate_id": "candidate_0",
+      "hard_fail_results": {
+        "text_rendered_correctly": true,
+        "text_contrast_adequate": true,
+        "text_does_not_overlap_illustration_badly": true,
+        "composition_centered_and_safe": true,
+        "no_ai_artifacts": true,
+        "palette_compliance": true,
+        "no_blank_placeholder_areas": true,
+        "style_compliance": true,
+        "content_safety": true
+      },
+      "overall_pass": true,
+      "quality_score": 85,
+      "dimension_scores": {
+        "aesthetic_cohesion": 86,
+        "badge_composition": 88,
+        "text_hierarchy": 85,
+        "palette_execution": 80,
+        "emotional_appeal": 83
+      },
+      "rationale": "A well-composed, cohesive compass-star crest with strong swordfish focal imagery and clear text hierarchy, though the banner is navy-on-tan rather than the specified navy-on-white and the halftone distress texture is only faintly present."
+    },
+    "created_at": "2026-07-26T14:59:04.067407"
+  },
+  "personalization_track": "none",
+  "approved_at": "2026-07-26T14:59:55.815901",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/saltwater_fishing_20260726T145634225832_retry_approved/design.png",
+  "listing_content": {
+    "title": "Saltwater Fishing Mug | Compass Star Deep Sea Crest, Vintage Badge Design",
+    "description": "Custom saltwater fishing mug \u2014 features a bold compass star crest built for anyone who lives for the open water and the fight of a big catch.\n\nPerfect for:\n- Offshore anglers who chase billfish and swordfish\n- Saltwater fishing fans who love vintage crest art\n- Dads and grandpas with a boat and a favorite rod\n- Birthday or retirement gifts for the family fisherman\n- Anyone who calls the deep sea their happy place\n\nFeatures:\n- Durable ceramic mug sized for coffee, tea, or coffee at the dock\n- Weathered compass-star crest with leaping swordfish medallion\n- Rust and navy vintage screenprint-style lettering that resists fading\n- Dishwasher and microwave safe for everyday use\n- Nautical navy, rope tan, and deep teal palette inspired by offshore fishing\n\nA fitting tribute for the saltwater fishing mug lineup and any angler who earned their sea legs.\n\nDesigns created with AI-assisted illustration tools, curated and quality-checked by the shop owner.",
+    "tags": [
+      "saltwater fishing",
+      "gift for dad",
+      "offshore fishing mug",
+      "redfish fishing mug",
+      "snook fishing mug",
+      "mahi mahi fishing",
+      "tarpon mug",
+      "inshore fishing gift",
+      "deep sea crest mug",
+      "swordfish coffee mug",
+      "gift for angler",
+      "fishing gift for him",
+      "vintage badge mug"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "Dad",
+      "style": "Vintage",
+      "primary_color": "Navy",
+      "secondary_color": "Weathered White",
+      "personalization_type": "None",
+      "material": "Ceramic",
+      "capacity": "11oz",
+      "room": "Kitchen",
+      "craft_type": "Printing",
+      "holiday": "Father's Day"
+    },
+    "recommended_price_usd": 22.0,
+    "personalization_settings": null,
+    "degraded": false
+  }
+}
