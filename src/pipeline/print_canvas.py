@@ -2,11 +2,14 @@
 
 Context: the first live publish shipped a design that didn't fit the mug
 correctly. Every composed badge (`src/pipeline/text_composition.py`'s
-`compose_final_badge()`) is a fixed 1024x1024 square, but blueprint 68's
-11oz mug (provider 1, live-verified via `GET /catalog/blueprints/68/
-print_providers/1/variants.json`) reports exactly ONE print placeholder,
-position `"front"`, sized **2700x1120px** — a single wide dye-sublimation
-wrap canvas, not a separate small "emblem" print area. Printify has no
+`compose_final_badge()`) is a fixed 1024x1024 square, but our mug blueprint
+(live-verified via `GET /catalog/blueprints/{blueprint_id}/
+print_providers/{provider_id}/variants.json`) reports exactly ONE print
+placeholder, position `"front"` — a single wide dye-sublimation wrap canvas
+(2475x1155px on blueprint 478/provider 29 "Monster Digital", migrated
+2026-07-26 from blueprint 68/provider 1's 2700x1120px after provider 1 went
+out of stock — see HANDOFF.md), not a separate small "emblem" print area. The
+exact size is read dynamically per variant, never hardcoded. Printify has no
 blueprint-level concept of "print just a small badge on the visible face" —
 that's a design decision this pipeline has to make itself by pre-compositing
 the square badge onto a canvas already sized to the real print area, with

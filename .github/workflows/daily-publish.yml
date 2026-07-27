@@ -78,8 +78,8 @@ jobs:
           ETSY_SHARED_SECRET: ${{ secrets.ETSY_SHARED_SECRET }}
           # Plain config, not sensitive — matches config/.env.template's
           # defaults. Edit here (not in GitHub Secrets) if these ever change.
-          PRINTIFY_BLUEPRINT_ID: "68"
-          PRINTIFY_PROVIDER_ID: "1"
+          PRINTIFY_BLUEPRINT_ID: "478"
+          PRINTIFY_PROVIDER_ID: "29"
           SHOP_NAME: "ShopWeekendWarriorCo"
           PRICE_FIXED_VARIANT_USD: "22"
           PRICE_BUYER_PERSONALIZED_USD: "24"

@@ -818,9 +818,10 @@ class PipelineOrchestrator:
         variants = await self.printify_client.get_variants()
 
         # Fix (2026-07-12): the first live publish shipped a bare 1024x1024
-        # square straight to Printify — blueprint 68's 11oz mug reports a
-        # single 2700x1120 "front" print placeholder (a wide dye-sublimation
-        # wrap canvas, live-verified), so Printify's own default centering
+        # square straight to Printify — our mug blueprint reports a single
+        # "front" print placeholder (a wide dye-sublimation wrap canvas,
+        # live-verified; 2475x1155 on blueprint 478/provider 29 as of
+        # 2026-07-26, see HANDOFF.md), so Printify's own default centering
         # cropped/distorted the badge instead of landing it cleanly on the
         # visible face. Composite onto the REAL print-area size per position
         # (from get_variants(), not a hardcoded guess) before upload — see
