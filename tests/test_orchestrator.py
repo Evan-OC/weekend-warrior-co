@@ -442,6 +442,7 @@ def _make_etsy_client(shop_id: int = 66805487) -> MagicMock:
         return_value={"shop_id": shop_id, "has_variations": True, "is_personalizable": True}
     )
     client.upload_listing_image = AsyncMock(return_value={"listing_image_id": 1})
+    client.set_listing_section = AsyncMock(return_value={"shop_section_id": 42})
     return client
 
 
@@ -499,6 +500,7 @@ def _build_orchestrator(
     printify_client=None,
     etsy_client=None,
     mockup_templates=None,
+    shop_sections=None,
 ) -> PipelineOrchestrator:
     return PipelineOrchestrator(
         seo_agent=seo_agent or _make_seo_agent(),
@@ -511,6 +513,7 @@ def _build_orchestrator(
         printify_client=printify_client or _make_printify_client(),
         etsy_client=etsy_client,
         mockup_templates=mockup_templates,
+        shop_sections=shop_sections,
         shop_brand=shop_brand,
         sport_lanes=sport_lanes,
         mockup_assets_dir=tmp_path / "assets" / "mockup_templates",
@@ -980,6 +983,88 @@ async def test_real_publish_uploads_mockups_and_merges_paths_when_configured(
     record = json.loads(published_files[0].read_text())
     assert any(url.endswith("front.png") for url in record["mockup_image_urls"])
     assert any(url.endswith("lifestyle.png") for url in record["mockup_image_urls"])
+
+
+async def test_real_publish_assigns_shop_section_for_configured_lane(tmp_path, sport_lanes, shop_brand):
+    """2026-07-28: shop sections were previously a one-off manual backfill —
+    this is the actual wiring so future publishes assign themselves without
+    another manual pass."""
+    printify_client = _make_printify_client()
+    printify_client.wait_for_etsy_sync = AsyncMock(return_value={"id": "4537996790"})
+    etsy_client = _make_etsy_client(shop_id=66805487)
+    orch = _build_orchestrator(
+        tmp_path,
+        sport_lanes=sport_lanes,
+        shop_brand=shop_brand,
+        printify_client=printify_client,
+        etsy_client=etsy_client,
+        shop_sections={"pickleball": 59601445},
+    )
+
+    result = await orch.run_daily(now=_now(), lane="pickleball")
+
+    assert result.lanes[0].status == "published"
+    etsy_client.set_listing_section.assert_awaited_once_with(66805487, 4537996790, 59601445)
+
+
+async def test_real_publish_skips_section_assignment_when_lane_not_configured(
+    tmp_path, sport_lanes, shop_brand
+):
+    printify_client = _make_printify_client()
+    printify_client.wait_for_etsy_sync = AsyncMock(return_value={"id": "4537996790"})
+    etsy_client = _make_etsy_client()
+    orch = _build_orchestrator(
+        tmp_path,
+        sport_lanes=sport_lanes,
+        shop_brand=shop_brand,
+        printify_client=printify_client,
+        etsy_client=etsy_client,
+        shop_sections={"boating": 1},  # pickleball deliberately absent
+    )
+
+    result = await orch.run_daily(now=_now(), lane="pickleball")
+
+    assert result.lanes[0].status == "published"
+    etsy_client.set_listing_section.assert_not_awaited()
+
+
+async def test_real_publish_degrades_gracefully_when_section_assignment_fails(
+    tmp_path, sport_lanes, shop_brand
+):
+    """A failed section assignment must never fail a publish that already
+    succeeded — same fail-open contract as the mockup-upload pipeline."""
+    printify_client = _make_printify_client()
+    printify_client.wait_for_etsy_sync = AsyncMock(return_value={"id": "4537996790"})
+    etsy_client = _make_etsy_client()
+    etsy_client.set_listing_section = AsyncMock(side_effect=EtsyClientError("HTTP 500 in test"))
+    orch = _build_orchestrator(
+        tmp_path,
+        sport_lanes=sport_lanes,
+        shop_brand=shop_brand,
+        printify_client=printify_client,
+        etsy_client=etsy_client,
+        shop_sections={"pickleball": 59601445},
+    )
+
+    result = await orch.run_daily(now=_now(), lane="pickleball")
+
+    assert result.lanes[0].status == "published"
+
+
+async def test_printify_draft_never_assigns_shop_section(tmp_path, sport_lanes, shop_brand):
+    etsy_client = _make_etsy_client()
+    orch = _build_orchestrator(
+        tmp_path,
+        sport_lanes=sport_lanes,
+        shop_brand=shop_brand,
+        etsy_client=etsy_client,
+        shop_sections={"pickleball": 59601445},
+    )
+
+    result = await orch.run_daily(now=_now(), lane="pickleball", printify_draft=True)
+
+    assert result.lanes[0].status == "printify_draft"
+    etsy_client.set_listing_section.assert_not_awaited()
 
 
 async def test_mockup_template_rotation_advances_after_real_publish(tmp_path, sport_lanes, shop_brand, monkeypatch):

@@ -161,6 +161,18 @@ class FixedNameVariantsConfig(BaseModel):
     common_gift_names: list[str]
 
 
+# --- shop_sections.yaml (2026-07-28) ----------------------------------------
+
+
+class ShopSectionsConfig(BaseModel):
+    """Lane -> Etsy shop_section_id (see HANDOFF.md's 2026-07-28 entry for
+    the actual IDs and how they were created). Optional/best-effort, same
+    posture as mockup templates: a missing file or an unmapped lane degrades
+    to "skip section assignment for this listing," never fails a publish."""
+
+    sections: dict[str, int] = Field(default_factory=dict)
+
+
 # --- loaders ---------------------------------------------------------------
 
 CONFIG_DIR = Path("config")
@@ -192,3 +204,13 @@ def load_fixed_name_variants(
     path: Path = CONFIG_DIR / "fixed_name_variants.yaml",
 ) -> FixedNameVariantsConfig:
     return FixedNameVariantsConfig.model_validate(_load_yaml(path))
+
+
+def load_shop_sections(path: Path = CONFIG_DIR / "shop_sections.yaml") -> ShopSectionsConfig:
+    """Returns an empty config (not an error) if the file is missing — same
+    graceful-degrade posture as load_mockup_templates(), since a missing
+    mapping just means new listings skip section assignment, not a pipeline
+    failure."""
+    if not path.exists():
+        return ShopSectionsConfig()
+    return ShopSectionsConfig.model_validate(_load_yaml(path))

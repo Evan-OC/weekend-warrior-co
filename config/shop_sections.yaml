@@ -1,0 +1,13 @@
+# Etsy shop_section_id per lane, created 2026-07-28 (see HANDOFF.md).
+# These IDs are stable and shop-specific — don't regenerate them by re-running
+# the one-off creation script; if a lane is ever renamed, update the key here
+# to match, don't create a duplicate section on Etsy.
+sections:
+  pickleball: 59601445
+  golf: 59601447
+  freshwater_fishing: 59584940
+  saltwater_fishing: 59601449
+  boating: 59584942
+  hunting: 59584944
+  skiing: 59584946
+  camping_hiking: 59584948

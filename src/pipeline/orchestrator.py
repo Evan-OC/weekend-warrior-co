@@ -85,6 +85,7 @@ from src.models.config import (
     SportLanesConfig,
     load_model_config,
     load_shop_brand,
+    load_shop_sections,
     load_sport_lanes,
 )
 from src.models.design import (
@@ -312,6 +313,7 @@ class PipelineOrchestrator:
         sport_lanes: SportLanesConfig,
         etsy_client: Optional[EtsyClient] = None,
         mockup_templates: Optional[list[MockupTemplate]] = None,
+        shop_sections: Optional[dict[str, int]] = None,
         mockup_assets_dir: Path = DEFAULT_MOCKUP_ASSETS_DIR,
         mockup_output_dir: Path = Path("output/mockups"),
         cadence_state_path: Path = Path("state/cadence_state.json"),
@@ -340,6 +342,10 @@ class PipelineOrchestrator:
         # wait_for_mockups().
         self.etsy_client = etsy_client
         self.mockup_templates = mockup_templates or []
+        # Optional: per-lane shop_section_id (2026-07-28, config/shop_sections.yaml).
+        # Empty/missing-lane means "skip section assignment for this
+        # listing" — same fail-open contract as mockup_templates above.
+        self.shop_sections = shop_sections or {}
         self.mockup_assets_dir = mockup_assets_dir
         self.mockup_output_dir = mockup_output_dir
         self.cadence_state_path = cadence_state_path
@@ -597,7 +603,7 @@ class PipelineOrchestrator:
 
         try:
             product_id, mockup_urls = await self._publish_to_printify(
-                design_id, winner, listing, printify_draft=printify_draft
+                design_id, winner, listing, lane, printify_draft=printify_draft
             )
         except PrintifyError as exc:
             message = f"Printify publish failed for lane {lane!r}: {exc}"
@@ -812,6 +818,7 @@ class PipelineOrchestrator:
         design_id: str,
         winner: Candidate,
         listing: ListingContent,
+        lane: str,
         *,
         printify_draft: bool = False,
     ) -> tuple[str, list[str]]:
@@ -919,6 +926,11 @@ class PipelineOrchestrator:
                 )
             if personalization is not None:
                 await self._verify_personalization_landed(external, personalization)
+            # Shop sections (2026-07-28, see HANDOFF.md): assigns the listing
+            # to its lane's section so the storefront stays organized as the
+            # catalog grows — was a manual one-off backfill before this.
+            # Best-effort, never fails the publish that already succeeded.
+            await self._assign_shop_section(lane, external)
             # Mockup-upload pipeline (2026-07-19): Printify's own `images`
             # field is read-only (verified live 2026-07-14 — a PUT with a
             # custom images array is silently ignored), so the only way to
@@ -936,6 +948,45 @@ class PipelineOrchestrator:
             etsy_mockup_paths = await self._upload_mockups_to_etsy(created.id, print_ready_path)
             mockup_urls = mockup_urls + [str(p) for p in etsy_mockup_paths]
         return created.id, mockup_urls
+
+    async def _assign_shop_section(self, lane: str, external: dict) -> None:
+        """Best-effort, never raises: assigns the just-published Etsy
+        listing to its lane's shop section (config/shop_sections.yaml, IDs
+        created 2026-07-28 — see HANDOFF.md). One missing mapping or a failed
+        API call degrades the listing to "uncategorized," it never fails a
+        publish that already succeeded — same fail-open contract as
+        _upload_mockups_to_etsy(). Takes the already-resolved `external`
+        dict from the caller's own wait_for_etsy_sync() call rather than
+        polling Printify again."""
+        if self.etsy_client is None:
+            return
+        section_id = self.shop_sections.get(lane)
+        if section_id is None:
+            logger.info("No shop_section_id configured for lane %r — skipping section assignment", lane)
+            return
+
+        try:
+            listing_id = int(external["id"])
+        except (KeyError, TypeError, ValueError) as exc:
+            logger.warning(
+                "Product has an unusable external.id (%r) — skipping section assignment: %s",
+                external,
+                exc,
+            )
+            return
+
+        try:
+            etsy_listing = await self.etsy_client.get_listing(listing_id)
+            shop_id = int(etsy_listing["shop_id"])
+            await self.etsy_client.set_listing_section(shop_id, listing_id, section_id)
+        except (EtsyClientError, KeyError, TypeError, ValueError) as exc:
+            logger.warning(
+                "Could not assign listing %s to shop_section_id %s for lane %r: %s",
+                listing_id,
+                section_id,
+                lane,
+                exc,
+            )
 
     async def _verify_personalization_landed(
         self, external: dict, personalization: PersonalizationConfig
@@ -1344,6 +1395,10 @@ def build_default_orchestrator() -> PipelineOrchestrator:
     # configured" and skips entirely without blocking the rest of the
     # pipeline.
     mockup_templates = load_mockup_templates()
+    # Shop sections (2026-07-28): optional — a missing/incomplete
+    # config/shop_sections.yaml just means new listings publish without a
+    # section assigned, never blocks the pipeline. See HANDOFF.md.
+    shop_sections = load_shop_sections().sections
 
     def _cfg(name: str) -> AgentModelConfig:
         return model_config.agents[name]
@@ -1361,6 +1416,7 @@ def build_default_orchestrator() -> PipelineOrchestrator:
         printify_client=printify_client,
         etsy_client=etsy_client,
         mockup_templates=mockup_templates,
+        shop_sections=shop_sections,
         shop_brand=shop_brand,
         sport_lanes=sport_lanes,
     )
