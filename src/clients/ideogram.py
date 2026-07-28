@@ -23,6 +23,7 @@ QC Judge. Flagging here rather than silently trusting the prompt text.
 import asyncio
 import json
 import logging
+import os
 import random
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,6 +41,18 @@ ERRORS_DIR = Path("logs/errors")
 MAX_IMAGE_DOWNLOAD_BYTES = 10 * 1024 * 1024  # normal output is <2MB; bigger is suspicious
 DOWNLOAD_TIMEOUT_SECONDS = 30.0
 COST_PER_IMAGE_USD = 0.08  # V_2 pricing at time of build — verify current at ideogram.ai/api
+
+# 2026-07-27 incident: a combination of 2 unattended GitHub Actions runs (6
+# lanes, each retrying once) plus manual debugging that same day burned 102
+# images ($8.16) with no ceiling — the trigger for adding a hard daily cap.
+# 36 = DEFAULT_DAILY_LIMIT lanes (3) x worst case 2 attempts (initial + one
+# QC retry, see orchestrator.py's qc_retry_count_today) x num_images (6) —
+# exactly one normal automated day's worst-case budget, so a single day's
+# real cadence run always fits under it; anything beyond that (extra manual
+# testing the same day, a second automated run, a bug causing extra retries)
+# gets blocked instead of silently spending more. Override via
+# IDEOGRAM_DAILY_IMAGE_LIMIT in .env if this ever needs to change.
+DEFAULT_DAILY_IMAGE_LIMIT = 36
 
 MAX_ATTEMPTS = 3
 BACKOFF_BASE_SECONDS = 1.0
@@ -66,6 +79,11 @@ class IdeogramGenerationError(IdeogramError):
     prompt is the Design Concept Agent's job on the next run, not ours."""
 
 
+class IdeogramBudgetExceededError(IdeogramError):
+    """Would exceed the daily image cap (see DEFAULT_DAILY_IMAGE_LIMIT).
+    Raised before any request is sent — never a partial/retryable failure."""
+
+
 class GeneratedImage(BaseModel):
     url: str
     local_path: Optional[Path] = None
@@ -84,14 +102,67 @@ def _generate_run_id() -> str:
 
 
 class IdeogramClient:
-    def __init__(self, api_key: str, timeout: int = 60):
+    def __init__(
+        self,
+        api_key: str,
+        timeout: int = 60,
+        daily_image_limit: Optional[int] = None,
+        usage_state_path: Path = Path("state/ideogram_usage_state.json"),
+    ):
         if not api_key:
             raise IdeogramAuthError("IDEOGRAM_API_KEY is not set (check .env)")
         self.api_key = api_key
         self.timeout = timeout
+        self.daily_image_limit = (
+            daily_image_limit
+            if daily_image_limit is not None
+            else int(os.environ.get("IDEOGRAM_DAILY_IMAGE_LIMIT", DEFAULT_DAILY_IMAGE_LIMIT))
+        )
+        self.usage_state_path = usage_state_path
 
     def _headers(self) -> dict:
         return {"Api-Key": self.api_key}
+
+    # --- daily image budget (state file, not in-memory — must hold across
+    # separate process invocations: scheduled runs, manual --printify-draft
+    # tests, and the standalone `design-preview` CLI command all share one
+    # real Ideogram account and one real daily spend) -----------------------
+
+    @staticmethod
+    def _today_key() -> str:
+        return datetime.now(timezone.utc).date().isoformat()
+
+    def _load_usage_state(self) -> dict:
+        if not self.usage_state_path.exists():
+            return {"date": self._today_key(), "images_used": 0}
+        try:
+            data = json.loads(self.usage_state_path.read_text())
+        except Exception:
+            return {"date": self._today_key(), "images_used": 0}
+        if data.get("date") != self._today_key():
+            return {"date": self._today_key(), "images_used": 0}
+        return data
+
+    def _check_image_budget(self, num_images: int) -> None:
+        """Raises IdeogramBudgetExceededError before any request is sent if
+        generating `num_images` more would exceed today's cap. Checking is
+        separate from recording (_record_image_usage(), called only after a
+        successful response) so a request Ideogram itself rejects — bad
+        auth, insufficient balance, a rejected prompt — never counts against
+        the budget; nothing was actually generated or billed."""
+        state = self._load_usage_state()
+        used = state["images_used"]
+        if used + num_images > self.daily_image_limit:
+            raise IdeogramBudgetExceededError(
+                f"Daily Ideogram image budget reached: {used}/{self.daily_image_limit} used today, "
+                f"{num_images} more requested. Set IDEOGRAM_DAILY_IMAGE_LIMIT in .env to change the cap."
+            )
+
+    def _record_image_usage(self, num_images: int) -> None:
+        state = self._load_usage_state()
+        state["images_used"] = state["images_used"] + num_images
+        self.usage_state_path.parent.mkdir(parents=True, exist_ok=True)
+        self.usage_state_path.write_text(json.dumps(state))
 
     async def generate(
         self,
@@ -127,6 +198,7 @@ class IdeogramClient:
         # num_images default bumped 4 -> 6 in the same revert: more candidates
         # per design raises the odds a good winner survives rembg, the
         # contrast check, and QC (+$0.16/design at $0.08/image).
+        self._check_image_budget(num_images)
         run_id = run_id or _generate_run_id()
         payload = {
             "image_request": {
@@ -141,6 +213,7 @@ class IdeogramClient:
         }
 
         data = await self._generate_with_retry(payload)
+        self._record_image_usage(num_images)
 
         out_dir = CANDIDATES_DIR / run_id
         out_dir.mkdir(parents=True, exist_ok=True)

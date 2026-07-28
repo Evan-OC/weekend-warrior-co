@@ -7,6 +7,7 @@ import pytest
 import src.clients.ideogram as ideogram_module
 from src.clients.ideogram import (
     IdeogramAuthError,
+    IdeogramBudgetExceededError,
     IdeogramClient,
     IdeogramError,
     IdeogramGenerationError,
@@ -100,8 +101,8 @@ def redirect_dirs(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def client():
-    return IdeogramClient(api_key="test-key")
+def client(tmp_path):
+    return IdeogramClient(api_key="test-key", usage_state_path=tmp_path / "ideogram_usage_state.json")
 
 
 async def test_generate_happy_path_parses_and_downloads_all_candidates(client, monkeypatch):
@@ -240,6 +241,98 @@ async def test_download_image_exceeding_cap_raises_and_writes_no_file(
     assert not dest.exists()
     error_logs = list((tmp_path / "errors").glob("*.jsonl"))
     assert len(error_logs) == 1
+
+
+async def test_generate_raises_budget_exceeded_before_sending_request(tmp_path, monkeypatch):
+    """2026-07-27: hard daily cap added after a 102-image ($8.16) day with no
+    ceiling. A call that would push usage over the limit must never reach
+    Ideogram at all — no post_queue entries means no HTTP request was made."""
+    client = IdeogramClient(
+        api_key="test-key",
+        daily_image_limit=3,
+        usage_state_path=tmp_path / "ideogram_usage_state.json",
+    )
+    post_queue = _patch_httpx(monkeypatch, post_queue=[_generate_response(6)])
+
+    with pytest.raises(IdeogramBudgetExceededError, match="0/3"):
+        await client.generate(prompt="a badge mug design", num_images=6, run_id="over-budget")
+
+    assert len(post_queue) == 1  # never popped — no HTTP request was made
+
+
+async def test_generate_budget_accumulates_across_calls_same_client(monkeypatch, tmp_path):
+    client = IdeogramClient(
+        api_key="test-key",
+        daily_image_limit=10,
+        usage_state_path=tmp_path / "ideogram_usage_state.json",
+    )
+    _patch_httpx(
+        monkeypatch,
+        post_queue=[_generate_response(6), _generate_response(4)],
+        stream_response=_FakeResponse(chunks=[b"fake-bytes"]),
+    )
+
+    await client.generate(prompt="first", num_images=6, run_id="a")
+    with pytest.raises(IdeogramBudgetExceededError, match="6/10"):
+        await client.generate(prompt="second", num_images=6, run_id="b")
+
+
+async def test_generate_budget_persists_across_separate_client_instances(monkeypatch, tmp_path):
+    """The whole point: the cap has to hold across separate process
+    invocations (scheduled runs, manual test runs), not just in-memory."""
+    usage_path = tmp_path / "ideogram_usage_state.json"
+    client1 = IdeogramClient(api_key="test-key", daily_image_limit=10, usage_state_path=usage_path)
+    _patch_httpx(
+        monkeypatch,
+        post_queue=[_generate_response(6)],
+        stream_response=_FakeResponse(chunks=[b"fake-bytes"]),
+    )
+    await client1.generate(prompt="first", num_images=6, run_id="a")
+
+    client2 = IdeogramClient(api_key="test-key", daily_image_limit=10, usage_state_path=usage_path)
+    with pytest.raises(IdeogramBudgetExceededError):
+        await client2.generate(prompt="second", num_images=6, run_id="b")
+
+
+async def test_generate_failed_request_does_not_count_against_budget(client, monkeypatch):
+    """A request Ideogram itself rejects (bad auth, insufficient balance,
+    disallowed prompt) never actually generated anything — it must not
+    consume the daily budget, or a billing-side failure would silently
+    lock out the rest of the day too."""
+    _patch_httpx(monkeypatch, post_queue=[_FakeResponse(status_code=401, text="bad key")])
+
+    with pytest.raises(IdeogramAuthError):
+        await client.generate(prompt="a badge mug design", num_images=6)
+
+    state = json.loads(client.usage_state_path.read_text()) if client.usage_state_path.exists() else {"images_used": 0}
+    assert state.get("images_used", 0) == 0
+
+
+async def test_generate_budget_resets_on_a_new_day(monkeypatch, tmp_path):
+    usage_path = tmp_path / "ideogram_usage_state.json"
+    usage_path.write_text(json.dumps({"date": "2020-01-01", "images_used": 10}))
+    client = IdeogramClient(api_key="test-key", daily_image_limit=10, usage_state_path=usage_path)
+    _patch_httpx(
+        monkeypatch,
+        post_queue=[_generate_response(6)],
+        stream_response=_FakeResponse(chunks=[b"fake-bytes"]),
+    )
+
+    result = await client.generate(prompt="a badge mug design", num_images=6, run_id="newday")
+
+    assert len(result.images) == 6
+
+
+async def test_daily_image_limit_defaults_to_36(monkeypatch, tmp_path):
+    monkeypatch.delenv("IDEOGRAM_DAILY_IMAGE_LIMIT", raising=False)
+    client = IdeogramClient(api_key="test-key", usage_state_path=tmp_path / "ideogram_usage_state.json")
+    assert client.daily_image_limit == 36
+
+
+async def test_daily_image_limit_overridable_via_env_var(monkeypatch, tmp_path):
+    monkeypatch.setenv("IDEOGRAM_DAILY_IMAGE_LIMIT", "12")
+    client = IdeogramClient(api_key="test-key", usage_state_path=tmp_path / "ideogram_usage_state.json")
+    assert client.daily_image_limit == 12
 
 
 @pytest.mark.live

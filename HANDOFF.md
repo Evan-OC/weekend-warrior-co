@@ -16,7 +16,7 @@
 
 ## Where the project is right now
 
-**Codebase status: 354 tests passing, ruff clean.** (One pre-existing unrelated `etsy_client.py` mypy error, long-standing, not blocking.)
+**Codebase status: 361 tests passing, ruff clean.** (One pre-existing unrelated `etsy_client.py` mypy error, long-standing, not blocking.)
 
 **Shop status: LIVE on Etsy.** Shop name "Weekend Warrior Co.", connected to Printify.
 
@@ -189,6 +189,20 @@ The full chain (real publish → Etsy sync → local composite → Etsy image up
 
 ---
 
+## What changed 2026-07-27: Ideogram out of balance, and a new hard daily image cap
+
+1. **The blueprint 478/provider 29 migration's first real pipeline test (manually triggered via `gh workflow run`) failed — but not because of Printify.** Every one of the 3 attempted lanes (pickleball, boating, freshwater_fishing) failed at the **Ideogram image-generation step**, before Printify was ever reached: pickleball hit a generic request failure after 3 retries, boating got HTTP 402 (`"You do not have sufficient balance to perform this operation!"`), freshwater_fishing got HTTP 401 (`"Access denied. Please verify your API Token is valid."`). Nothing published; the safety net held (exit code 1, 0 published). **Evan's Ideogram account needs attention — add balance and/or verify the API key on ideogram.ai's dashboard — before any lane can run, independent of the Printify provider fix.** Not yet resolved as of this writing; the blueprint 478/29 migration itself is still believed correct (see 2026-07-26's entry) but hasn't had a full live pipeline run succeed through it yet.
+2. **Root cause investigation for why the Ideogram balance ran out: reconstructed exactly 102 images spent on 2026-07-26**, matching a number Evan saw on Ideogram's own dashboard. Traced by counting every `generate()` call (6 images each, `num_images` default) across that day's activity: 2 unattended GitHub Actions runs (3 lanes each, and QC was having a genuinely bad day — every lane needed its one allowed retry) = 6 calls × 6 images × 2 runs = 72 images, plus 5 manual `--printify-draft` debugging calls that same afternoon (while diagnosing the Decorator-1/stock-out issue) = 30 images. **72 + 30 = 102, exact match.** Not a billing anomaly — just the combination of normal (if unlucky) automated retries and unusually heavy manual debugging landing on the same day, with no ceiling in place to catch it.
+3. **Fix: a hard daily image cap added to `IdeogramClient` itself** (`src/clients/ideogram.py`), not just to the orchestrator — so it's enforced for every caller (the daily pipeline, the standalone `design-preview` CLI command, and any future one) automatically, no per-caller wiring needed.
+   - `IDEOGRAM_DAILY_IMAGE_LIMIT` env var, default **36** — chosen as exactly one normal automated day's worst case (`DEFAULT_DAILY_LIMIT` 3 lanes × 2 attempts [initial + one QC retry] × 6 images). A single day's real cadence run always fits under it; anything beyond that (extra manual testing the same day, a bug causing extra retries, a second automated run) gets blocked with a clear `IdeogramBudgetExceededError` instead of silently spending more.
+   - Tracked in a new state file, `state/ideogram_usage_state.json` (`{"date": ..., "images_used": ...}`), by UTC date — mirrors `EtsyClient`'s existing weekly-query-cap pattern. **Tracked in git** (added to `.gitignore`'s carve-out list and the GitHub Actions workflow's state-commit step) since it has to hold across separate GitHub Actions runs, which are ephemeral checkouts — same reasoning as `cadence_state.json`/`etsy_client_state.json`/`etsy_tokens.json`.
+   - Budget is checked *before* a request is sent (raises before any HTTP call if it would exceed the cap) but only recorded *after* a successful response — a request Ideogram itself rejects (bad auth, insufficient balance, a disallowed prompt) never actually generated anything, so it must not count against the day's budget. Verified with a dedicated test (`test_generate_failed_request_does_not_count_against_budget`).
+   - When a lane hits the cap mid-run, the resulting `IdeogramBudgetExceededError` propagates through the existing generic exception handling in `_process_lane()` — no new orchestrator-level plumbing needed, it just surfaces as a normal `skipped_error` with a clear message.
+   - 7 new tests in `tests/test_ideogram_client.py` (raises before sending, accumulates across calls, **persists across separate `IdeogramClient` instances** — the actual point, since separate process invocations is exactly how the 102-image day happened — resets on a new UTC date, failed requests don't count, default-36, env-var override). **361 tests passing, ruff clean.**
+   - Seeded `state/ideogram_usage_state.json` with `{"date": "2026-07-27", "images_used": 0}` — accurate, since all 3 of today's real attempts (item 1) failed before Ideogram ever generated anything.
+
+---
+
 ## Configuration state (locked/current)
 
 ### Printify blueprint/provider (migrated 2026-07-26)
@@ -274,6 +288,7 @@ Evan chose full automation over a human approval queue — accepts small % of im
 - `assets/mockup_templates/` — 14 active extracted mockup templates (background photos + placement data); `mug_02`, `mug_04`, `mug_14`, `mug_34`, `mug_37`, `mug_38` permanently excluded 2026-07-21
 - `scripts/extract_mockup_templates.py` — one-time extraction script, re-run only to add more templates
 - `src/clients/etsy_client.py` — OAuth (`listings_w` live-authorized), `get_listing()`, `upload_listing_image()`
+- `src/clients/ideogram.py` — includes the 2026-07-27 daily image budget (`IDEOGRAM_DAILY_IMAGE_LIMIT`, `state/ideogram_usage_state.json`)
 
 ---
 
@@ -303,7 +318,9 @@ Full list in the auto-loaded memory file. Highlights:
 
 ## Immediate next session priorities
 
-1. **Decorator-1 error: RESOLVED, migration verified.** Root cause was provider 1 going out of stock; migrated to blueprint 478/provider 29 (Monster Digital), verified `is_available:true` via an isolated direct-API test. See "What changed 2026-07-26 (continued)". **Not yet done: an actual real publish (draft or live) on the new blueprint/provider** — the isolated test proved the API accepts it, but no full pipeline run has gone through Printify on 478/29 yet. That's the natural next step, e.g. `python -m src.cli daily --lane freshwater_fishing --printify-draft` (retry if QC-rejected — that's normal, unrelated variance) to confirm the whole chain including mockup compositing at the new 2475×1155 aspect ratio looks right before resuming live publishes.
-2. **All 12 previously-live listings are currently deactivated (state=edit, off the market).** The shop currently has **zero active listings**. Once the new blueprint/provider is confirmed working end-to-end (priority 1), decide whether to: (a) resume normal daily cadence to publish fresh listings on the new provider, (b) reactivate any of the 7 deactivated listings (their Printify products still point at the old, out-of-stock blueprint 68/provider 1 — reactivating on Etsy wouldn't fix their fulfillability; they'd need to be recreated against 478/29 to actually be sellable again), or (c) both. GitHub Actions' daily cron is still enabled and will attempt real publishes on 478/29 at the next scheduled run unless paused first.
-3. **Pending decision: drop personalization shop-wide, go 100% fixed-price.** See "What changed 2026-07-26" item 2. Not yet decided — next step is pulling real per-track sales numbers before deciding. Unrelated to the provider migration.
-4. Resume the normal daily cadence using `--printify-draft` for any further testing, never a bare `daily` command without a flag unless truly ready to go live.
+1. **Ideogram account needs attention — blocking, not a code issue.** See "What changed 2026-07-27" item 1: insufficient balance (HTTP 402) and a 401 auth rejection on the same day. Check ideogram.ai's dashboard for balance and API key validity before anything else — no lane can run until this is resolved, independent of the Printify migration.
+2. **Decorator-1 error: migration believed correct but still NOT fully proven end-to-end.** Root cause was provider 1 going out of stock; migrated to blueprint 478/provider 29 (Monster Digital), verified `is_available:true` via an isolated direct-API test (2026-07-26). The first attempt at a *real* full pipeline run through it (2026-07-27) never reached Printify at all — it failed at Ideogram first (priority 1). Once Ideogram is fixed, retry e.g. `python -m src.cli daily --lane freshwater_fishing --printify-draft` (retry if QC-rejected — that's normal, unrelated variance) to confirm the whole chain including mockup compositing at the new 2475×1155 aspect ratio looks right before resuming live publishes.
+3. **All 12 previously-live listings are currently deactivated (state=edit, off the market).** The shop currently has **zero active listings**. Once the new blueprint/provider is confirmed working end-to-end (priority 2), decide whether to: (a) resume normal daily cadence to publish fresh listings on the new provider, (b) reactivate any of the 7 deactivated listings (their Printify products still point at the old, out-of-stock blueprint 68/provider 1 — reactivating on Etsy wouldn't fix their fulfillability; they'd need to be recreated against 478/29 to actually be sellable again), or (c) both. GitHub Actions' daily cron is still enabled and will attempt real publishes on 478/29 at the next scheduled run unless paused first — it will also just fail again at Ideogram until priority 1 is resolved.
+4. **New: a hard 36-image/day Ideogram cap is now enforced** (`IDEOGRAM_DAILY_IMAGE_LIMIT`, see "What changed 2026-07-27" item 3). If a legitimately busy day (heavy manual testing + a real automated run) hits `IdeogramBudgetExceededError`, that's the cap working as designed — raise the env var for that day rather than treating it as a bug.
+5. **Pending decision: drop personalization shop-wide, go 100% fixed-price.** See "What changed 2026-07-26" item 2. Not yet decided — next step is pulling real per-track sales numbers before deciding. Unrelated to the provider migration.
+6. Resume the normal daily cadence using `--printify-draft` for any further testing, never a bare `daily` command without a flag unless truly ready to go live.

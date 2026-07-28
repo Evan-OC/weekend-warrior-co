@@ -86,6 +86,7 @@ jobs:
           PRICE_DROPDOWN_PERSONALIZED_USD: "26"
           SHOP_WIDE_DISCOUNT_PCT: "20"
           WEEKLY_QUERY_CAP: "500"
+          IDEOGRAM_DAILY_IMAGE_LIMIT: "36"
           LOG_LEVEL: "INFO"
           DRY_RUN_MODE: "false"
         run: python -m src.cli daily
@@ -100,7 +101,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add state/cadence_state.json state/etsy_client_state.json state/etsy_tokens.json output/published/ output/publish_queue/
+          git add state/cadence_state.json state/etsy_client_state.json state/etsy_tokens.json state/ideogram_usage_state.json output/published/ output/publish_queue/
           if git diff --cached --quiet; then
             echo "No state changes to commit."
           else
