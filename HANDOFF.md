@@ -16,7 +16,7 @@
 
 ## Where the project is right now
 
-**Codebase status: 361 tests passing, ruff clean.** (One pre-existing unrelated `etsy_client.py` mypy error, long-standing, not blocking.)
+**Codebase status: 365 tests passing, ruff clean.** (One pre-existing unrelated `etsy_client.py` mypy error, long-standing, not blocking.)
 
 **Shop status: LIVE on Etsy.** Shop name "Weekend Warrior Co.", connected to Printify.
 
@@ -213,6 +213,12 @@ The full chain (real publish → Etsy sync → local composite → Etsy image up
    - **This closes out both of the last two sessions' blocking issues** (the Decorator-1/provider-1-out-of-stock incident from 2026-07-26, and the Ideogram-401 incident from 2026-07-27) — the shop went from **zero active listings** (after the 2026-07-26/27 deactivation) back to 3 real live listings, on the new blueprint/provider, with a working automation pipeline.
 3. **The new daily image budget (see 2026-07-27 above) is confirmed working under real load too** — this run's 3 lanes (one needing a retry) used 24 images, tracked correctly in `state/ideogram_usage_state.json` and committed back by the workflow. (One caveat: the 1-image diagnostic call in item 1 was a raw `httpx` call outside `IdeogramClient`, so it doesn't appear in the tracked count — a one-time, harmless under-count of 1 image, not a bug in the budget logic itself.)
 4. **Local git housekeeping note, not a bug:** a stale local edit to `state/ideogram_usage_state.json` (from seeding it before item 1's diagnostic test) was discarded (`git checkout --`) in favor of the real run's authoritative, already-pushed count, rather than fighting a rebase over it.
+5. **Shop sections added, one per lane (8 total), following a research pass comparing our shop against real top-selling Etsy competitors.** Evan asked for a competitive audit first (no implementation) — findings: our 3-listing catalog vs. a real competitor's 118 listings/2.3k sales/469 reviews was the standout gap, plus personalization being far more central to top-ranking listings in this niche than our current mix, plus a real tension between our short 2026-07-21 title format and the long keyword-bulleted titles actually ranking for competitors (flagged, not changed). Full write-up is in the conversation, not duplicated here.
+   - **New blocker hit and resolved: shop sections require the `shops_w` OAuth scope**, which the existing token didn't have — live-verified via a real 403 (`"Access token lacks scope for this request (requires scope: shops_w)"`). Added `shops_w` to `OAUTH_SCOPES` in `src/clients/etsy_client.py` and had Evan re-run `python -m src.cli etsy-auth` (interactive, his own browser/login — not something Claude does on a user's behalf) to grant it. Same "adding a scope requires re-authorization" pattern as the 2026-07-16 `listings_w` addition.
+   - **New, real (not one-off-script) `EtsyClient` methods**: `list_shop_sections()` (read-only, composite key only, no `shops_w` needed), `create_shop_section()`, `set_listing_section()` (both require `shops_w`). Unlike the 2026-07-21/2026-07-26 one-off title/price/state PATCH fixes, these are built as reusable methods since section assignment is a recurring publish-time need, not a one-time fix. 10 new/existing tests in `tests/test_etsy_client.py` (including a regression test for the exact 403 seen live). 365 tests passing, ruff clean.
+   - **Created all 8 sections** (Pickleball, Golf, Freshwater Fishing, Saltwater Fishing, Boating, Hunting, Skiing, Camping & Hiking) and **assigned the 3 currently-live listings** to their matching section, via a one-off script (not committed — same pattern as the listing-deactivation script from 2026-07-26). Verified via Etsy's own API afterward: each listing's `shop_section_id` matches, and `GET .../sections` shows the right `active_listing_count` per section (1/1/1/0/0/0/0/0). The section IDs are stable and recorded in HANDOFF's "Configuration state" below.
+   - **Not yet done, a natural follow-up, NOT assumed/built without asking**: nothing in `src/pipeline/orchestrator.py` auto-assigns new listings to their lane's section at publish time — today's 3 sections got populated by a manual backfill script, but tomorrow's automated publishes will land with no section unless this gets wired in. Flagged for Evan to decide, not built proactively (see "Immediate next session priorities").
+   - **Storefront UI caveat**: the section filter list didn't visibly render in the shop's left sidebar in a live browser check immediately after — likely just an Etsy rendering/caching nuance given some sections have only 1 item and 5 have 0, not a data problem (the API is unambiguous and is the ground truth here). Worth a glance next time the shop is checked, not treated as a red flag on its own.
 
 ---
 
@@ -221,6 +227,20 @@ The full chain (real publish → Etsy sync → local composite → Etsy image up
 ### Printify blueprint/provider (migrated 2026-07-26)
 - `PRINTIFY_BLUEPRINT_ID=478` ("Ceramic Mug, 11oz/15oz"), `PRINTIFY_PROVIDER_ID=29` ("Monster Digital"), variant 65216 (11oz). Print area: 2475×1155px, dye-sublimation, single "front" placeholder — read dynamically via `get_variants()`, not hardcoded.
 - Previously blueprint 68 ("Mug 11oz") / provider 1 ("SPOKE Custom Products"), variant 33719, 2700×1120px — abandoned after provider 1 went out of stock (`is_available:false` shop-wide) with no alternate provider available under blueprint 68. See "What changed 2026-07-26 (continued)" above.
+
+### Shop sections (added 2026-07-28, IDs are stable — don't recreate)
+| Lane | shop_section_id |
+|---|---|
+| pickleball | 59601445 |
+| golf | 59601447 |
+| freshwater_fishing | 59584940 |
+| saltwater_fishing | 59601449 |
+| boating | 59584942 |
+| hunting | 59584944 |
+| skiing | 59584946 |
+| camping_hiking | 59584948 |
+
+Nothing in the orchestrator assigns these automatically yet — see "Immediate next session priorities."
 
 ### Pricing (from `.env`)
 - `PRICE_FIXED_VARIANT_USD=22`
@@ -335,4 +355,6 @@ Full list in the auto-loaded memory file. Highlights:
 2. **The other 9 previously-deactivated listings are still off the market (state=edit).** Their Printify products still point at the old, out-of-stock blueprint 68/provider 1 — reactivating them on Etsy as-is would NOT make them fulfillable again; they'd need to be recreated against blueprint 478/29 to actually sell. Decide whether to just let the normal daily cadence naturally repopulate the shop over time (current default — GitHub Actions cron is enabled and working now), or manually prioritize recreating any of the 9 specific designs.
 3. **The 36-image/day Ideogram cap is enforced and confirmed working under real load** (`IDEOGRAM_DAILY_IMAGE_LIMIT`, see "What changed 2026-07-27" item 3 and 2026-07-28 item 3). If a legitimately busy day (heavy manual testing + a real automated run) hits `IdeogramBudgetExceededError`, that's the cap working as designed — raise the env var for that day rather than treating it as a bug.
 4. **Pending decision: drop personalization shop-wide, go 100% fixed-price.** See "What changed 2026-07-26" item 2. Not yet decided — next step is pulling real per-track sales numbers before deciding. Unrelated to the provider migration.
-5. Resume the normal daily cadence using `--printify-draft` for any further testing, never a bare `daily` command without a flag unless truly ready to go live.
+5. **8 shop sections now exist (see "Configuration state") but new publishes don't get auto-assigned to one.** Decide whether to wire `EtsyClient.set_listing_section()` into `orchestrator.py`'s publish path (lane -> section_id lookup, probably a small config/constant mapping since the section IDs are now stable) so future automated publishes land in the right section without another manual backfill. Not built yet — this is a real gap, not an oversight to ignore.
+6. **From the competitive research pass (2026-07-28, see conversation, not fully reproduced in this doc): catalog size (3 vs. 100+ for real competitors) is likely the single biggest lever**, personalization is more central to this niche than our current mix suggests, and the 2026-07-21 short-title decision is in real tension with what's actually ranking for competitors (long, keyword-bulleted titles) — flagged for a conscious decision, not changed.
+7. Resume the normal daily cadence using `--printify-draft` for any further testing, never a bare `daily` command without a flag unless truly ready to go live.

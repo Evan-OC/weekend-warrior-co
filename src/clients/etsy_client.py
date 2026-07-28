@@ -67,10 +67,15 @@ OAUTH_REDIRECT_URI = "http://localhost:8000/callback"
 # to reach the Etsy listing directly since Printify's own `images` field was
 # verified live to be read-only/unwritable (see
 # src/pipeline/mockup_compositor.py).
+# shops_w added 2026-07-28 for create_shop_section()/update_listing_section()
+# (src/clients/etsy_client.py) — organizing listings into per-lane shop
+# sections. Verified live: a create-section call with the old token set
+# failed 403 "Access token lacks scope for this request (requires scope:
+# shops_w)" before this was added.
 # Adding a scope changes what the OAuth consent screen asks the user to
 # approve, so this requires re-running run_oauth_authorization_flow() (a
 # one-time, interactive step) even if tokens already exist from before.
-OAUTH_SCOPES = ["listings_r", "listings_w", "shops_r", "transactions_r"]
+OAUTH_SCOPES = ["listings_r", "listings_w", "shops_r", "shops_w", "transactions_r"]
 
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -412,6 +417,70 @@ class EtsyClient:
             raise EtsyClientError(
                 f"upload_listing_image non-JSON response for listing {listing_id}"
             ) from exc
+
+    # --- Layer D: shop sections (2026-07-28) ---------------------------------
+    # Organizing listings into per-lane sections in the storefront. Requires
+    # the `shops_w` OAuth scope on top of whatever a token already has — same
+    # re-auth requirement as listings_w above; verified live: a create-section
+    # call with the old token set failed 403 "Access token lacks scope for
+    # this request (requires scope: shops_w)".
+
+    async def list_shop_sections(self, shop_id: int) -> list[dict]:
+        """GET /v3/application/shops/{shop_id}/sections — read-only, works with
+        the composite x-api-key alone (no shops_w needed, verified live)."""
+        url = f"{PATTERNS['api_base_url']}/shops/{shop_id}/sections"
+        headers = {"x-api-key": self._composite_client_id()}
+        async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
+            resp = await client.get(url, headers=headers)
+        if resp.status_code >= 400:
+            raise EtsyClientError(f"list_shop_sections HTTP {resp.status_code}: {resp.text[:200]}")
+        try:
+            return resp.json().get("results", [])
+        except ValueError as exc:
+            raise EtsyClientError("list_shop_sections non-JSON response") from exc
+
+    async def create_shop_section(self, shop_id: int, title: str) -> dict:
+        """POST /v3/application/shops/{shop_id}/sections — requires shops_w."""
+        access_token = await self._get_access_token()
+        headers = {
+            "x-api-key": self._composite_client_id(),
+            "Authorization": f"Bearer {access_token}",
+        }
+        url = f"{PATTERNS['api_base_url']}/shops/{shop_id}/sections"
+        async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
+            resp = await client.post(url, headers=headers, json={"title": title})
+        if resp.status_code >= 400:
+            raise EtsyClientError(
+                f"create_shop_section HTTP {resp.status_code} for {title!r}: {resp.text[:300]}"
+            )
+        try:
+            return resp.json()
+        except ValueError as exc:
+            raise EtsyClientError(f"create_shop_section non-JSON response for {title!r}") from exc
+
+    async def set_listing_section(self, shop_id: int, listing_id: int, shop_section_id: int) -> dict:
+        """PATCH /v3/application/shops/{shop_id}/listings/{listing_id} with
+        shop_section_id — the shop-scoped listing-update endpoint (same one
+        used for the one-off title/description/state fixes in earlier
+        sessions, see HANDOFF.md's 2026-07-21/2026-07-26 entries), now given a
+        real method since section assignment is a recurring publish-time
+        operation, not a one-off manual fix. Requires shops_w."""
+        access_token = await self._get_access_token()
+        headers = {
+            "x-api-key": self._composite_client_id(),
+            "Authorization": f"Bearer {access_token}",
+        }
+        url = f"{PATTERNS['api_base_url']}/shops/{shop_id}/listings/{listing_id}"
+        async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
+            resp = await client.patch(url, headers=headers, json={"shop_section_id": shop_section_id})
+        if resp.status_code >= 400:
+            raise EtsyClientError(
+                f"set_listing_section HTTP {resp.status_code} for listing {listing_id}: {resp.text[:300]}"
+            )
+        try:
+            return resp.json()
+        except ValueError as exc:
+            raise EtsyClientError(f"set_listing_section non-JSON response for listing {listing_id}") from exc
 
     # --- Layer B: Etsy Open API v3 (listings/active) ------------------------
 
