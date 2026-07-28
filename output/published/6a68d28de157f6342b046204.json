@@ -1,0 +1,50 @@
+{
+  "printify_product_id": "6a68d28de157f6342b046204",
+  "etsy_url": null,
+  "lane": "camping_hiking",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "camping_hiking",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Trailblazer Crest",
+    "visual_description": "A bold heraldic shield emblem centered on the badge, outlined in a thick warm_brown rope border. Inside the shield, a mustard mountain peak rises behind two crossed forest_green axes, flanked by a pair of tall pine trees in forest_green. A small warm_rust lantern glows at the shield's base point. Along the top of the shield, the phrase 'WILD TRAIL LEGENDS' curves in bold cream condensed slab-serif letters that sit directly on the forest_green shield background, giving strong cream-on-green contrast. Below the shield, a ribbon banner in warm_rust unfurls with the words 'CAMP LIFE' lettered in cream condensed sans, contrasting sharply against the rust ribbon. The whole badge sits on a cream circular background with a fine halftone screenprint distress texture at 15% opacity, giving the emblem a worn vintage stamp look.",
+    "seo_anchor_keyword": "camping mugs bulk"
+  },
+  "keyword_allocation": {
+    "primary": "camping mugs bulk",
+    "secondary": [
+      "trail runner mug",
+      "custom camping mugs with logo"
+    ],
+    "long_tails": [
+      "custom camping mug with lid",
+      "camping mug in a box",
+      "national park lover mug",
+      "national park mug",
+      "mountain hiking mug"
+    ],
+    "attributes": {
+      "recipient": "Hiker",
+      "style": "Rustic",
+      "primary_color": "Green",
+      "secondary_color": "Brown"
+    },
+    "rationale": "With no specific design brief, we lean on the highest-scoring genuinely mug-relevant terms—'camping mugs bulk' leads for its strong autocomplete rank and low competition, paired with niche complementary terms like 'trail runner mug' and 'custom camping mugs with logo' for added reach; the long-tails target lower-competition, still-relevant phrases (national park, mountain hiking, lidded/boxed camping mugs) that fit a woodsy outdoor aesthetic.",
+    "degraded": false
+  },
+  "published_at": "2026-07-28T16:04:21.068429Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/camping_hiking_20260728T155914841377_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a68d28de157f6342b046204/65216/6310/camping-mugs-bulk-trailblazer-crest-vintage-badge-design.jpg?camera_label=front",
+    "output/mockups/6a68d28de157f6342b046204/mug_46.png",
+    "output/mockups/6a68d28de157f6342b046204/mug_47.png",
+    "output/mockups/6a68d28de157f6342b046204/mug_07.png",
+    "output/mockups/6a68d28de157f6342b046204/mug_09.png",
+    "output/mockups/6a68d28de157f6342b046204/mug_22.png"
+  ]
+}

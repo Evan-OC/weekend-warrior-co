@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6a68d407e83a17693b0f94de",
+  "etsy_url": null,
+  "lane": "hunting",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "hunting",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Loyal Retriever Badge",
+    "visual_description": "A circular outdoor emblem badge featuring a warm-brown outer ring with a mustard rope-twist border. At the center, a loyal retriever dog stands proudly among cattail reeds with a mallard duck gently held in its mouth, rendered in warm rust and forest-green tones against a cream backdrop suggesting a misty wetland dawn. The curved top arc of the badge displays 'RETRIEVER PRIDE' in bold vintage condensed slab serif letters in cream, contrasting strongly against the warm-brown ring behind it. A horizontal ribbon banner crosses the bottom third in forest green, bearing the words 'DUCK CAMP' in bold cream lettering that pops against the dark green ribbon. A fine halftone screenprint distress texture is layered over the whole badge at low opacity for a weathered vintage feel.",
+    "seo_anchor_keyword": "waterfowl hunter mug"
+  },
+  "keyword_allocation": {
+    "primary": "waterfowl hunter mug",
+    "secondary": [
+      "duck hunting mug",
+      "custom hunting mug"
+    ],
+    "long_tails": [
+      "hunting camp mug",
+      "personalized hunting mug",
+      "turkey hunting gift for man",
+      "funny hunting mug",
+      "bow hunter gift"
+    ],
+    "attributes": {
+      "occasion": "Christmas",
+      "recipient": "him",
+      "holiday": "Christmas",
+      "style": "rustic",
+      "primary_color": "brown",
+      "secondary_color": "green",
+      "personalization_type": "name"
+    },
+    "rationale": "Waterfowl hunter mug tops the list with the best score and low competition, so it anchors the listing, while duck and custom hunting mug reinforce core search intent; long tails target camp, personalization, turkey, funny, and bow hunter niches with lower competition for extra ranking opportunities.",
+    "degraded": false
+  },
+  "published_at": "2026-07-28T16:10:50.497229Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/hunting_20260728T160421068865_retry_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a68d407e83a17693b0f94de/65216/6310/waterfowl-hunter-hunting-mug-loyal-retriever-badge-vintage-badge-design.jpg?camera_label=front",
+    "output/mockups/6a68d407e83a17693b0f94de/mug_26.png",
+    "output/mockups/6a68d407e83a17693b0f94de/mug_28.png",
+    "output/mockups/6a68d407e83a17693b0f94de/mug_39.png",
+    "output/mockups/6a68d407e83a17693b0f94de/mug_40.png",
+    "output/mockups/6a68d407e83a17693b0f94de/mug_41.png"
+  ]
+}

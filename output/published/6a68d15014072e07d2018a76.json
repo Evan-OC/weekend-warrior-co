@@ -1,0 +1,51 @@
+{
+  "printify_product_id": "6a68d15014072e07d2018a76",
+  "etsy_url": null,
+  "lane": "saltwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "saltwater_fishing",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Deep Water Sentinel Badge",
+    "visual_description": "A classic vintage police-shield badge with scalloped top edge and pointed bottom, deep teal shield field bordered in weathered-white piping. Center of the shield features a bold anchor crossed with a swordfish bill, flanked by small starburst rays in rope-tan. Curved along the top arc in rust-colored bold slab-serif letters reads 'SALTWATER PATROL', contrasting sharply against the teal field. A navy ribbon banner stretches beneath the center emblem with weathered-white lettering reading 'HOME WATERS', the pale text standing out clearly against the dark navy ribbon. Halftone screenprint distress texture washes over the whole design at low opacity, giving it a weathered tin-badge feel. The entire shield is a complete, finished illustration with no gaps or unused space.",
+    "seo_anchor_keyword": "custom saltwater fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "custom saltwater fishing mug",
+    "secondary": [
+      "saltwater fishing mug",
+      "offshore fishing mug"
+    ],
+    "long_tails": [
+      "redfish fishing mug",
+      "snook fishing mug",
+      "mahi mahi fishing mug",
+      "tarpon mug",
+      "inshore fishing gift"
+    ],
+    "attributes": {
+      "recipient": "Fisherman",
+      "style": "Nautical",
+      "primary_color": "Navy Blue",
+      "secondary_color": "White",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "Custom saltwater fishing mug leads with top autocomplete rank and very low competition, ideal for a personalized nautical-themed mug shop, while saltwater/offshore fishing mug reinforce the core niche with similarly low result counts. Species-specific long tails (redfish, snook, mahi mahi, tarpon) and inshore fishing gift target niche anglers with strong ranking potential and minimal competition.",
+    "degraded": false
+  },
+  "published_at": "2026-07-28T15:59:14.840886Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/saltwater_fishing_20260728T155425700983_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a68d15014072e07d2018a76/65216/6310/saltwater-fishing-mug-deep-water-sentinel-badge-vintage-badge-design.jpg?camera_label=front",
+    "output/mockups/6a68d15014072e07d2018a76/mug_41.png",
+    "output/mockups/6a68d15014072e07d2018a76/mug_42.png",
+    "output/mockups/6a68d15014072e07d2018a76/mug_43.png",
+    "output/mockups/6a68d15014072e07d2018a76/mug_44.png",
+    "output/mockups/6a68d15014072e07d2018a76/mug_45.png"
+  ]
+}
