@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a6a14c48f749676250631b4",
+  "etsy_url": null,
+  "lane": "boating",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "boating",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Reel Legends Crest",
+    "visual_description": "A varsity shield badge with deep teal shield interior bordered by rope_tan rope trim. At the center, two crossed fishing rods overlay a large vintage fishing reel rendered in weathered_white and rust detailing, with a leaping fish silhouette arcing behind the crossed rods. Curved along the top of the shield is the phrase 'REEL LEGENDS' in bold retro condensed slab-serif weathered_white lettering, strongly contrasting the deep teal shield background. A rust ribbon banner sweeps across the bottom of the shield with the phrase 'CERTIFIED ANGLER' in bold navy lettering, contrasting sharply against the rust banner. Halftone screenprint distress texture is applied subtly across the whole badge for an authentic vintage feel.",
+    "seo_anchor_keyword": "sport fisher mug"
+  },
+  "keyword_allocation": {
+    "primary": "sport fisher mug",
+    "secondary": [
+      "pontoon boat mug",
+      "boat name mug"
+    ],
+    "long_tails": [
+      "custom boat mug",
+      "personalized boat mug",
+      "funny boat mug",
+      "sailboat mug",
+      "boat retirement gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Dad",
+      "style": "Nautical",
+      "primary_color": "Navy Blue",
+      "secondary_color": "White",
+      "personalization_type": "Boat Name"
+    },
+    "rationale": "Sport fisher mug leads with the best autocomplete rank and lowest competition, while pontoon boat mug and boat name mug reinforce the nautical/boating niche with strong demand; the long tails capture personalization and retirement-gift angles that have room to rank given moderate result counts.",
+    "degraded": false
+  },
+  "published_at": "2026-07-29T14:59:08.923677Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/boating_20260729T145450913048_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a6a14c48f749676250631b4/65216/6310/sport-fisher-boating-mug-reel-legends-crest-retro-badge-design.jpg?camera_label=front",
+    "output/mockups/6a6a14c48f749676250631b4/mug_47.png",
+    "output/mockups/6a6a14c48f749676250631b4/mug_07.png",
+    "output/mockups/6a6a14c48f749676250631b4/mug_09.png",
+    "output/mockups/6a6a14c48f749676250631b4/mug_22.png",
+    "output/mockups/6a6a14c48f749676250631b4/mug_26.png"
+  ]
+}

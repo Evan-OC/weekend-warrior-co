@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a6a13af8f749676250630cd",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Dink Responsibly Varsity Shield",
+    "visual_description": "A classic varsity shield badge in forest green with a warm rust border, centered on a crossed pair of pickleball paddles behind a mustard pickleball with halftone screenprint texture at 15% opacity for a worn vintage look. Above the shield, bold cream-colored condensed slab-serif letters curve along the top arc reading 'DINK RESPONSIBLY' in strong contrast against the forest green background. Below the shield, a warm brown ribbon banner unfurls with mustard-colored condensed sans letters reading 'PADDLE PLEDGE', the warm brown providing strong contrast to the bright mustard text. The shield outline is double-stroked in cream for depth, with small starburst accents in warm rust flanking the crossed paddles.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "pickleball team mug",
+      "custom pickleball mug"
+    ],
+    "long_tails": [
+      "personalized pickleball mug",
+      "pickleball mom mug",
+      "funny pickleball mug",
+      "pickleball retirement gift",
+      "pickleball coach gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Pickleball Player",
+      "style": "Woodsy",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "\"Dink responsibly mug\" leads with the lowest competition and highest score while staying witty and on-theme, paired with strong team/custom keywords and long-tails targeting personalization and gifting niches (mom, retirement, coach) to capture varied search intent with room to rank.",
+    "degraded": false
+  },
+  "published_at": "2026-07-29T14:54:50.912610Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/pickleball_20260729T144930777108_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a6a13af8f749676250630cd/65216/6310/dink-responsibly-pickleball-mug-dink-responsibly-varsity-shield-vintage-badge-design.jpg?camera_label=front",
+    "output/mockups/6a6a13af8f749676250630cd/mug_42.png",
+    "output/mockups/6a6a13af8f749676250630cd/mug_43.png",
+    "output/mockups/6a6a13af8f749676250630cd/mug_44.png",
+    "output/mockups/6a6a13af8f749676250630cd/mug_45.png",
+    "output/mockups/6a6a13af8f749676250630cd/mug_46.png"
+  ]
+}
