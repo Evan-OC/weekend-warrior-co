@@ -1,7 +1,7 @@
 {
-  "last_daily_run": "2026-07-29T15:18:59.028290Z",
+  "last_daily_run": "2026-07-29T15:59:00.183454Z",
   "published_today": 2,
-  "lane_rotation_cursor": 3,
+  "lane_rotation_cursor": 4,
   "fallback_mode": false,
   "fallback_reason": null,
   "last_weekly_run": null,
@@ -9,7 +9,7 @@
     "pickleball": 2,
     "boating": 2,
     "freshwater_fishing": 4,
-    "golf": 0,
+    "golf": 1,
     "saltwater_fishing": 6,
     "camping_hiking": 0,
     "hunting": 1,
