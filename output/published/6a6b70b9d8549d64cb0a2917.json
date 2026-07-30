@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a6b70b9d8549d64cb0a2917",
+  "etsy_url": null,
+  "lane": "hunting",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "hunting",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Mallard Burst Shield",
+    "visual_description": "A vintage varsity shield badge in forest green with a cream inner field, centered on a mallard duck bursting upward mid-flight, wings spread wide, rendered in bold flat vintage-illustration linework with mustard and warm-rust highlights on the wing feathers and a warm-brown outlined body. The shield has a thick cream border with a subtle halftone screenprint distress texture at 15 percent opacity. Curved along the top arc of the shield in bold condensed slab-serif lettering reads 'CERTIFIED WATERFOWLER' in cream, strongly contrasting against the forest-green shield background. Below the duck, a ribbon banner in warm-rust sweeps across the lower portion of the shield with 'MARSH LEGENDS' lettered in cream condensed slab-serif, contrasting sharply against the rust banner. Cattail reeds flank the shield's base for framing.",
+    "seo_anchor_keyword": "waterfowl hunter mug"
+  },
+  "keyword_allocation": {
+    "primary": "waterfowl hunter mug",
+    "secondary": [
+      "elk hunting mug",
+      "duck hunting mug"
+    ],
+    "long_tails": [
+      "custom hunting mug",
+      "hunting camp mug",
+      "personalized hunting mug",
+      "turkey hunting gift for man",
+      "funny hunting mug"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-07-30T15:44:05.013267Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/hunting_20260730T153757265978_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a6b70b9d8549d64cb0a2917/65216/6310/waterfowl-hunter-hunting-mug-mallard-burst-shield-vintage-badge-design.jpg?camera_label=front",
+    "output/mockups/6a6b70b9d8549d64cb0a2917/mug_43.png",
+    "output/mockups/6a6b70b9d8549d64cb0a2917/mug_44.png",
+    "output/mockups/6a6b70b9d8549d64cb0a2917/mug_45.png",
+    "output/mockups/6a6b70b9d8549d64cb0a2917/mug_46.png",
+    "output/mockups/6a6b70b9d8549d64cb0a2917/mug_47.png"
+  ]
+}

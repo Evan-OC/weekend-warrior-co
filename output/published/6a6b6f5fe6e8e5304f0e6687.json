@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a6b6f5fe6e8e5304f0e6687",
+  "etsy_url": null,
+  "lane": "camping_hiking",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "camping_hiking",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Basecamp Lantern Badge",
+    "visual_description": "A circular outdoor emblem with a scalloped mustard-and-forest-green outer border evoking a vintage patch. At the center, a glowing oil lantern sits beside two stacked enamel camp mugs, with a small pitched tent silhouette and a scattering of stars in the background sky. The curved top arc reads 'BASECAMP NIGHTS' in bold condensed slab-serif warm-rust letters set against the cream inner background for strong contrast. A lower ribbon banner in forest green carries the text 'GATHER ROUND' in cream condensed slab-serif lettering, contrasting sharply against the green ribbon fill. Fine halftone screenprint distress texture is layered across the entire badge for an aged, screen-printed look, and pine sprigs frame the lantern on either side.",
+    "seo_anchor_keyword": "camping mug cookie cutter"
+  },
+  "keyword_allocation": {
+    "primary": "camping mug cookie cutter",
+    "secondary": [
+      "camping mugs bulk",
+      "custom camping mugs with logo"
+    ],
+    "long_tails": [
+      "custom camping mug with lid",
+      "camping mug in a box",
+      "national park lover mug",
+      "mountain hiking mug",
+      "camper gifts for girls"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-07-30T15:37:57.265572Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/camping_hiking_20260730T152904473772_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a6b6f5fe6e8e5304f0e6687/65216/6310/camping-mug-cookie-cutter-basecamp-lantern-badge-vintage-badge-design.jpg?camera_label=front",
+    "output/mockups/6a6b6f5fe6e8e5304f0e6687/mug_28.png",
+    "output/mockups/6a6b6f5fe6e8e5304f0e6687/mug_39.png",
+    "output/mockups/6a6b6f5fe6e8e5304f0e6687/mug_40.png",
+    "output/mockups/6a6b6f5fe6e8e5304f0e6687/mug_41.png",
+    "output/mockups/6a6b6f5fe6e8e5304f0e6687/mug_42.png"
+  ]
+}
