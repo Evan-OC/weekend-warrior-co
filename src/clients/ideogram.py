@@ -45,14 +45,18 @@ COST_PER_IMAGE_USD = 0.08  # V_2 pricing at time of build — verify current at 
 # 2026-07-27 incident: a combination of 2 unattended GitHub Actions runs (6
 # lanes, each retrying once) plus manual debugging that same day burned 102
 # images ($8.16) with no ceiling — the trigger for adding a hard daily cap.
-# 36 = DEFAULT_DAILY_LIMIT lanes (3) x worst case 2 attempts (initial + one
-# QC retry, see orchestrator.py's qc_retry_count_today) x num_images (6) —
-# exactly one normal automated day's worst-case budget, so a single day's
-# real cadence run always fits under it; anything beyond that (extra manual
-# testing the same day, a second automated run, a bug causing extra retries)
-# gets blocked instead of silently spending more. Override via
-# IDEOGRAM_DAILY_IMAGE_LIMIT in .env if this ever needs to change.
-DEFAULT_DAILY_IMAGE_LIMIT = 36
+# Originally 36 (DEFAULT_DAILY_LIMIT lanes (3) x worst case 2 attempts
+# (initial + one QC retry) x num_images (6)).
+#
+# Lowered to 18 on 2026-08-03 (Evan, cost containment) after the 07-29/07-30
+# window showed QC retries essentially never rescue a lane (0-for-4
+# observed) — orchestrator.py's MAX_QC_RETRIES_PER_LANE was set to 0 the
+# same day, so the real worst case is now 3 lanes x 1 attempt x 6 images.
+# 18 tracks that exactly, no slack — a single day's real cadence run still
+# always fits under it; anything beyond that (manual testing the same day,
+# a second automated run) gets blocked instead of silently spending more.
+# Override via IDEOGRAM_DAILY_IMAGE_LIMIT in .env if this ever needs to change.
+DEFAULT_DAILY_IMAGE_LIMIT = 18
 
 MAX_ATTEMPTS = 3
 BACKOFF_BASE_SECONDS = 1.0

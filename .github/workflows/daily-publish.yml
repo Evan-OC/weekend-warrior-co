@@ -86,7 +86,7 @@ jobs:
           PRICE_DROPDOWN_PERSONALIZED_USD: "26"
           SHOP_WIDE_DISCOUNT_PCT: "20"
           WEEKLY_QUERY_CAP: "500"
-          IDEOGRAM_DAILY_IMAGE_LIMIT: "36"
+          IDEOGRAM_DAILY_IMAGE_LIMIT: "18"
           LOG_LEVEL: "INFO"
           DRY_RUN_MODE: "false"
         run: python -m src.cli daily

@@ -323,10 +323,10 @@ async def test_generate_budget_resets_on_a_new_day(monkeypatch, tmp_path):
     assert len(result.images) == 6
 
 
-async def test_daily_image_limit_defaults_to_36(monkeypatch, tmp_path):
+async def test_daily_image_limit_defaults_to_18(monkeypatch, tmp_path):
     monkeypatch.delenv("IDEOGRAM_DAILY_IMAGE_LIMIT", raising=False)
     client = IdeogramClient(api_key="test-key", usage_state_path=tmp_path / "ideogram_usage_state.json")
-    assert client.daily_image_limit == 36
+    assert client.daily_image_limit == 18
 
 
 async def test_daily_image_limit_overridable_via_env_var(monkeypatch, tmp_path):

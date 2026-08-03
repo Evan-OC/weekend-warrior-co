@@ -144,6 +144,17 @@ logger = logging.getLogger(__name__)
 # on goal justifies a higher bar for the one that ships.
 QC_PUBLISH_THRESHOLD = 82
 
+# 2026-08-03 (Evan, cost containment): retries disabled. In the 07-29/07-30
+# window every single QC retry failed again on the second attempt (0-for-4
+# observed) — the retry was just doubling Ideogram spend ($0.48/attempt,
+# num_images=6) on lanes that were never going to publish anyway; 67% of
+# that window's total Ideogram cost went to lanes that produced zero
+# listings. The retry mechanism itself (_run_lane_pipeline's
+# qc_retries_remaining path) is untouched and still fully correct — only
+# this cap changed. Set back to 1 to re-enable a single retry per lane per
+# day if this data point turns out to be unrepresentative.
+MAX_QC_RETRIES_PER_LANE = 0
+
 # Personalization fix (2026-07-08): Ideogram no longer bakes any name — or a
 # blank zone reserved for one — into the badge itself (see
 # src/agents/design_concept.py's TEXT_RULES). A name is composited on
@@ -472,11 +483,16 @@ class PipelineOrchestrator:
             return LaneOutcome(lane=lane, status="skipped_error", detail=message), state
 
         run_id = f"{lane}_{datetime.now(timezone.utc):%Y%m%dT%H%M%S%f}"
-        # Stability sprint 2 (2026-07-08): a lane gets ONE retry (new Design
-        # Concept -> a fresh batch of Ideogram candidates -> QC) if every
-        # candidate fails QC, capped via CadenceState.qc_retry_count_today so
-        # a chronically-failing lane can't loop forever across daily runs.
-        qc_retries_remaining = 0 if state.qc_retry_count_today.get(lane, 0) >= 1 else 1
+        # Stability sprint 2 (2026-07-08): a lane gets up to MAX_QC_RETRIES_PER_LANE
+        # retries (new Design Concept -> a fresh batch of Ideogram candidates
+        # -> QC) if every candidate fails QC, capped via
+        # CadenceState.qc_retry_count_today so a chronically-failing lane
+        # can't loop forever across daily runs. MAX_QC_RETRIES_PER_LANE is 0
+        # as of 2026-08-03 (see its own comment above) — this generalizes
+        # cleanly to 0 without special-casing.
+        qc_retries_remaining = max(
+            0, MAX_QC_RETRIES_PER_LANE - state.qc_retry_count_today.get(lane, 0)
+        )
         retried = False
         try:
             outcome, retried = await self._run_lane_pipeline(

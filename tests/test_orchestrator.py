@@ -1118,12 +1118,15 @@ async def test_mockup_template_rotation_not_advanced_by_printify_draft(tmp_path,
 
 
 async def test_qc_rejects_all_candidates_for_one_lane_skips_but_cadence_advances(
-    tmp_path, sport_lanes, shop_brand
+    tmp_path, sport_lanes, shop_brand, monkeypatch
 ):
     """A lane that fails QC on both the initial attempt AND the stability-
     sprint-2 retry (still 0 for 4 candidates each time) ends up rejected_qc,
     same as before the retry existed — just with one extra attempt burned in
-    between, tracked via qc_retry_count_today."""
+    between, tracked via qc_retry_count_today. Retries are disabled by
+    default since 2026-08-03 (see MAX_QC_RETRIES_PER_LANE) — re-enabled here
+    to test the mechanism itself, which is still fully correct code."""
+    monkeypatch.setattr(orchestrator_module, "MAX_QC_RETRIES_PER_LANE", 1)
     qc_judge_agent = _make_qc_judge_agent(reject_lanes=frozenset({"boating"}))
     design_concept_agent = _make_design_concept_agent()
     listing_writer_agent = _make_listing_writer_agent()
@@ -1163,11 +1166,14 @@ async def test_qc_rejects_all_candidates_for_one_lane_skips_but_cadence_advances
 
 
 async def test_qc_retry_triggers_when_first_batch_fails_and_publishes_on_success(
-    tmp_path, sport_lanes, shop_brand
+    tmp_path, sport_lanes, shop_brand, monkeypatch
 ):
     """The scenario the retry exists for: a bad-luck first Ideogram batch (0
     for 4 on QC) followed by a clean retry batch — the lane should still
-    publish today instead of being skipped."""
+    publish today instead of being skipped. Retries are disabled by default
+    since 2026-08-03 (see MAX_QC_RETRIES_PER_LANE) — re-enabled here to test
+    the mechanism itself, which is still fully correct code."""
+    monkeypatch.setattr(orchestrator_module, "MAX_QC_RETRIES_PER_LANE", 1)
     qc_judge_agent = _make_qc_judge_agent_fail_first_batch_then_pass(fail_lanes=frozenset({"boating"}))
     design_concept_agent = _make_design_concept_agent()
     printify_client = _make_printify_client()
@@ -1207,10 +1213,43 @@ async def test_qc_retry_not_triggered_when_first_attempt_passes(tmp_path, sport_
     assert state["qc_retry_count_today"] == {}
 
 
-async def test_qc_retry_capped_at_one_per_day_across_separate_runs(tmp_path, sport_lanes, shop_brand):
+async def test_qc_retry_disabled_by_default_lane_rejected_after_single_attempt(
+    tmp_path, sport_lanes, shop_brand
+):
+    """2026-08-03 (cost containment): MAX_QC_RETRIES_PER_LANE defaults to 0
+    now — a lane whose first batch fails QC must go straight to
+    rejected_qc, never burning a second Ideogram batch on a retry."""
+    qc_judge_agent = _make_qc_judge_agent(reject_lanes=frozenset({"boating"}))
+    design_concept_agent = _make_design_concept_agent()
+    orch = _build_orchestrator(
+        tmp_path,
+        sport_lanes=sport_lanes,
+        shop_brand=shop_brand,
+        qc_judge_agent=qc_judge_agent,
+        design_concept_agent=design_concept_agent,
+    )
+
+    result = await orch.run_daily(lane="boating", now=_now())
+
+    assert result.lanes[0].status == "rejected_qc"
+    assert design_concept_agent.execute.await_count == 1  # no retry — single attempt only
+
+    state = _read_cadence_state(tmp_path)
+    assert state["qc_retry_count_today"] == {}  # no retry was ever attempted, nothing to track
+
+    rejected_files = list((tmp_path / "output" / "rejected").glob("*.json"))
+    assert len(rejected_files) == 1
+
+
+async def test_qc_retry_capped_at_one_per_day_across_separate_runs(
+    tmp_path, sport_lanes, shop_brand, monkeypatch
+):
     """A lane that already burned its one retry today (persisted from an
     earlier run_daily invocation) must go straight to rejected_qc on a fresh
-    all-4-fail batch — never a second retry the same day."""
+    all-4-fail batch — never a second retry the same day. Retries are
+    disabled by default since 2026-08-03 (see MAX_QC_RETRIES_PER_LANE) —
+    re-enabled here to test the cap-across-runs logic itself."""
+    monkeypatch.setattr(orchestrator_module, "MAX_QC_RETRIES_PER_LANE", 1)
     qc_judge_agent = _make_qc_judge_agent(reject_lanes=frozenset({"golf"}))
     design_concept_agent = _make_design_concept_agent()
     orch = _build_orchestrator(
@@ -1611,7 +1650,11 @@ async def test_contrast_filter_all_candidates_rejected_triggers_existing_qc_retr
 ):
     """All 6 candidates contrast-rejected must fall into the SAME retry
     machinery all-candidates-fail-QC already uses (no new retry semantics) —
-    the lane still publishes off the second, clean attempt."""
+    the lane still publishes off the second, clean attempt. Retries are
+    disabled by default since 2026-08-03 (see MAX_QC_RETRIES_PER_LANE) —
+    re-enabled here to test the mechanism itself, which is still fully
+    correct code."""
+    monkeypatch.setattr(orchestrator_module, "MAX_QC_RETRIES_PER_LANE", 1)
     monkeypatch.setattr(
         orchestrator_module, "analyze_text_contrast", _make_analyze_text_contrast_reject_first_attempt_only()
     )
