@@ -1,7 +1,7 @@
 {
-  "last_daily_run": "2026-08-03T15:52:07.050661Z",
+  "last_daily_run": "2026-08-03T16:40:27.026571Z",
   "published_today": 0,
-  "lane_rotation_cursor": 5,
+  "lane_rotation_cursor": 0,
   "fallback_mode": false,
   "fallback_reason": null,
   "last_weekly_run": null,
@@ -11,9 +11,9 @@
     "freshwater_fishing": 1,
     "golf": 4,
     "saltwater_fishing": 4,
-    "camping_hiking": 3,
-    "hunting": 4,
-    "skiing": 5
+    "camping_hiking": 4,
+    "hunting": 5,
+    "skiing": 0
   },
   "lanes_published_today": [],
   "qc_retry_count_today": {},
