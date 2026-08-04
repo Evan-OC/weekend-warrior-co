@@ -138,11 +138,20 @@ from src.pipeline.text_composition import compose_final_badge
 logger = logging.getLogger(__name__)
 
 # Publish threshold (BLUEPRINT §6): the best passing candidate must score
-# >=82, or the whole design is skipped rather than shipping "least bad."
-# Raised from 75 in the 2026-07-09 revert alongside more candidates per
+# >=this, or the whole design is skipped rather than shipping "least bad."
+# Raised 75->82 in the 2026-07-09 revert alongside more candidates per
 # design (see IdeogramClient.generate()'s num_images default) — more shots
-# on goal justifies a higher bar for the one that ships.
-QC_PUBLISH_THRESHOLD = 82
+# on goal justified a higher bar for the one that ships.
+#
+# Lowered back to 75 on 2026-08-04 (Evan): with QC retries now disabled
+# (see MAX_QC_RETRIES_PER_LANE below, 2026-08-03) a lane gets exactly one
+# shot per day, so a stricter bar means more lanes publish nothing at all
+# rather than shipping a "good enough" design — the same day this reverted,
+# a real run rejected 3-for-3 lanes on their only attempt. This walks back
+# the 2026-07-09 reasoning now that "more shots on goal" no longer holds
+# (retries were the second shot; they're gone). Revisit alongside
+# MAX_QC_RETRIES_PER_LANE if either changes again.
+QC_PUBLISH_THRESHOLD = 75
 
 # 2026-08-03 (Evan, cost containment): retries disabled. In the 07-29/07-30
 # window every single QC retry failed again on the second attempt (0-for-4
