@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a7356e28043c365bf0c52f0",
+  "etsy_url": null,
+  "lane": "saltwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "saltwater_fishing",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Saltwater Patrol Task Force Shield",
+    "visual_description": "A vintage police-style shield badge rendered in deep navy (#1D3557) with a thick rope-tan (#C9A96E) rope-twist border. At the shield's center sits a deep teal (#2A6F73) ship's captain wheel, with two crossed fishing rods in rope-tan laid diagonally behind it, lines trailing off the shield edge. Below the wheel, a rust (#B25A3E) anchor anchors the lower point of the shield. Fine halftone screenprint distress texture at 15% opacity gives the whole badge a weathered, sun-bleached look. Curving along the top inner arc of the shield, bold retro condensed slab-serif letters spell 'SALTWATER PATROL' in weathered-white (#F1E7D0) with a thin navy outline for strong contrast against the navy shield field. At the base of the shield, a rust-colored ribbon banner curves outward and reads 'TASK FORCE' in crisp weathered-white condensed sans lettering, the white text popping hard against the rust banner.",
+    "seo_anchor_keyword": "custom saltwater fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "custom saltwater fishing mug",
+    "secondary": [
+      "saltwater fishing mug",
+      "offshore fishing mug"
+    ],
+    "long_tails": [
+      "redfish fishing mug",
+      "snook fishing mug",
+      "mahi mahi fishing mug",
+      "tarpon mug",
+      "inshore fishing gift"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "Fisherman",
+      "style": "Nautical",
+      "primary_color": "Navy Blue",
+      "secondary_color": "White",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "Custom saltwater fishing mug leads with strong autocomplete rank, low competition, and personalization appeal, while species-specific long tails (redfish, snook, mahi mahi, tarpon) target niche anglers with minimal competition and high relevance to the nautical saltwater theme.",
+    "degraded": false
+  },
+  "published_at": "2026-08-05T15:32:11.083971Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/saltwater_fishing_20260805T152628089127_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a7356e28043c365bf0c52f0/65216/6310/saltwater-fishing-mug-saltwater-patrol-task-force-shield-retro-badge-design.jpg?camera_label=front",
+    "output/mockups/6a7356e28043c365bf0c52f0/mug_07.png",
+    "output/mockups/6a7356e28043c365bf0c52f0/mug_09.png",
+    "output/mockups/6a7356e28043c365bf0c52f0/mug_22.png",
+    "output/mockups/6a7356e28043c365bf0c52f0/mug_26.png",
+    "output/mockups/6a7356e28043c365bf0c52f0/mug_28.png"
+  ]
+}
