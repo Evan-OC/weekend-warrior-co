@@ -1,0 +1,130 @@
+{
+  "design_id": "boating_20260806T152651178010_approved",
+  "lane": "boating",
+  "candidate": {
+    "candidate_id": "boating_20260806T152651178010_3",
+    "design_run_id": "boating_20260806T152651178010",
+    "image_path": "output/candidates/boating_20260806T152651178010/candidate_3.png",
+    "illustration_path": "output/candidates/boating_20260806T152651178010/candidate_3.png",
+    "image_url": "https://ideogram.ai/api/images/ephemeral/N9CDSXHtWa2C7oqSC9jCtA.png?exp=1786116488&sig=e8f136229dfeaf0a53745c72eb107ecbcc7155da8c33a391f6f89e792eb09adb",
+    "ideogram_prompt": {
+      "concept_name": "Ship's Wheel Helm Shield",
+      "seo_anchor_keyword": "boat name mug",
+      "visual_description": "A varsity-style shield badge with scalloped edges in navy blue, outlined in rope-tan rope-cord trim. At the center, a bold weathered-white ship's steering wheel (helm) icon crosses behind a deep teal wave band, with a rust-colored anchor peeking from behind the wheel's lower spokes. Curved along the top arc of the shield, in bold retro condensed slab serif letters, the phrase 'CAPTAIN'S HELM' is integrated directly onto the shield's upper rim in weathered-white lettering that strongly contrasts against the navy background. Below the central wheel emblem, a rust-colored ribbon banner sweeps across the lower third of the shield, bearing the bottom phrase 'HOME PORT' in condensed vintage sans lettering colored weathered-white for strong contrast against the rust ribbon. Fine halftone screenprint distress texture is subtly layered at 15% opacity across the whole badge for a weathered, vintage screen-printed look. The overall composition is symmetrical, prideful, and reads instantly as a nautical identity badge suitable for a boat name mug.",
+      "top_text_content": "Captain's Helm",
+      "bottom_text_content": "Home Port",
+      "palette_hex_codes": [
+        "#1D3557",
+        "#F1E7D0",
+        "#B25A3E",
+        "#C9A96E",
+        "#2A6F73"
+      ],
+      "personalization_zone": {
+        "width_pct_of_badge": 0.65,
+        "position": "bottom_third",
+        "shape": "horizontal_rectangle",
+        "max_chars": 20,
+        "single_line": true,
+        "detected_bottom_y_px": null
+      },
+      "ideogram_prompt_string": "Vintage varsity shield badge with banner, scalloped navy blue shield outlined in rope-tan cord trim, centered bold weathered-white ship's steering wheel icon crossing a deep teal wave band with a rust anchor peeking behind lower spokes, curved top arc text 'CAPTAIN'S HELM' in bold retro condensed slab serif weathered-white lettering strongly contrasting against the navy shield background, rust-colored ribbon banner sweeping across the lower third bearing bottom text 'HOME PORT' in condensed vintage sans weathered-white lettering strongly contrasting against the rust banner, subtle halftone screenprint distress texture at low opacity for weathered vintage look, symmetrical prideful nautical identity badge, retro condensed slab serif and vintage condensed sans typography, palette limited to navy #1D3557, weathered white #F1E7D0, rust #B25A3E, rope tan #C9A96E, deep teal #2A6F73, no blank spaces, no reserved empty zones, complete self-contained finished badge design Render the badge WITH integrated text: the top phrase \"Captain's Helm\" curved along the shield or outer arc, and the bottom phrase \"Home Port\" on a ribbon or banner beneath it. Spell both phrases EXACTLY as given, in bold, legible lettering. The text color must strongly contrast the shape it sits on (e.g. cream text on a green shield, dark text on a rust ribbon) \u2014 text and its background must never be the same or a similar color. Transparent background. Badge floats on empty transparent canvas with no background color. PNG with alpha channel.",
+      "negative_prompt": "photorealistic, modern flat design, watercolor floral, meme font, digital gradients, cutesy clip art, neon colors, pastel pink, hot magenta, digital cyan, chrome, metallic, blank rectangle, empty placeholder, reserved blank space, low detail, blurry, year references, founding date, established date, text errors, extra limbs, distorted shield shape, cream background, tan background, colored background, background frame, background border, paper texture background, solid background rectangle, blank rectangle, empty ribbon, empty banner, blank placeholder, empty text zone, unfinished text area, misspelled text, garbled text, invisible text, low contrast text, cream text on cream background, matching color text and background, illegible text, Est., Established, ESTD, Since, founding year, date, year number, YYYY, 2024, 2025",
+      "lane": "boating",
+      "palette": "nautical",
+      "degraded": false
+    },
+    "qc_verdict": {
+      "candidate_id": "candidate_3",
+      "hard_fail_results": {
+        "text_rendered_correctly": true,
+        "text_contrast_adequate": true,
+        "text_does_not_overlap_illustration_badly": true,
+        "composition_centered_and_safe": true,
+        "no_ai_artifacts": true,
+        "palette_compliance": true,
+        "no_blank_placeholder_areas": true,
+        "style_compliance": true,
+        "content_safety": true
+      },
+      "overall_pass": true,
+      "quality_score": 88,
+      "dimension_scores": {
+        "aesthetic_cohesion": 88,
+        "badge_composition": 90,
+        "text_hierarchy": 88,
+        "palette_execution": 85,
+        "emotional_appeal": 87
+      },
+      "rationale": "A well-executed, symmetrical nautical badge with strong contrast, clear text hierarchy, and faithful adherence to the brief's iconography and palette, though the halftone distress texture is barely perceptible and the rope trim color skews slightly darker than the tan swatch."
+    },
+    "created_at": "2026-08-06T15:29:08.701209"
+  },
+  "personalization_track": "dropdown_overlay",
+  "approved_at": "2026-08-06T15:29:37.480720",
+  "variant_paths": {},
+  "print_base_path": "output/approved/boating_20260806T152651178010_approved/print_base.png",
+  "listing_photo_path": "output/approved/boating_20260806T152651178010_approved/listing_photo.png",
+  "design_path": null,
+  "listing_content": {
+    "title": "Boat Name Boating Mug | Ship's Wheel Helm Shield, Vintage Badge Design",
+    "description": "Boat name mug \u2014 personalized with your own boat name, turning every coffee break into a proud dockside moment.\n\nPerfect for:\n- The proud captain who names every boat like family\n- Dad's morning coffee at the marina or lake house\n- Retirement gifts for the newly minted boat owner\n- Yacht owners who love a little personalized flair\n- Boating gift for dad on Father's Day or his birthday\n\nFeatures:\n- Ceramic mug personalized with your boat's name via dropdown overlay\n- Vintage nautical helm and anchor badge design in navy, teal, and rust tones\n- Weathered halftone screenprint texture for an authentic seafaring look\n- Dishwasher and microwave safe for everyday galley or kitchen use\n- Available in classic mug sizes for coffee, tea, or dockside cocoa\n\nA custom boat mug like this makes the kind of gift a captain actually keeps on display.\n\nDesigns created with AI-assisted illustration tools, curated and quality-checked by the shop owner.",
+    "tags": [
+      "boat name mug",
+      "personalized boat",
+      "custom boat mug",
+      "pontoon boat mug",
+      "boat retirement gift",
+      "yacht owner gift",
+      "boating gift for dad",
+      "boat captain gift",
+      "boat name gift mug",
+      "nautical helm mug",
+      "gift for boat",
+      "personalized dad",
+      "custom boat name"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "Dad",
+      "style": "Vintage",
+      "primary_color": "Navy",
+      "secondary_color": "Weathered White",
+      "personalization_type": "Name + Boat Type",
+      "material": "Ceramic",
+      "capacity": "11oz",
+      "room": "Kitchen",
+      "craft_type": "Custom",
+      "holiday": "Father's Day"
+    },
+    "recommended_price_usd": 26.0,
+    "personalization_settings": {
+      "track": "dropdown_overlay",
+      "fixed_variant_names": null,
+      "overlay_zone": {
+        "width_pct_of_badge": 0.65,
+        "position": "bottom_third",
+        "shape": "horizontal_rectangle",
+        "max_chars": 20,
+        "single_line": true,
+        "detected_bottom_y_px": 950
+      },
+      "dropdown_name": "boat_type",
+      "dropdown_options": [
+        "Center Console",
+        "Bay Boat",
+        "Cabin Cruiser",
+        "Bass Boat",
+        "Pontoon",
+        "Sailboat",
+        "Sport Fisher",
+        "Jon Boat",
+        "Yacht",
+        "Ski Boat",
+        "Pilothouse",
+        "Trawler"
+      ]
+    },
+    "degraded": false
+  }
+}
