@@ -56,22 +56,13 @@ def test_real_sport_lanes_yaml_has_in_range_probability_for_every_lane():
 
 
 def test_real_sport_lanes_yaml_matches_the_documented_probability_mix():
-    """Pins the exact per-lane values from the 2026-07-10 spec — catches an
-    accidental edit to config/sport_lanes.yaml drifting from BLUEPRINT §3's
-    documented mix."""
-    expected = {
-        "pickleball": 0.4,
-        "golf": 0.5,
-        "freshwater_fishing": 0.3,
-        "saltwater_fishing": 0.3,
-        "boating": 0.6,
-        "hunting": 0.4,
-        "skiing": 0.2,
-        "camping_hiking": 0.2,
-    }
+    """2026-08-06: personalization dropped shop-wide — every lane pinned to
+    0.0 (was a 0.2-0.6 per-lane mix, see BLUEPRINT §3 and this session's
+    HANDOFF.md entry). Catches an accidental edit to config/sport_lanes.yaml
+    drifting from that decision."""
     sport_lanes = load_sport_lanes()
     actual = {
         lane_name: lane_config.personalization.personalization_probability
         for lane_name, lane_config in sport_lanes.lanes.items()
     }
-    assert actual == expected
+    assert actual == dict.fromkeys(actual, 0.0)

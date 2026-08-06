@@ -83,9 +83,11 @@
 
 ## 3. Personalization Mechanics
 
-Four tracks (updated 2026-07-10 — a 4th, non-personalized track added alongside the original three):
+**Status, 2026-08-06: personalization/customization dropped shop-wide.** Evan decided to remove all buyer-facing personalization — every listing now ships as Track "none" only (see below), flat $22, no name, no dropdown. This is an explicit, deliberate call made regardless of past sales data ("I don't care that customization listings sell great"). The mechanism behind Tracks A/B/C (below) is **left in the codebase, not deleted** — `personalization_probability` is set to `0.0` for every lane in `config/sport_lanes.yaml`, which deterministically routes every design to Track "none" (`src/pipeline/orchestrator.py`'s `_resolve_personalization_track()`: `random.random() < 0.0` is never true). Re-enable by raising any lane's probability above `0.0` — no code changes needed. See HANDOFF.md's 2026-08-06 entry for the full context; Tracks A/B/C below are kept as reference for what the mechanism does if it's ever turned back on, not as current shop behavior.
 
-### Track A — Fixed Name Variants (pre-generated)
+Four tracks (updated 2026-07-10 — a 4th, non-personalized track added alongside the original three; as of 2026-08-06, Track "none" is the *only* one actually reachable):
+
+### Track A — Fixed Name Variants (pre-generated) — dormant, see status note above
 
 For each design concept, pre-generate SKUs with popular names baked into the design:
 - **Common gift-buyer names (cut from 19 to 6 on 2026-07-10 — see `config/fixed_name_variants.yaml`):** Dad, Mom, Grandpa, Grandma, Papa, Uncle. The relational terms cover the overwhelming majority of gift-buyer intent per this doc's own emotional-register framing ("this is who my dad is"); Track B (buyer-typed overlay) already covers every name Track A doesn't bother pre-baking, so the shorter list loses no coverage, only low-yield SKUs.
@@ -93,14 +95,14 @@ For each design concept, pre-generate SKUs with popular names baked into the des
 - Faster checkout (no personalization friction)
 - Listing appears as "Personalized Pickleball Mug — Choose Your Name"
 
-### Track B — Buyer-Personalized (Printify overlay)
+### Track B — Buyer-Personalized (Printify overlay) — dormant, see status note above
 
 Same base design, but with the flat personalization zone left blank. Printify's overlay engine drops in the buyer's typed name at fulfillment.
 - Serves uncommon names / exact names
 - Higher price point ($3–5 premium over fixed variants)
 - Fully automated at fulfillment — no per-order work
 
-### Track C — Dropdown-Driven Base + Overlay (for water sports especially)
+### Track C — Dropdown-Driven Base + Overlay (for water sports especially) — dormant, see status note above
 
 For lanes where the *subject* varies (boat type, fish species, mountain, trail):
 1. Pre-generate one base badge per dropdown option (10–12 boat types, 8–10 fish species, etc.)
@@ -116,30 +118,19 @@ For lanes where the *subject* varies (boat type, fish species, mountain, trail):
 
 **Deferred to Phase 2:** Real photo upload (customer uploads photo of their actual boat / fish / trophy). Requires cloud server, moderation, img2img, approval loop. Not launch material.
 
-### Track "None" — Non-Personalized (2026-07-10)
+### Track "None" — Non-Personalized (2026-07-10) — the only track in active use as of 2026-08-06
 
-Not every buyer wants (or needs) a name on their mug — some designs sell purely on the illustration. A 4th track ships the design as-is: no Pillow overlay, no Track A variant PNGs, no Printify personalization config. Same $22 list price as Track A (no customization premium to charge). `output/approved/{design_id}/` holds a single `design.png` that doubles as both the print file and the Etsy listing photo.
+Ships the design as-is: no Pillow overlay, no Track A variant PNGs, no Printify personalization config. Flat $22 list price. `output/approved/{design_id}/` holds a single `design.png` that doubles as both the print file and the Etsy listing photo. Listing Writer's title/tag/description formulas never use "Add Custom Name" language for this track — the title's 2nd segment names the design itself instead of a personalization hook.
 
-**Per-lane probability mix** (`personalization_probability` in `config/sport_lanes.yaml`, rolled once per lane per design attempt in the orchestrator — the complement lands on this track):
-
-| Lane | Probability personalized |
-|---|---|
-| Pickleball | 0.4 |
-| Golf | 0.5 |
-| Freshwater fishing | 0.3 |
-| Saltwater fishing | 0.3 |
-| Boating | 0.6 |
-| Hunting | 0.4 |
-| Skiing | 0.2 |
-| Camping / hiking | 0.2 |
-
-Boating leans hardest into personalization (naming your boat is the whole point of the gift); skiing/camping lean hardest into "just a great design" (the personalization angle is weakest for those two occasions). Listing Writer's title/tag/description formulas shift accordingly for this track — no "Add Custom Name" language; the title's 2nd segment names the design itself instead of a personalization hook (e.g. `funny pickleball mug | Owl Guardian Design | pickleball lover | Retirement Gift`).
+**Per-lane probability mix** (`personalization_probability` in `config/sport_lanes.yaml`, rolled once per lane per design attempt in the orchestrator — the complement lands on this track): **every lane is `0.0` as of 2026-08-06** (was a 0.2-0.6 per-lane mix before the shop-wide personalization removal — see this section's status note above). 100% of designs land on Track "none" now.
 
 ---
 
 ## 4. Sport Lane Matrix
 
-| Lane | Palette | Personalization approach | Season peak |
+**Personalization approach column reflects the dormant Track A/B/C mechanism (§3) — not current behavior.** As of 2026-08-06 every lane is actually non-personalized (Track "none" only, see §3's status note).
+
+| Lane | Palette | Personalization approach (dormant, see §3) | Season peak |
 |---|---|---|---|
 | Pickleball | Woodsy | Name (fixed + overlay) | Spring/summer |
 | Golf | Woodsy | Name + optional course dropdown | Spring/summer (Father's Day) |
@@ -330,5 +321,5 @@ The pipeline is composed of **6 specialized agents + 1 orchestrator**. Each agen
 - [ ] **Printify account + Etsy shop connection** — Evan to set up
 - [ ] **Printify API token** — Evan to generate
 - [x] **Etsy SEO tool** — **DIY** (locked 2026-07-02). Custom scraper hits Etsy's autocomplete + search endpoints. See Section 5, Agent 1. Free forever, we own the data.
-- [x] **Base mug price points** — **LOCKED 2026-07-02:** list prices $22 / $24 / $26 (fixed variant / buyer-personalized / dropdown+personalized), with **20% permanent shop-wide discount** giving effective prices $17.60 / $19.20 / $20.80. Blended margin ~$4.64/mug, break-even ~15 mugs/mo. Configure via Etsy Marketing → Sales & Coupons. Strikethrough pricing (`~~$22~~ $17.60 · 20% OFF`) is a conversion feature, not just a discount.
+- [x] **Base mug price points** — **LOCKED 2026-07-02, tiers dormant since 2026-08-06:** list prices were $22 / $24 / $26 (fixed variant / buyer-personalized / dropdown+personalized). With personalization dropped shop-wide (§3), every listing resolves to the $22 tier only — the $24/$26 tiers are unreachable in practice (their `PRICE_*_USD` env vars still exist, just never looked up, same "kept the mechanism, not the behavior" pattern as §3). **20% permanent shop-wide discount** still applies, giving an effective $17.60. Configure via Etsy Marketing → Sales & Coupons. Strikethrough pricing (`~~$22~~ $17.60 · 20% OFF`) is a conversion feature, not just a discount.
 - [ ] **First lane launch order** — recommendation: pickleball → boating → freshwater fishing → golf (variety across sub-palettes in week 1)

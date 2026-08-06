@@ -1,15 +1,26 @@
 # Sport lane definitions. Rotation order (top to bottom) is the default cursor sequence.
 # Each lane defines personalization tracks + seed search terms for SEO Agent bootstrap.
 #
-# personalization_probability (2026-07-10): the chance a given day's design
-# for this lane gets personalized at all (Track A/B/C, per fixed_variants/
-# buyer_overlay/dropdowns above) rather than routed to PersonalizationTrack
-# "none" (no name, same $22 list price) — rolled once per lane per design
-# attempt in src/pipeline/orchestrator.py. Values reflect how central a name
-# feels to each lane's gift-buying occasion: boating (0.6) leans hardest into
-# personalization (boat-naming is the whole point), skiing/camping (0.2)
-# lean hardest into "just a cool design," matching BLUEPRINT §7's broader
-# non-personalized-appeal goals.
+# personalization_probability: the chance a given day's design for this lane
+# gets personalized at all (Track A/B/C, per fixed_variants/buyer_overlay/
+# dropdowns above) rather than routed to PersonalizationTrack "none" (no
+# name, flat $22 list price) — rolled once per lane per design attempt in
+# src/pipeline/orchestrator.py's _resolve_personalization_track().
+#
+# 2026-08-06: all 8 lanes set to 0.0 (was a per-lane mix, 0.2-0.6) — Evan
+# decided to drop personalization/customization shop-wide entirely,
+# explicitly regardless of past sales data ("I don't care that customization
+# listings sell great"). With probability 0.0, `random.random() <
+# personalization_probability` can never be true, so every design
+# deterministically resolves to "none" — no name, no Pillow overlay, no
+# Printify personalization config, flat $22. The fixed_variants/
+# buyer_overlay/dropdowns fields below and the Track A/B/C code paths in
+# src/pipeline/orchestrator.py and src/agents/listing_writer.py are left in
+# place, not deleted — same "keep the mechanism, change the one parameter
+# that controls whether it ever fires" pattern already used for
+# MAX_QC_RETRIES_PER_LANE in orchestrator.py (2026-08-03). Set back above 0.0
+# per-lane to re-enable if this decision is ever revisited; see
+# HANDOFF.md's 2026-08-06 entry and BLUEPRINT.md §3 for the full context.
 
 lanes:
   pickleball:
@@ -18,7 +29,7 @@ lanes:
       fixed_variants: true
       buyer_overlay: true
       dropdowns: []
-      personalization_probability: 0.4
+      personalization_probability: 0.0
     season_peak: [spring, summer]
     seed_search_terms:
       - "pickleball mug"
@@ -45,7 +56,7 @@ lanes:
       dropdowns:
         - name: home_course
           required: false
-      personalization_probability: 0.5
+      personalization_probability: 0.0
     season_peak: [spring, summer]
     seed_search_terms:
       - "golf mug"
@@ -84,7 +95,7 @@ lanes:
             - Catfish
             - Northern Pike
             - Salmon
-      personalization_probability: 0.3
+      personalization_probability: 0.0
     season_peak: [spring, summer, fall]
     seed_search_terms:
       - "fishing mug"
@@ -122,7 +133,7 @@ lanes:
             - Snapper
             - Grouper
             - Wahoo
-      personalization_probability: 0.3
+      personalization_probability: 0.0
     season_peak: [spring, summer, fall]
     seed_search_terms:
       - "saltwater fishing mug"
@@ -162,7 +173,7 @@ lanes:
             - Ski Boat
             - Pilothouse
             - Trawler
-      personalization_probability: 0.6
+      personalization_probability: 0.0
     season_peak: [spring, summer, fall]
     seed_search_terms:
       - "boat mug"
@@ -198,7 +209,7 @@ lanes:
             - Waterfowl
             - Pheasant
             - Bow Hunting
-      personalization_probability: 0.4
+      personalization_probability: 0.0
     season_peak: [fall]
     seed_search_terms:
       - "hunting mug"
@@ -225,7 +236,7 @@ lanes:
       dropdowns:
         - name: mountain
           required: false
-      personalization_probability: 0.2
+      personalization_probability: 0.0
     season_peak: [winter]
     seed_search_terms:
       - "skiing mug"
@@ -250,7 +261,7 @@ lanes:
       fixed_variants: true
       buyer_overlay: true
       dropdowns: []
-      personalization_probability: 0.2
+      personalization_probability: 0.0
     season_peak: [spring, summer, fall, winter]
     seed_search_terms:
       - "camping mug"
