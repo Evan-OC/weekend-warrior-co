@@ -61,8 +61,8 @@ def _shop_brand() -> ShopBrand:
             approved_phrasings=["Certified ___"],
         ),
         visual=VisualConfig(
-            style="vintage_badge",
-            badge_variants=["circular_outdoor_emblem"],
+            style="funny_saying",
+            saying_substyles=["typography_only"],
             distress_texture=DistressTexture(enabled=True, opacity=0.15, type="halftone"),
             banned_styles=["photorealistic"],
         ),
@@ -200,12 +200,12 @@ def _raw_content(**overrides) -> _RawListingContent:
     defaults = dict(
         occasion="Father's Day",
         recipient="Dad",
-        style="Vintage",
+        style="Funny",
         extra_long_tail_tags=["pickleball club gift", "vintage paddle mug"],
         buyer_intent_tags=["gift for dad", "personalized present", "custom name gift"],
         opening_hook="crafted for the player who never stops talking about their game.",
         perfect_for_bullets=["Birthdays", "Father's Day", "Tournament wins"],
-        features_bullets=["11oz ceramic mug", "Dishwasher safe", "Vintage badge design"],
+        features_bullets=["11oz ceramic mug", "Dishwasher safe", "Witty saying design"],
         closing_note="A gift they'll actually use every morning.",
     )
     defaults.update(overrides)
@@ -284,7 +284,7 @@ async def test_title_matches_two_segment_etsy_style_format(config, tmp_path):
 
     result = await agent.execute(_input())
 
-    assert result.title == "Pickleball Mug For Dad | Home Court Badge, Vintage Badge Design"
+    assert result.title == "Pickleball Mug For Dad | Home Court Badge, Funny Saying Design"
 
 
 async def test_title_inserts_lane_word_when_primary_keyword_lacks_it(config, tmp_path):
@@ -314,13 +314,13 @@ async def test_title_under_140_chars(config, tmp_path):
 
 
 async def test_title_second_segment_is_concept_name_and_style(config, tmp_path):
-    agent = _agent(_mock_claude(_raw_content(style="Retro")), config, tmp_path)
+    agent = _agent(_mock_claude(_raw_content(style="Witty")), config, tmp_path)
 
     result = await agent.execute(
         _input(design_brief=_design_brief(concept_name="Owl Guardian Badge"))
     )
 
-    assert result.title.endswith("Owl Guardian Badge, Retro Badge Design")
+    assert result.title.endswith("Owl Guardian Badge, Witty Saying Design")
 
 
 # --- tests: tag allocation math --------------------------------------------------

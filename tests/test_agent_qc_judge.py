@@ -166,7 +166,7 @@ def test_hard_fail_user_prompt_carries_expected_text_from_qc_input_not_original_
 
     assert "DINK RESPONSIBLY" in prompt_text
     assert "PICKLEBALL RANGER" in prompt_text
-    assert "text integrated onto the badge shapes" in prompt_text
+    assert "design WITH its text integrated" in prompt_text
 
 
 async def test_well_shaped_verdict_all_rules_and_dimensions_present(config, tmp_path):

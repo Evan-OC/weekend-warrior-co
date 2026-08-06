@@ -10,17 +10,18 @@ def test_real_shop_brand_yaml_approved_phrasings_no_longer_contains_est_entry():
         assert "est" not in phrasing.lower(), f"banned Est. phrasing survived: {phrasing!r}"
 
 
-def test_real_shop_brand_yaml_approved_phrasings_keeps_the_other_entries():
-    """Only the "___ Club — Est. [Year]" entry was removed — the rest of the
-    approved phrasing list is untouched."""
+def test_real_shop_brand_yaml_approved_phrasings_matches_saying_style_pivot():
+    """2026-08-04 saying-style pivot replaced the vintage-badge approved
+    phrasings ("Certified ___", "Home Court", etc.) with the proven joke
+    templates from SAYING_TEMPLATES — see src/agents/design_concept.py."""
     shop_brand = load_shop_brand()
 
     assert shop_brand.voice.approved_phrasings == [
-        "Certified ___",
-        "Home Court",
-        "[Name]'s ___",
-        "___ Legends",
-        "Task Force",
+        "Sometimes I wonder if my ___ is thinking about me too",
+        "___ is full of important choices",
+        "Tears of the people I beat at ___",
+        "I'm not retired, ___ is hard work",
+        "Warning: will absolutely talk about ___",
     ]
 
 

@@ -8,17 +8,16 @@ import pytest
 
 from src.agents.design_concept import (
     _RESERVED_ZONE_TRIGGER_PHRASES,
-    ARCHETYPES,
-    NAUTICAL_ONLY_ARCHETYPES,
     NEGATIVE_BACKGROUND_TERMS,
     NEGATIVE_BLANK_ZONE_TERMS,
     NEGATIVE_TEXT_TERMS,
     NEGATIVE_YEAR_TERMS,
+    SAYING_SUBSTYLES,
+    SAYING_TEMPLATES,
     DesignConceptAgent,
     DesignConceptError,
     _augment_ideogram_prompt_string,
     _augment_negative_prompt,
-    _compatible_archetypes,
     _ConceptCandidate,
     _ConceptCandidateBatch,
     _contains_banned_year_reference,
@@ -40,6 +39,9 @@ def _now() -> datetime:
 
 WOODSY_HEXES = {"#2C5F3F", "#F4EBD4", "#B25A3E", "#D4A24C", "#6B4226"}
 NAUTICAL_HEXES = {"#1D3557", "#F1E7D0", "#B25A3E", "#C9A96E", "#2A6F73"}
+
+_FIRST_TEMPLATE = next(iter(SAYING_TEMPLATES))
+_FIRST_SUBSTYLE = SAYING_SUBSTYLES[0]
 
 
 @pytest.fixture
@@ -334,9 +336,11 @@ async def test_exclusion_is_case_insensitive(config, brand_config, trend_brief, 
     assert result.concept_name == "Dink Responsibly Crest"
 
 
-async def test_archetype_rotation_cursor_advances_across_runs(
+async def test_saying_rotation_cursors_advance_across_runs(
     config, brand_config, trend_brief, tmp_path
 ):
+    """2026-08-04 pivot: two independent cursors (template + sub-style)
+    replace the old single archetype_cursors field."""
     candidates = [
         _candidate(concept_name="A", recommended=True),
         _candidate(concept_name="B"),
@@ -350,21 +354,21 @@ async def test_archetype_rotation_cursor_advances_across_runs(
 
     await agent.execute(input_data)
     state_after_first = json.loads(cadence_path.read_text())
-    assert state_after_first["archetype_cursors"]["pickleball"] == 1
+    assert state_after_first["saying_template_cursors"]["pickleball"] == 1
+    assert state_after_first["saying_substyle_cursors"]["pickleball"] == 1
 
     await agent.execute(input_data)
     state_after_second = json.loads(cadence_path.read_text())
-    assert state_after_second["archetype_cursors"]["pickleball"] == 2
+    assert state_after_second["saying_template_cursors"]["pickleball"] == 2
+    # 2 sub-styles: index 0 then 1, cursor wraps back to 0 after the 2nd run
+    assert state_after_second["saying_substyle_cursors"]["pickleball"] == 0
 
 
-def test_palette_filter_excludes_nautical_emblem_for_woodsy_lanes():
-    woodsy_pool = _compatible_archetypes("woodsy")
-    nautical_pool = _compatible_archetypes("nautical")
-
-    assert "nautical_emblem" not in woodsy_pool
-    assert "nautical_emblem" in nautical_pool
-    assert set(woodsy_pool) == set(ARCHETYPES) - NAUTICAL_ONLY_ARCHETYPES
-    assert set(nautical_pool) == set(ARCHETYPES)
+def test_saying_templates_and_substyles_are_nonempty_and_distinct():
+    assert len(SAYING_TEMPLATES) >= 2
+    assert len(set(SAYING_TEMPLATES.keys())) == len(SAYING_TEMPLATES)
+    assert len(SAYING_SUBSTYLES) == 2
+    assert len(set(SAYING_SUBSTYLES)) == len(SAYING_SUBSTYLES)
 
 
 async def test_rogue_hex_is_corrected_to_nearest_palette_color(
@@ -406,11 +410,12 @@ async def test_all_candidates_fail_verification_raises(config, brand_config, tre
     with pytest.raises(DesignConceptError, match="failed"):
         await agent.execute(input_data)
 
-    # The archetype was already consumed for this run (passed to Claude as a
-    # constraint) before verification ran, so the cursor still advances even
-    # though the design itself is skipped.
+    # The saying template/sub-style were already consumed for this run
+    # (passed to Claude as constraints) before verification ran, so both
+    # cursors still advance even though the design itself is skipped.
     state = json.loads(cadence_path.read_text())
-    assert state["archetype_cursors"]["pickleball"] == 1
+    assert state["saying_template_cursors"]["pickleball"] == 1
+    assert state["saying_substyle_cursors"]["pickleball"] == 1
 
 
 # --- tests: closed-schema scoring (the open-dict bug regression) -------------------
@@ -483,10 +488,9 @@ async def test_claude_failure_fallback_still_respects_exclusion_history(
     )
     # Collides with the fallback's variant-0 (recommended) concept name so the
     # verification loop is forced to fall through to variant 1 or 2.
-    archetype = _compatible_archetypes("woodsy")[0]
-    colliding_name = _fallback_batch(_input(brand_config, trend_brief), archetype, ["#2C5F3F"]).candidates[
-        0
-    ].concept_name
+    colliding_name = _fallback_batch(
+        _input(brand_config, trend_brief), _FIRST_TEMPLATE, _FIRST_SUBSTYLE, ["#2C5F3F"]
+    ).candidates[0].concept_name
     input_data = _input(brand_config, trend_brief, published_history=[colliding_name])
 
     result = await agent.execute(input_data)
@@ -498,15 +502,28 @@ async def test_claude_failure_fallback_still_respects_exclusion_history(
 # --- tests: 2026-07-09 revert (Ideogram-integrated text + contrast augmentation) ---
 
 
-def test_augment_ideogram_prompt_string_appends_integrated_text_and_background_clauses():
-    augmented = _augment_ideogram_prompt_string("Vintage badge base prompt.", "HOME COURT", "TRUE FAN")
+@pytest.mark.parametrize("substyle", SAYING_SUBSTYLES)
+def test_augment_ideogram_prompt_string_appends_integrated_text_and_background_clauses(substyle):
+    augmented = _augment_ideogram_prompt_string("Base prompt.", "HOME COURT", "TRUE FAN", substyle)
 
-    assert augmented.startswith("Vintage badge base prompt.")
+    assert augmented.startswith("Base prompt.")
     assert '"HOME COURT"' in augmented
     assert '"TRUE FAN"' in augmented
     assert "contrast" in augmented
     assert "Transparent background" in augmented
     assert "PNG with alpha channel" in augmented
+
+
+def test_augment_ideogram_prompt_string_typography_only_has_no_illustration_language():
+    augmented = _augment_ideogram_prompt_string("Base prompt.", "HOME COURT", "TRUE FAN", "typography_only")
+    assert "No illustrated character or scene" in augmented
+
+
+def test_augment_ideogram_prompt_string_illustrated_caption_mentions_a_character():
+    augmented = _augment_ideogram_prompt_string(
+        "Base prompt.", "HOME COURT", "TRUE FAN", "illustrated_caption"
+    )
+    assert "illustrated character or icon" in augmented
 
 
 def test_augment_negative_prompt_appends_to_existing_terms():
@@ -597,10 +614,9 @@ def test_fallback_batch_candidates_have_top_and_bottom_text_content_no_blank_zon
     template-generated blank spot. The zero-Claude-call fallback template
     must produce a complete, self-contained illustration like a real Claude
     response does — no reserved third text element for personalization."""
-    archetype = _compatible_archetypes("woodsy")[0]
     input_data = _input(brand_config, trend_brief)
 
-    batch = _fallback_batch(input_data, archetype, ["#2C5F3F", "#F4EBD4"])
+    batch = _fallback_batch(input_data, _FIRST_TEMPLATE, _FIRST_SUBSTYLE, ["#2C5F3F", "#F4EBD4"])
 
     for candidate in batch.candidates:
         assert candidate.top_text_content
@@ -615,9 +631,9 @@ def test_fallback_batch_candidates_have_top_and_bottom_text_content_no_blank_zon
 
 def test_system_prompt_instructs_ideogram_to_render_integrated_contrasting_text(brand_config, trend_brief):
     input_data = _input(brand_config, trend_brief)
-    system = DesignConceptAgent._build_system_prompt(input_data, "varsity_shield_with_banner")
+    system = DesignConceptAgent._build_system_prompt(input_data, _FIRST_TEMPLATE, _FIRST_SUBSTYLE)
 
-    assert "Ideogram renders the badge's decorative text directly again" in system
+    assert "Ideogram renders the design's text directly again" in system
     assert "top_text_content" in system
     assert "bottom_text_content" in system
     # explicitly requires a contrasting text color
@@ -626,12 +642,21 @@ def test_system_prompt_instructs_ideogram_to_render_integrated_contrasting_text(
     assert "blank rectangle" in system
 
 
+def test_system_prompt_includes_forced_saying_template_and_substyle(brand_config, trend_brief):
+    input_data = _input(brand_config, trend_brief)
+    system = DesignConceptAgent._build_system_prompt(input_data, _FIRST_TEMPLATE, _FIRST_SUBSTYLE)
+
+    assert _FIRST_TEMPLATE in system
+    assert SAYING_TEMPLATES[_FIRST_TEMPLATE] in system
+    assert _FIRST_SUBSTYLE in system
+
+
 # --- tests: brand cleanup (2026-07-11) — no "Est."/founding-year references --------
 
 
 def test_system_prompt_includes_no_year_references_rule(brand_config, trend_brief):
     input_data = _input(brand_config, trend_brief)
-    system = DesignConceptAgent._build_system_prompt(input_data, "varsity_shield_with_banner")
+    system = DesignConceptAgent._build_system_prompt(input_data, _FIRST_TEMPLATE, _FIRST_SUBSTYLE)
 
     assert 'NEVER include "Est.", "Established", "Since [year]"' in system
 
@@ -817,10 +842,9 @@ def test_fallback_batch_hooks_never_contain_banned_year_references(brand_config,
     prompt-level defense, so its hardcoded hooks must be clean by
     construction — this used to fail before the 2026-07-11 cleanup, when
     _FALLBACK_TEXT_HOOKS included "EST." and "SINCE DAY ONE"."""
-    archetype = _compatible_archetypes("woodsy")[0]
     input_data = _input(brand_config, trend_brief)
 
-    batch = _fallback_batch(input_data, archetype, ["#2C5F3F", "#F4EBD4"])
+    batch = _fallback_batch(input_data, _FIRST_TEMPLATE, _FIRST_SUBSTYLE, ["#2C5F3F", "#F4EBD4"])
 
     for candidate in batch.candidates:
         assert not _contains_banned_year_reference(candidate.top_text_content)

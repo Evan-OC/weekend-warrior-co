@@ -4,25 +4,31 @@
 shop_name: "TBD"  # see BLUEPRINT.md §1 candidates
 
 positioning: >
-  Vintage-badge ceramic mugs for people obsessed with their outdoor hobby.
+  Funny, witty ceramic mugs for people obsessed with their outdoor hobby.
   The gift for the guy (or gal) who won't shut up about pickleball, their
-  bass boat, or their tree stand.
+  bass boat, or their tree stand — a saying that actually makes them laugh,
+  not just a logo.
 
+# 2026-08-04 creative pivot (see src/agents/design_concept.py's module
+# docstring): replaced vintage-badge/"prideful identity" voice with
+# funny/witty saying-driven mugs, full replacement across all 8 lanes.
+# Competitive research found real top-selling shops in this niche winning
+# heavily on typography-forward humor; this shop's badge designs had zero
+# sales/reviews to date. BLUEPRINT.md updated to match (was "Locked" on the
+# old style — a deliberate, conscious reversal, not an oversight).
 voice:
-  tone: "prideful identity-marker"
-  emotional_register: "This is who I am / who my dad is / who I'm buying this for"
+  tone: "witty, dry, a little sarcastic"
+  emotional_register: "This is so me / this is exactly my dad's sense of humor"
   banned_registers:
-    - sarcastic
     - negging
     - crude
     - aggressive
-    - meme-humor
   approved_phrasings:
-    - "Certified ___"
-    - "Home Court"
-    - "[Name]'s ___"
-    - "___ Legends"
-    - "Task Force"
+    - "Sometimes I wonder if my ___ is thinking about me too"
+    - "___ is full of important choices"
+    - "Tears of the people I beat at ___"
+    - "I'm not retired, ___ is hard work"
+    - "Warning: will absolutely talk about ___"
   # 2026-07-11: a fixed founding year is meaningless clutter on a shop
   # selling to many buyers over time — never appears on any output. See
   # src/agents/design_concept.py's NO_YEAR_REFERENCES_RULE (system prompt),
@@ -37,22 +43,20 @@ voice:
     - 'year references (e.g. "2024", "Est. 2024", "Since 1985", etc.)'
 
 visual:
-  style: vintage_badge
-  badge_variants:
-    - circular_outdoor_emblem  # renamed 2026-07-09 from national_park_circular — see design_concept.py's ARCHETYPES
-    - varsity_shield_with_banner
-    - nautical_emblem
-    - star_shaped_crest  # renamed 2026-07-09 from ranger_badge — see design_concept.py's ARCHETYPES
-    - vintage_sports_crest
+  style: funny_saying
+  # See src/agents/design_concept.py's SAYING_SUBSTYLES for the real,
+  # code-consumed rotation list — this is documentation, kept in sync.
+  saying_substyles:
+    - typography_only
+    - illustrated_caption
   distress_texture:
-    enabled: true
+    enabled: false  # was on for the badge-texture look; typography-forward designs read cleaner without it
     opacity: 0.15
     type: halftone_screenprint
   banned_styles:
     - photorealistic
-    - modern_flat
     - watercolor_floral
-    - meme_font
+    - meme_font  # the literal Impact-font image-macro FORMAT, not witty/sarcastic TONE — see qc_judge.py's style_compliance rule
     - digital_gradients
     - cutesy_clip_art
 
@@ -84,9 +88,9 @@ banned_colors:
 
 typography:
   decorative:
-    role: "curved arcs, top/bottom of badge; static, baked into design"
-    style_families: [retro_condensed_slab_serif, vintage_condensed_sans]
-    reference_faces: [Trade Gothic, Alfa Slab One, Playfair, Bebas Neue]
+    role: "main saying (hero text) + short supporting tag; static, baked into design by Ideogram"
+    style_families: [bold_condensed_sans, hand_lettered_casual]
+    reference_faces: [Bebas Neue, Anton, Poppins Bold, Caveat]
   personalization_zone:
     role: "flat name banner; Printify overlay target"
     style_family: condensed_sans

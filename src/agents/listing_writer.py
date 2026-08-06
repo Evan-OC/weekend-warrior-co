@@ -11,12 +11,14 @@ Everything *measurable* about a listing is computed programmatically instead
 of trusted from Claude's response, the same principle `qc_judge.py` applies
 to hard-fail rules:
 - Title: assembled from a deterministic 2-segment `[Primary Keyword (Lane)
-  Mug] | [Concept Name], [Style] Badge Design` formula (2026-07-21, matching
-  Etsy's own title-recommendation feature) — `ka.primary` and
-  `design_brief.concept_name` come straight from already-computed inputs, and
-  `style` is the one Claude judgment call folded in. The primary keyword
-  opens the title (and therefore sits in the first 40 chars) by construction
-  rather than by validating Claude's freeform title after the fact.
+  Mug] | [Concept Name], [Style] Saying Design` formula (2026-07-21, matching
+  Etsy's own title-recommendation feature; "Saying Design"/style options
+  updated 2026-08-04 for the funny-saying creative pivot, see
+  `src/agents/design_concept.py`) — `ka.primary` and `design_brief.concept_name`
+  come straight from already-computed inputs, and `style` is the one Claude
+  judgment call folded in. The primary keyword opens the title (and therefore
+  sits in the first 40 chars) by construction rather than by validating
+  Claude's freeform title after the fact.
 - Tags: the 3 broad / 7 long-tail / 3 buyer-intent split (BLUEPRINT §5) is
   built the same way — 3 broad and 5 of the 7 long-tail tags come straight
   from `KeywordAllocation`; Claude only supplies 2 extra long-tail phrases and
@@ -101,7 +103,8 @@ OCCASION_OPTIONS = [
 ]
 RECIPIENT_OPTIONS = ["Dad", "Mom", "Grandpa", "Grandma", "Uncle", "Him", "Her", "Friend"]
 HOLIDAY_OPTIONS = ["Father's Day", "Christmas"]
-STYLE_OPTIONS = ["Vintage", "Retro"]
+# 2026-08-04 saying-style pivot (was ["Vintage", "Retro"] for the badge era).
+STYLE_OPTIONS = ["Funny", "Witty"]
 
 # Substrings that mark a tag as signaling buyer intent (BLUEPRINT §5 examples:
 # "gift for", "for dad", "personalized").
@@ -165,9 +168,9 @@ def _has_customization_language(text: str) -> bool:
 def _is_personalization_tag(tag: str) -> bool:
     return _has_customization_language(tag)
 
-SYSTEM_PROMPT = """You are the Listing Writer Agent for a vintage-badge print-on-demand mug shop. \
-You have no external tools — pure creative writing from the design brief and SEO keyword allocation \
-given to you. You do NOT decide the title, tags, price, or most Etsy attributes yourself — those are \
+SYSTEM_PROMPT = """You are the Listing Writer Agent for a funny/witty print-on-demand mug shop. You \
+have no external tools — pure creative writing from the design brief and SEO keyword allocation given \
+to you. You do NOT decide the title, tags, price, or most Etsy attributes yourself — those are \
 assembled programmatically from deterministic inputs (the SEO keyword allocation, the shop's pricing \
 table, and its palette/lane configuration) because they're measurable facts, not creative choices. \
 Your job is narrower: supply the specific creative pieces that genuinely need judgment.
@@ -175,7 +178,7 @@ Your job is narrower: supply the specific creative pieces that genuinely need ju
 Return exactly these fields:
 - occasion: the single best fit from the allowed occasion list given below.
 - recipient: the single best fit from the allowed recipient list given below.
-- style: "Vintage" or "Retro" — whichever better matches the design brief's visual description.
+- style: "Funny" or "Witty" — whichever better matches the design brief's visual description.
 - extra_long_tail_tags: exactly 2 additional long-tail Etsy tag phrases (multi-word, specific, under \
 20 characters each), distinct from the keyword allocation given below.
 - buyer_intent_tags: exactly 3 short buyer-intent Etsy tag phrases (multi-word, under 20 characters \
@@ -189,9 +192,9 @@ product facts.
 - closing_note: an optional one-sentence closer reinforcing gift-worthiness (empty string if nothing \
 to add beyond the bullets).
 
-Brand voice is a prideful identity-marker tone — never sarcastic, negging, or crude. Naturally \
-reinforce the primary and secondary keywords 1-2 more times across your bullets/hook without \
-keyword-stuffing."""
+Brand voice is witty and a little sarcastic — dry, self-aware humor that makes someone smile or \
+laugh out loud, never negging, crude, or mean-spirited toward the reader. Naturally reinforce the \
+primary and secondary keywords 1-2 more times across your bullets/hook without keyword-stuffing."""
 
 SIMPLIFIED_RETRY_NOTE = """
 
@@ -233,15 +236,15 @@ def _fallback_raw(input_data: ListingWriterInput) -> _RawListingContent:
     return _RawListingContent(
         occasion=input_data.design_brief.occasion or "Just Because",
         recipient="Him",
-        style="Vintage",
+        style="Funny",
         extra_long_tail_tags=[f"{lane_words} gift idea", f"custom {lane_words} mug"],
         buyer_intent_tags=["gift for him", "gift for her", "personalized gift"],
-        opening_hook=f"a vintage-style {lane_words} mug your favorite gift recipient will love.",
+        opening_hook=f"a funny {lane_words} mug your favorite gift recipient will actually laugh at.",
         perfect_for_bullets=["Birthdays", "Holidays", "Just because"],
         features_bullets=[
             "11oz ceramic mug",
             "Vivid, dishwasher-safe print",
-            "Vintage badge design",
+            "Witty saying design",
         ],
         closing_note="",
     )
@@ -302,7 +305,7 @@ def _resolve_recipient(raw_recipient: str) -> str:
 
 
 def _resolve_style(raw_style: str) -> str:
-    return _match_option(raw_style, STYLE_OPTIONS) or "Vintage"
+    return _match_option(raw_style, STYLE_OPTIONS) or "Funny"
 
 
 def _resolve_holiday(occasion: str) -> Optional[str]:
@@ -434,8 +437,8 @@ def _fallback_tag_pool(lane: str, recipient: str, *, personalized: bool = True) 
     pool = [
         _truncate_to_tag(f"{lane_words} mug gift"),
         _truncate_to_tag(f"gift for {recipient.lower()}"),
-        _truncate_to_tag("vintage badge mug"),
-        _truncate_to_tag("retro style mug gift"),
+        _truncate_to_tag("funny saying mug"),
+        _truncate_to_tag("witty mug gift"),
         _truncate_to_tag(f"{lane_words} lover gift"),
     ]
     # The 6th slot is the only pool entry that ever mentions personalization
@@ -537,7 +540,7 @@ class ListingWriterAgent(Agent[ListingWriterInput, ListingContent]):
 
         no_custom_language = input_data.personalization_track in NO_CUSTOMIZATION_LANGUAGE_TRACKS
         lane_words = input_data.lane.replace("_", " ")
-        fallback_hook = f"a vintage-style {lane_words} mug your favorite gift recipient will love."
+        fallback_hook = f"a funny {lane_words} mug your favorite gift recipient will actually laugh at."
 
         title = self._build_title(input_data, raw)
         tags = self._build_tags(input_data, raw, recipient)
@@ -625,12 +628,14 @@ class ListingWriterAgent(Agent[ListingWriterInput, ListingContent]):
     def _build_title(self, input_data: ListingWriterInput, raw: _RawListingContent) -> str:
         # 2026-07-21: Evan asked for titles shaped like Etsy's own
         # title-recommendation feature — two clean, Title Case segments,
-        # "[Primary Keyword (Lane) Mug] | [Concept Name], [Style] Badge
-        # Design", e.g. "Dink Responsibly Pickleball Mug | Kitchen Rules
-        # Emblem, Vintage Badge Design" — replacing the old 4-segment
+        # "[Primary Keyword (Lane) Mug] | [Concept Name], [Style] Saying
+        # Design", e.g. "Dink Responsibly Pickleball Mug | Serve's Up So Is
+        # My Trash Talk, Funny Saying Design" — replacing the old 4-segment
         # keyword-stuffed formula (secondary keyword + occasion phrase +
         # padding out to a 120-char floor). No more length-padding: short
-        # and clear now beats maximizing character count.
+        # and clear now beats maximizing character count. "Saying
+        # Design"/style options updated 2026-08-04 for the funny-saying
+        # creative pivot (was "Badge Design"/Vintage/Retro).
         ka = input_data.keyword_allocation
         no_custom = input_data.personalization_track in NO_CUSTOMIZATION_LANGUAGE_TRACKS
         lane_words = input_data.lane.replace("_", " ")
@@ -642,7 +647,9 @@ class ListingWriterAgent(Agent[ListingWriterInput, ListingContent]):
         if no_custom and _has_customization_language(concept_name):
             concept_name = ""
         style = _resolve_style(raw.style)
-        segment2 = f"{concept_name}, {style} Badge Design" if concept_name else f"{style} Badge Design"
+        segment2 = (
+            f"{concept_name}, {style} Saying Design" if concept_name else f"{style} Saying Design"
+        )
 
         title = _truncate_title(f"{segment1} | {segment2}")
         # segment1 (which always opens the title) may grow past 40 chars once

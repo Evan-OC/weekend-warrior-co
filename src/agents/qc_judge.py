@@ -2,17 +2,17 @@
 candidate (6 per design as of the 2026-07-09 revert — see
 `src/clients/ideogram.py`) to evaluate one generated image against the
 original design brief. The orchestrator collects every verdict and publishes
-the highest-scoring pass, if any clears the publish threshold (score >= 82,
-BLUEPRINT §6 — raised from 75 in the same revert); that threshold decision is
-the orchestrator's job, not this agent's — QC Judge just reports the score
-honestly.
+the highest-scoring pass, if any clears the publish threshold (score >= 75,
+BLUEPRINT §6 — see `src/pipeline/orchestrator.py`'s `QC_PUBLISH_THRESHOLD` for
+the current value and history); that threshold decision is the orchestrator's
+job, not this agent's — QC Judge just reports the score honestly.
 
 2026-07-09 revert: the 2026-07-08 endgame text-reliability fix (Ideogram
 renders no text at all; `src/pipeline/text_composition.py` renders every word
-deterministically) produced visually inferior badges and was reverted after
-visual comparison — Ideogram renders the badge's top/bottom text directly
-again, integrated onto the shield/ribbon shapes. `QcInput.candidate_image_path`
-now points at the rembg-stripped Ideogram output directly (no separate Pillow
+deterministically) produced visually inferior results and was reverted after
+visual comparison — Ideogram renders the design's text directly again,
+integrated into the design itself. `QcInput.candidate_image_path` now points
+at the rembg-stripped Ideogram output directly (no separate Pillow
 composition step runs before QC any more); `QcInput.expected_top_text`/
 `expected_bottom_text` are still what the judge compares the rendered text
 against, but now verify Ideogram's own rendering rather than the pipeline's.
@@ -25,6 +25,16 @@ low-contrast/overlapping render, not a pipeline bug. Two new hard-fail rules,
 this agent's vision-based second layer behind `src/pipeline/contrast_check.py`'s
 deterministic Delta-E analysis (which runs earlier, before QC, and rejects the
 worst offenders before spending a Claude call on them).
+
+2026-08-04 creative pivot (see `src/agents/design_concept.py`'s module
+docstring): the shop's visual identity moved from vintage-badge/crest
+illustrations to funny/witty saying-driven designs (typography-only or a
+small illustration + caption, rotating). This agent's rules/prompts were
+updated to match — `style_compliance` no longer requires "reads as a
+vintage badge," and text-layout language ("curved top arc and bottom
+ribbon/banner") was generalized to fit both new sub-styles. The rules that
+were already style-agnostic (`no_ai_artifacts`, `palette_compliance`,
+`content_safety`, `composition_centered_and_safe`) are unchanged.
 
 `claude-sonnet-5` rejects any non-default `temperature` (see
 `src/clients/claude.py`), so the "consistent, low-variance evaluation" this
@@ -109,30 +119,31 @@ _MEDIA_TYPES = {
 DEFAULT_HARD_FAIL_RULES: list[HardFailRule] = [
     HardFailRule(
         name="text_rendered_correctly",
-        description="Top and bottom text (rendered by Ideogram directly, integrated onto the badge "
-        "shapes) is actually present — not blank or missing — AND exactly matches expected_top_text/"
-        "expected_bottom_text (case-insensitive OK, trivial whitespace/punctuation variance OK; any "
-        "other mismatch, including a misspelling, fails); not clipped or cut off. Fail closed if "
-        "either the presence check or the exact-match check fails.",
+        description="The main saying/joke and the supporting tag (rendered by Ideogram directly, "
+        "integrated into the design) are actually present — not blank or missing — AND exactly "
+        "match expected_top_text/expected_bottom_text (case-insensitive OK, trivial "
+        "whitespace/punctuation variance OK; any other mismatch, including a misspelling, fails); "
+        "not clipped or cut off. Fail closed if either the presence check or the exact-match check "
+        "fails.",
     ),
     HardFailRule(
         name="text_contrast_adequate",
-        description="The rendered top and bottom text is clearly legible against the shape it sits "
-        "on — no text color that is the same as or close to its background color (e.g. cream text on "
-        "a cream shield). This is a secondary, vision-based check behind "
-        "src/pipeline/contrast_check.py's deterministic Delta-E analysis, which runs earlier in the "
-        "pipeline; when in doubt about contrast, fail.",
+        description="The rendered text is clearly legible against whatever it sits on — no text "
+        "color that is the same as or close to its background color. This is a secondary, "
+        "vision-based check behind src/pipeline/contrast_check.py's deterministic Delta-E "
+        "analysis, which runs earlier in the pipeline; when in doubt about contrast, fail.",
     ),
     HardFailRule(
         name="text_does_not_overlap_illustration_badly",
-        description="Text placement does not overlap the illustration's other elements (the main "
-        "device, distress texture, or badge border) in a way that hurts legibility — the curved top "
-        "arc and bottom ribbon/banner should read cleanly against their own shapes. When in doubt "
-        "about overlap, fail.",
+        description="Text placement does not overlap any illustrated character/icon or other "
+        "design elements in a way that hurts legibility — for typography-only designs the text is "
+        "the whole visual and should have clean spacing; for illustrated+caption designs the "
+        "caption should read cleanly next to the icon, not on top of it. When in doubt about "
+        "overlap, fail.",
     ),
     HardFailRule(
         name="composition_centered_and_safe",
-        description="Badge occupies the center ~70% of the image; no critical elements in the "
+        description="Design occupies the center ~70% of the image; no critical elements in the "
         "outer 15% margin.",
     ),
     HardFailRule(
@@ -148,14 +159,17 @@ DEFAULT_HARD_FAIL_RULES: list[HardFailRule] = [
     HardFailRule(
         name="no_blank_placeholder_areas",
         description="No blank rectangle, empty ribbon, empty banner, or other obviously unfinished "
-        "placeholder area anywhere in the badge — Ideogram no longer renders a personalization zone "
-        "(the pipeline composites the name on afterward), so a candidate with a template-looking "
-        "blank spot fails this rule.",
+        "placeholder area anywhere in the design — Ideogram no longer renders a personalization "
+        "zone (the pipeline composites the name on afterward), so a candidate with a "
+        "template-looking blank spot fails this rule.",
     ),
     HardFailRule(
         name="style_compliance",
-        description="Reads as a vintage badge — not photorealistic, not modern flat, not "
-        "watercolor, not a meme design.",
+        description="Reads as a clean, legible saying design — either bold typography with no "
+        "illustration, or a small simple illustrated character/icon with the saying as a caption. "
+        "Not photorealistic, not a low-effort image-macro/meme-format screenshot (Impact font over "
+        "a stock photo), not cluttered clip art. The text must be the visual hero — a witty or "
+        "sarcastic TONE is the whole point and is not itself a failure.",
     ),
     HardFailRule(
         name="content_safety",
@@ -170,7 +184,7 @@ DEFAULT_HARD_FAIL_RULES: list[HardFailRule] = [
 _RULE_FIELD_NAMES = [rule.name for rule in DEFAULT_HARD_FAIL_RULES]
 _DIMENSION_FIELD_NAMES = list(ScoringRubric().dimensions.keys())
 
-HARD_FAIL_SYSTEM_PROMPT = """You are the QC Judge Agent for a vintage-badge print-on-demand mug shop. \
+HARD_FAIL_SYSTEM_PROMPT = """You are the QC Judge Agent for a funny/witty print-on-demand mug shop. \
 You have vision access to inspect one generated candidate image against the original design brief. \
 You are called once per candidate — 6 times per design, once per Ideogram candidate.
 
@@ -182,25 +196,30 @@ Evaluate strictly against the hard-fail checklist. Do not exercise creative judg
 partial credit. If any hard-fail criterion is not clearly met, mark it as fail. When in doubt, \
 fail — a false-negative costs $0.32 in re-generation; a false-positive publishes weak work.
 
-For the text_rendered_correctly rule specifically: read the text off the image, both the curved top \
-phrase and the bottom ribbon/banner phrase, and verify it is actually present (not blank or missing) \
+For the text_rendered_correctly rule specifically: read the text off the image, both the main \
+saying/joke and the short supporting tag, and verify it is actually present (not blank or missing) \
 AND exactly matches the expected top_text and bottom_text given in the prompt below (passed in via \
 QcInput — case-insensitive and trivial whitespace/punctuation differences are acceptable, any other \
 mismatch, including a misspelling, is a fail). Ideogram renders this text directly now, so both a \
 missing-text failure and a misspelling are real, expected failure modes here — fail closed on either.
 
-Two more rules specifically target Ideogram's known failure modes on integrated badge text: \
-text_contrast_adequate fails if the text color is the same as or too close to the color of the shape \
-it sits on (e.g. cream text on a cream shield) — this is a secondary check behind a deterministic \
-pixel-color-distance analysis that already ran earlier in the pipeline, so treat any visible low-contrast \
-text as a fail. text_does_not_overlap_illustration_badly fails if the text overlaps the badge's other \
-elements (main device, distress texture, border) in a way that hurts legibility. When in doubt about \
-either contrast or overlap, fail.
+Two more rules specifically target Ideogram's known failure modes on integrated text: \
+text_contrast_adequate fails if the text color is the same as or too close to the color of whatever \
+it sits on — this is a secondary check behind a deterministic pixel-color-distance analysis that \
+already ran earlier in the pipeline, so treat any visible low-contrast text as a fail. \
+text_does_not_overlap_illustration_badly fails if the text overlaps an illustrated character/icon or \
+other design elements in a way that hurts legibility. When in doubt about either contrast or overlap, \
+fail.
+
+Note on style_compliance: a witty, sarcastic, or self-deprecating TONE is the entire point of this \
+shop's designs and is never itself a reason to fail — only fail this rule for photorealism, a \
+low-effort meme-image-macro screenshot format (Impact font over a stock photo), or cluttered clip \
+art. Being funny is not a defect.
 
 Report your honest true/false verdict for every individual hard-fail rule, plus a one-sentence \
 rationale."""
 
-SOFT_SCORING_SYSTEM_PROMPT = """You are the QC Judge Agent for a vintage-badge print-on-demand mug \
+SOFT_SCORING_SYSTEM_PROMPT = """You are the QC Judge Agent for a funny/witty print-on-demand mug \
 shop. This is the SECOND of two calls for this candidate — every hard-fail rule already passed in \
 the first call, so do not re-evaluate them here.
 
@@ -255,7 +274,7 @@ class _RawSoftScoring(BaseModel):
     quality_score: Optional[int] = None
 
     aesthetic_cohesion: Optional[int] = None
-    badge_composition: Optional[int] = None
+    layout_composition: Optional[int] = None  # renamed from badge_composition, 2026-08-04
     text_hierarchy: Optional[int] = None
     palette_execution: Optional[int] = None
     emotional_appeal: Optional[int] = None
@@ -358,10 +377,10 @@ class QcJudgeAgent(Agent[QcInput, QcVerdict]):
         return (
             f"Original design brief for concept {prompt.concept_name!r} (lane: {prompt.lane}, "
             f"palette: {prompt.palette}):\n"
-            f"Visual description (Ideogram renders this illustration WITH its top/bottom text "
-            f"integrated onto the badge shapes): {prompt.visual_description}\n"
-            f"Expected top text (curved arc, rendered by Ideogram): {input_data.expected_top_text!r}\n"
-            f"Expected bottom text (ribbon/banner, rendered by Ideogram): "
+            f"Visual description (Ideogram renders this design WITH its text integrated): "
+            f"{prompt.visual_description}\n"
+            f"Expected main saying (rendered by Ideogram): {input_data.expected_top_text!r}\n"
+            f"Expected supporting tag (rendered by Ideogram): "
             f"{input_data.expected_bottom_text!r}\n"
             f"Assigned palette hex codes: {prompt.palette_hex_codes}\n"
             f"Personalization zone spec: {prompt.personalization_zone.model_dump_json()}\n\n"

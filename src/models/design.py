@@ -60,10 +60,11 @@ class IdeogramPrompt(BaseModel):
     concept_name: str
     seo_anchor_keyword: str
     visual_description: str
-    # Text no longer rendered by Ideogram (endgame text-reliability fix,
-    # 2026-07-08) — these describe what src/pipeline/text_composition.py's
-    # compose_final_badge() renders deterministically onto the illustration
-    # afterward: a curved top arc phrase and a straight bottom banner phrase.
+    # Rendered directly by Ideogram (reverted 2026-07-09, see
+    # src/agents/design_concept.py's module docstring) — top_text_content is
+    # the main saying/joke, bottom_text_content a short supporting tag
+    # (2026-08-04 saying-style pivot; previously a curved top-arc phrase and
+    # bottom banner phrase for the vintage-badge style).
     top_text_content: str
     bottom_text_content: str
     palette_hex_codes: list[str]
@@ -99,7 +100,7 @@ class ScoringRubric(BaseModel):
     dimensions: dict[str, float] = Field(
         default_factory=lambda: {
             "aesthetic_cohesion": 0.30,
-            "badge_composition": 0.25,
+            "layout_composition": 0.25,  # renamed from badge_composition, 2026-08-04 saying-style pivot
             "text_hierarchy": 0.20,
             "palette_execution": 0.15,
             "emotional_appeal": 0.10,
@@ -108,10 +109,11 @@ class ScoringRubric(BaseModel):
 
 
 class QcInput(BaseModel):
-    # Endgame text-reliability fix (2026-07-08): this now points at the
-    # COMPOSED image (illustration + Pillow-rendered text via
-    # text_composition.compose_final_badge()), not the raw Ideogram output —
-    # QC evaluates what the buyer will actually see.
+    # Points at the raw rembg-stripped Ideogram candidate image (see
+    # src/pipeline/orchestrator.py's QC call site) — text is rendered
+    # directly by Ideogram (reverted 2026-07-09), so there's no separate
+    # compositing step before QC. compose_final_badge() is personalization-only
+    # now, applied after QC approval, not before.
     candidate_image_path: str
     original_prompt: IdeogramPrompt
     hard_fail_checklist: list[HardFailRule]

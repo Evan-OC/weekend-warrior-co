@@ -87,8 +87,8 @@ def _shop_brand() -> ShopBrand:
             approved_phrasings=["Certified ___"],
         ),
         visual=VisualConfig(
-            style="vintage_badge",
-            badge_variants=["circular_outdoor_emblem"],
+            style="funny_saying",
+            saying_substyles=["typography_only"],
             distress_texture=DistressTexture(enabled=True, opacity=0.15, type="halftone"),
             banned_styles=["photorealistic"],
         ),

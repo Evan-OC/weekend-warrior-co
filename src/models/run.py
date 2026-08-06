@@ -33,11 +33,15 @@ class CadenceState(BaseModel):
     fallback_mode: bool = False
     fallback_reason: Optional[str] = None
     last_weekly_run: Optional[datetime] = None
-    # Design Concept Agent's badge-archetype rotation (IMPLEMENTATION.md §5,
-    # Agent 3, "Layer 3"): next archetype index to use per lane, keyed by
-    # lane name. Separate from lane_rotation_cursor (which rotates lanes
-    # themselves, not archetypes within a lane).
-    archetype_cursors: dict[str, int] = Field(default_factory=dict)
+    # Design Concept Agent's saying-template and visual-sub-style rotation
+    # (IMPLEMENTATION.md §5, Agent 3, "Layer 3"; renamed from
+    # archetype_cursors in the 2026-08-04 saying-style pivot — see
+    # src/agents/design_concept.py's module docstring). Next index per lane
+    # into SAYING_TEMPLATES / SAYING_SUBSTYLES respectively, two independent
+    # axes. Separate from lane_rotation_cursor (which rotates lanes
+    # themselves, not creative content within a lane).
+    saying_template_cursors: dict[str, int] = Field(default_factory=dict)
+    saying_substyle_cursors: dict[str, int] = Field(default_factory=dict)
     # Lanes actually published today (IMPLEMENTATION.md §7): lets the
     # orchestrator's rotation.next_lanes() enforce "never more than one
     # publish per lane per day" from disk state alone, even across separate

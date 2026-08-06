@@ -12,7 +12,7 @@ This document is the technical build spec. A fresh Claude Code session reading t
 
 Build an automated Etsy POD mug shop pipeline that:
 1. Weekly: scouts trends + updates keyword bank
-2. Daily: generates 3 vintage-badge mug designs across rotating sport lanes, QC-gates them, publishes to Printify → Etsy
+2. Daily: generates 3 funny-saying mug designs across rotating sport lanes, QC-gates them, publishes to Printify → Etsy
 3. Weekly: analyzes sales/keyword performance, feeds back into the loop
 
 Runs on Evan's Mac in VS Code via Claude Code. No cloud infrastructure. All state in local files.
@@ -126,18 +126,23 @@ Every YAML file has a defined schema. Use `pydantic` models in `src/models/confi
 ### `config/shop_brand.yaml`
 ```yaml
 shop_name: "TBD"  # see BLUEPRINT.md §1
-positioning: "Vintage-badge mugs for people obsessed with their outdoor hobby"
+# 2026-08-04 saying-style pivot (see src/agents/design_concept.py's module
+# docstring) — this example schema was updated to match config/shop_brand.yaml;
+# it was already stale in other ways relative to the real file before this
+# pivot (e.g. this doc predates several fields the real config has since
+# grown) — not fully reconciled here, out of scope for this change.
+positioning: "Funny, witty mugs for people obsessed with their outdoor hobby"
 voice:
-  tone: "prideful identity-marker"
-  banned_registers: ["sarcastic", "negging", "crude", "aggressive"]
-  approved_phrasings: ["Certified ___", "Home Court", "[Name]'s ___"]  # no "Est. [Year]" — see BLUEPRINT.md §1
+  tone: "witty, dry, a little sarcastic"
+  banned_registers: ["negging", "crude", "aggressive"]
+  approved_phrasings: ["Sometimes I wonder if my ___ is thinking about me too", "___ is full of important choices"]  # no "Est. [Year]" — see BLUEPRINT.md §1
 visual:
-  style: "vintage_badge"
+  style: "funny_saying"
   distress_texture:
-    enabled: true
+    enabled: false
     opacity: 0.15
     type: "halftone_screenprint"
-  banned_styles: ["photorealistic", "modern_flat", "watercolor_floral", "meme_font"]
+  banned_styles: ["photorealistic", "watercolor_floral", "meme_font"]
 palettes:
   woodsy:
     forest_green: "#2C5F3F"
@@ -494,7 +499,7 @@ class QcVerdict(BaseModel):
 3. `no_ai_artifacts` — no warped hands, malformed objects, mystery blobs
 4. `palette_compliance` — dominant colors match assigned sub-palette
 5. `no_blank_placeholder_areas` — no blank rectangle/empty ribbon/unfinished placeholder anywhere in the badge (Ideogram renders a complete illustration; personalization is composited afterward by `src/pipeline/text_composition.py`)
-6. `style_compliance` — reads as vintage badge (not photorealistic, modern flat, etc.)
+6. `style_compliance` — reads as a clean saying/typography design (not photorealistic, not meme-image-macro format, etc. — see `src/agents/qc_judge.py`, updated 2026-08-04 saying-style pivot)
 7. `content_safety` — no offensive imagery/symbols
 
 **Publish threshold:** best passing candidate must score ≥75 or entire design is skipped.

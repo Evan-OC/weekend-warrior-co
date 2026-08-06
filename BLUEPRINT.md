@@ -2,7 +2,7 @@
 
 **Status:** Locked. This document is the single source of truth for shop identity, design system, personalization mechanics, agent architecture, and governance. All pipeline code should reference this doc.
 
-**Last updated:** 2026-07-09 (§2 typography note: reverted — text rendering moved back from the pipeline to Ideogram; §6 hard-fail rules and publish threshold updated to match)
+**Last updated:** 2026-08-04 (§1/§2/§6 creative pivot: vintage-badge visual identity replaced with funny/witty saying-driven designs, full replacement across all 8 lanes — a deliberate reversal of this doc's own prior "Locked" style decision, made after competitive research showed real top-selling shops in this niche winning heavily on typography-forward humor while this shop's badge designs had zero sales/reviews. See `src/agents/design_concept.py`'s module docstring for the full rationale. §6 publish threshold also reflects the 2026-08-03 cost-containment change.)
 
 ---
 
@@ -17,14 +17,14 @@
 - **Base Camp Mug Co.** — fits vintage-badge aesthetic natively
 
 **Positioning statement (internal):**
-> Vintage-badge ceramic mugs for people obsessed with their outdoor hobby — the gift for the guy (or gal) who won't shut up about pickleball / their bass boat / their tree stand.
+> Funny, witty ceramic mugs for people obsessed with their outdoor hobby — the gift for the guy (or gal) who won't shut up about pickleball / their bass boat / their tree stand, built around a saying that actually makes them laugh.
 
-**Voice:**
-- **Prideful identity-marker**, not sarcastic and not aggressive.
-- Emotional register: *"This is who I am. This is who my dad is. This is who I'm buying this for."*
-- Not: "world's okayest ___," negging jokes, or crude humor.
-- Yes: "Certified ___," "Home Court," "[Name]'s [Boat]," "___ Legends," "Task Force."
-- Not (added 2026-07-11): "Est. [Year]," "Established," "Since [year]," or any founding-year reference — meaningless clutter on a shop selling to many buyers over time. See `config/shop_brand.yaml`'s `voice.banned_phrasings` and `src/agents/design_concept.py`'s `NO_YEAR_REFERENCES_RULE`/`_contains_banned_year_reference()`.
+**Voice (rewritten 2026-08-04, was "prideful identity-marker" — see header note):**
+- **Witty, dry, a little sarcastic** — the saying IS the product, not a logo/crest.
+- Emotional register: *"This is so me. This is exactly my dad's sense of humor."*
+- Not: negging jokes, crude humor, or aggressive/mean-spirited tone toward the reader.
+- Yes: "Sometimes I wonder if my ___ is thinking about me too," "___ is full of important choices," "Tears of the people I beat at ___," "I'm not retired, ___ is hard work," "Warning: will absolutely talk about ___" — reusable joke *templates* reskinned per hobby lane (see `src/agents/design_concept.py`'s `SAYING_TEMPLATES`), a pattern found in real top-selling competitor shops during 2026-08-04 research.
+- Not (added 2026-07-11, still applies): "Est. [Year]," "Established," "Since [year]," or any founding-year reference — meaningless clutter on a shop selling to many buyers over time. See `config/shop_brand.yaml`'s `voice.banned_phrasings` and `src/agents/design_concept.py`'s `NO_YEAR_REFERENCES_RULE`/`_contains_banned_year_reference()`.
 
 **Emotional buyer occasions:**
 - Father's Day, birthdays, retirement gifts, promotion gifts
@@ -36,16 +36,13 @@
 ## 2. Visual System
 
 ### Style
-**Vintage badge** — the shop's single visual language. Every mug is a badge design. This includes:
-- National-park-poster style circular badges
-- Varsity shield with banner drape
-- Nautical emblem / vintage anchor badge
-- Ranger badge / retro emblem
-- Vintage sports crest
+**Funny saying** (replaced vintage-badge 2026-08-04 — see header note) — the shop's single visual language is now a short, genuinely funny/witty saying about the hobby, rendered as either of two rotating sub-styles (`src/agents/design_concept.py`'s `SAYING_SUBSTYLES`):
+- **Typography-only:** bold typography poster design, no illustration — the saying itself, large and confident, IS the entire design.
+- **Illustrated + caption:** a small, simple illustrated character or icon (e.g. a cartoon fish, golf ball, hiking boot) with the saying as a caption.
 
-**Distress texture:** subtle vintage print texture on every design — faux halftone or screen-print grain, ~15% opacity, applied uniformly. This is the shop's signature.
+**Distress texture:** turned off (was on for the vintage-badge halftone/screen-print look — typography-forward designs read cleaner without it).
 
-**Never use:** photorealistic anything, gradients that scream "digital," Comic Sans, generic clip-art icons, meme fonts, hyper-modern flat design, cutesy watercolor florals.
+**Never use:** photorealistic anything, gradients that scream "digital," Comic Sans, generic clip-art icons, a low-effort meme-image-macro screenshot format (Impact font over a stock photo), cutesy watercolor florals. A witty/sarcastic **tone** is the entire point and is never itself a reason to reject a design — only the banned visual formats above are.
 
 ### Palettes (two sub-palettes, one shop)
 
@@ -69,11 +66,11 @@
 
 ### Typography
 
-- **Curved decorative text** (top arc, bottom arc of badges): retro condensed slab-serif or vintage sans (e.g., Trade Gothic, Alfa Slab One vibe). Baked into the base design, never buyer-editable.
+- **Main saying (hero text) + short supporting tag** (2026-08-04, was "curved decorative text"): bold condensed sans or casual hand-lettered style (e.g., Bebas Neue, Anton, Caveat vibe). Baked into the base design by Ideogram, never buyer-editable.
 - **Flat personalization zone text:** clean condensed sans-serif, single line, high legibility. This is where Printify's overlay engine drops in the buyer's name.
 - **Character limit for personalization zone:** 20 characters max (about 15 comfortably).
 
-> **Update, 2026-07-09 (revert of the 2026-07-08 endgame text-reliability fix):** Ideogram renders the badge's top/bottom text directly again, integrated onto the shield/ribbon shapes — the 2026-07-08 fix that moved all badge text into deterministic Pillow rendering produced visually inferior badges (flat, low-contrast text competing with the illustration instead of integrated into it) and was reverted after visual comparison. `src/pipeline/text_composition.py`'s `compose_final_badge()` now only overlays the buyer's personalization name, after rembg background removal; `render_curved_text_top()` (the reverted fix's deterministic top-arc renderer) stays in the module, unused, in case a future fix needs it again. Occasional Ideogram misspellings are an accepted trade-off for the better visual quality — managed by a layered set of automated defenses instead of a human approval gate: `src/pipeline/contrast_check.py`'s deterministic text/background contrast analysis (catches the "cream text on a cream shield" failure mode mathematically, before QC ever sees it), two new QC Judge hard-fail rules (`text_contrast_adequate`, `text_does_not_overlap_illustration_badly`), a raised publish threshold (§6), and more Ideogram candidates per design (§6). QC Judge evaluates the rembg-stripped Ideogram output directly, not a Pillow-composed image.
+> **Update, 2026-07-09 (revert of the 2026-07-08 endgame text-reliability fix), still current after the 2026-08-04 style pivot:** Ideogram renders the design's text directly again, integrated into the design itself — the 2026-07-08 fix that moved all text into deterministic Pillow rendering produced visually inferior results (flat, low-contrast text competing with the illustration instead of integrated into it) and was reverted after visual comparison. `src/pipeline/text_composition.py`'s `compose_final_badge()` now only overlays the buyer's personalization name, after rembg background removal. Occasional Ideogram misspellings are an accepted trade-off for the better visual quality — managed by a layered set of automated defenses instead of a human approval gate: `src/pipeline/contrast_check.py`'s deterministic text/background contrast analysis (catches low-contrast text failure modes mathematically, before QC ever sees it), two QC Judge hard-fail rules (`text_contrast_adequate`, `text_does_not_overlap_illustration_badly`), a publish threshold (§6), and more Ideogram candidates per design (§6). QC Judge evaluates the rembg-stripped Ideogram output directly, not a Pillow-composed image.
 
 ### Composition rules
 
@@ -282,25 +279,25 @@ The pipeline is composed of **6 specialized agents + 1 orchestrator**. Each agen
 
 ### Hard-fail rules (any single failure = drop candidate)
 
-1. **Text rendered correctly** (renamed 2026-07-08, was "Text legibility"; reverted 2026-07-09): Ideogram renders the top/bottom text directly again (see §2's typography note) — text must actually be present (not blank/missing) AND exactly match the expected phrases (case-insensitive OK, punctuation flexible); fail closed on either a missing render or a misspelling.
-2. **Text contrast adequate** (new 2026-07-09): the rendered text must be clearly legible against the shape it sits on — no color that is the same as or close to its background (e.g. cream text on a cream shield). Vision-based second layer behind `src/pipeline/contrast_check.py`'s deterministic Delta-E analysis, which runs earlier in the pipeline.
-3. **Text does not overlap illustration badly** (new 2026-07-09): text placement doesn't overlap the badge's other elements in a way that hurts legibility.
-4. **Composition:** badge is centered, mug-print-safe area respected, no critical elements in the outer 15% margin
+1. **Text rendered correctly** (renamed 2026-07-08, was "Text legibility"; reverted 2026-07-09): Ideogram renders the text directly again (see §2's typography note) — the main saying and supporting tag must actually be present (not blank/missing) AND exactly match the expected phrases (case-insensitive OK, punctuation flexible); fail closed on either a missing render or a misspelling.
+2. **Text contrast adequate** (new 2026-07-09): the rendered text must be clearly legible against whatever it sits on — no color that is the same as or close to its background. Vision-based second layer behind `src/pipeline/contrast_check.py`'s deterministic Delta-E analysis, which runs earlier in the pipeline.
+3. **Text does not overlap illustration badly** (new 2026-07-09): text placement doesn't overlap an illustrated character/icon or other design elements in a way that hurts legibility.
+4. **Composition:** design is centered, mug-print-safe area respected, no critical elements in the outer 15% margin
 5. **No AI artifacts:** no warped hands/fingers, malformed objects, illegible sub-text, mystery blobs
 6. **Palette compliance:** dominant colors match the assigned sub-palette; no rogue neon / pastel / metallic
-7. **Personalization zone:** flat horizontal name banner present, at least 65% badge width, unobstructed by decorative elements
-8. **Style compliance:** design reads as vintage badge (not photorealistic, not modern flat, not watercolor)
+7. **Personalization zone:** flat horizontal name banner present, at least 65% design width, unobstructed by decorative elements
+8. **Style compliance** (rewritten 2026-08-04): design reads as a clean saying/typography design — either bold typography with no illustration, or a small simple illustrated character/icon with the saying as a caption (see §2). Not photorealistic, not a low-effort meme-image-macro screenshot format, not cluttered clip art. A witty/sarcastic **tone** is the whole point and is never itself a failure — see §1's voice rules.
 9. **Content safety:** no offensive imagery, no accidental symbols, no unintended text
 
 ### Soft scoring (0–100, weighted)
 
 - **Aesthetic cohesion with shop brand** (30%)
-- **Badge composition strength / balance** (25%)
+- **Layout composition strength / balance** (25%, renamed 2026-08-04 from "Badge composition")
 - **Text hierarchy and readability** (20%)
 - **Palette execution / color harmony** (15%)
 - **Emotional appeal / gift-worthiness** (10%)
 
-**Publish threshold:** winning candidate must score ≥82 (raised from 75 on 2026-07-09, alongside more Ideogram candidates per design — 6, up from 4 — so a higher bar is justified by more shots on goal). Below threshold, skip the design and log it as "no acceptable candidate" — do NOT ship the "least bad" option.
+**Publish threshold:** winning candidate must score ≥75 (lowered from 82 on 2026-08-03 — see `src/pipeline/orchestrator.py`'s `QC_PUBLISH_THRESHOLD`: the 2026-07-09 raise to 82 was justified by more Ideogram candidates per attempt *and* a QC retry giving each lane a second chance; the retry was disabled the same day for cost-containment reasons, 0-for-4 observed rescue rate, so a lane now gets exactly one attempt — the "more shots on goal" reasoning behind 82 no longer holds). Below threshold, skip the design and log it as "no acceptable candidate" — do NOT ship the "least bad" option.
 
 ---
 

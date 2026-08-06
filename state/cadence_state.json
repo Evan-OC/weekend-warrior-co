@@ -5,15 +5,13 @@
   "fallback_mode": false,
   "fallback_reason": null,
   "last_weekly_run": null,
-  "archetype_cursors": {
-    "pickleball": 3,
-    "boating": 2,
-    "freshwater_fishing": 4,
-    "golf": 1,
-    "saltwater_fishing": 6,
-    "camping_hiking": 0,
-    "hunting": 1,
-    "skiing": 2
+  "saying_template_cursors": {
+    "pickleball": 1,
+    "boating": 1
+  },
+  "saying_substyle_cursors": {
+    "pickleball": 1,
+    "boating": 1
   },
   "lanes_published_today": [],
   "qc_retry_count_today": {},

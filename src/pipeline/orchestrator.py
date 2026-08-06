@@ -399,16 +399,19 @@ class PipelineOrchestrator:
 
     def _sync_archetype_cursors(self, state: CadenceState) -> CadenceState:
         """DesignConceptAgent writes `cadence_state.json` itself (advancing
-        `archetype_cursors`) as a side effect of every call, and
-        `_upload_mockups_to_etsy()` does the same for `mockup_template_cursor`
-        (2026-07-19) — both write directly to disk since neither has access
-        to this method's in-memory `state` object. Re-read just those two
-        fields after each lane attempt so the orchestrator's own save below
-        doesn't clobber them with a stale in-memory copy."""
+        `saying_template_cursors`/`saying_substyle_cursors`, renamed from
+        `archetype_cursors` in the 2026-08-04 saying-style pivot) as a side
+        effect of every call, and `_upload_mockups_to_etsy()` does the same
+        for `mockup_template_cursor` (2026-07-19) — all three write directly
+        to disk since neither has access to this method's in-memory `state`
+        object. Re-read just those fields after each lane attempt so the
+        orchestrator's own save below doesn't clobber them with a stale
+        in-memory copy."""
         fresh = self._load_cadence_state()
         return state.model_copy(
             update={
-                "archetype_cursors": fresh.archetype_cursors,
+                "saying_template_cursors": fresh.saying_template_cursors,
+                "saying_substyle_cursors": fresh.saying_substyle_cursors,
                 "mockup_template_cursor": fresh.mockup_template_cursor,
             }
         )
@@ -1105,7 +1108,7 @@ class PipelineOrchestrator:
 
         # Rotation state lives on disk, not the in-memory CadenceState the
         # rest of _process_lane()'s call chain threads around — same
-        # pattern DesignConceptAgent already uses for archetype_cursors
+        # pattern DesignConceptAgent already uses for saying_template_cursors
         # (see _sync_archetype_cursors()'s docstring), since this method
         # has no access to that in-memory object.
         state = self._load_cadence_state()

@@ -31,7 +31,11 @@ class DistressTexture(BaseModel):
 
 class VisualConfig(BaseModel):
     style: str
-    badge_variants: list[str] = Field(default_factory=list)
+    # Renamed from badge_variants, 2026-08-04 saying-style pivot — not
+    # actually consumed by generation logic (src/agents/design_concept.py's
+    # SAYING_SUBSTYLES is the real source of truth), kept here as
+    # human-readable documentation that should stay in sync.
+    saying_substyles: list[str] = Field(default_factory=list)
     distress_texture: DistressTexture
     banned_styles: list[str] = Field(default_factory=list)
 
