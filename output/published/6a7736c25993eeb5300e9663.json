@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6a7736c25993eeb5300e9663",
+  "etsy_url": null,
+  "lane": "freshwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "freshwater_fishing",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "My Boat Thinks About Me Too",
+    "visual_description": "Bold typography-only poster badge on a cream background. Large confident bold condensed sans lettering fills the upper two-thirds of the badge, reading 'MY BOAT THINKS ABOUT ME TOO' stacked across three lines in forest green with a warm rust drop shadow for depth and contrast against the cream backdrop. Below it, a smaller hand-lettered casual script line reads 'WALLEYE FISHING' in warm brown, underlined with a simple mustard wavy line motif suggesting water ripples. No illustrated boat, fish, or scene — the entire design is the typography itself, arranged in a tight circular badge composition with a thin mustard ring border.",
+    "seo_anchor_keyword": "walleye fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "walleye fishing mug",
+    "secondary": [
+      "muskie fishing mug",
+      "trout fishing mug"
+    ],
+    "long_tails": [
+      "fishing tournament gift",
+      "fly fishing mug",
+      "bass fishing mug",
+      "custom fishing mug",
+      "personalized fishing mug"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Him",
+      "holiday": "Father's Day",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "Walleye and muskie mugs top the list with strong autocomplete rank and low competition, fitting the freshwater fishing niche perfectly, while trout, fly fishing, and bass mugs add complementary species-specific appeal; the long tails balance tournament/custom/personalized angles with lower saturation for ranking room.",
+    "degraded": false
+  },
+  "published_at": "2026-08-08T14:03:48.857032Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/freshwater_fishing_20260808T135841808804_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a7736c25993eeb5300e9663/65216/6310/walleye-fishing-mug-my-boat-thinks-about-me-too-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a7736c25993eeb5300e9663/mug_44.png",
+    "output/mockups/6a7736c25993eeb5300e9663/mug_45.png",
+    "output/mockups/6a7736c25993eeb5300e9663/mug_46.png",
+    "output/mockups/6a7736c25993eeb5300e9663/mug_47.png",
+    "output/mockups/6a7736c25993eeb5300e9663/mug_07.png"
+  ]
+}
