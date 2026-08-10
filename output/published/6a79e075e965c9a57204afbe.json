@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a79e075e965c9a57204afbe",
+  "etsy_url": null,
+  "lane": "golf",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "golf",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Club Selection Crisis",
+    "visual_description": "A small illustrated cartoon golf club bag with a tiny thought bubble above it containing three question marks, drawn in flat forest-green and mustard tones, positioned top-center of a cream badge to visually represent indecision. Below, bold condensed hero text in warm-rust reads 'GOLF IS FULL OF IMPORTANT CHOICES' as the central caption, directly playing off the illustrated indecisive golf bag. Underneath, a short hand-lettered casual supporting tag in forest green reads 'CLUB SELECTION CRISIS'. Flat cream background, warm-brown thin border frame, no gradients or textures, illustrated caption sub-style with the icon clearly supporting rather than overpowering the joke. Text colors chosen to strongly contrast the cream background.",
+    "seo_anchor_keyword": "golf mug handmade"
+  },
+  "keyword_allocation": {
+    "primary": "golf mug handmade",
+    "secondary": [
+      "golf team mug",
+      "custom golf mug"
+    ],
+    "long_tails": [
+      "golf mug with spoon golf club",
+      "personalized golf mug",
+      "golf mug fathers day",
+      "funny golf mug",
+      "golf retirement gift for men"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-08-10T14:32:33.417039Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/golf_20260810T142459791350_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a79e075e965c9a57204afbe/65216/6310/golf-mug-handmade-club-selection-crisis-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a79e075e965c9a57204afbe/mug_40.png",
+    "output/mockups/6a79e075e965c9a57204afbe/mug_41.png",
+    "output/mockups/6a79e075e965c9a57204afbe/mug_42.png",
+    "output/mockups/6a79e075e965c9a57204afbe/mug_43.png",
+    "output/mockups/6a79e075e965c9a57204afbe/mug_44.png"
+  ]
+}

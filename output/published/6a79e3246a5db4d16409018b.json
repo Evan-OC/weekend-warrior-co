@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a79e3246a5db4d16409018b",
+  "etsy_url": null,
+  "lane": "camping_hiking",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "camping_hiking",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Tears of the Trail",
+    "visual_description": "A bold typography-only poster badge on a forest green circular background with a thin mustard ring border. Large, confident bold condensed sans lettering fills the upper two-thirds: the phrase 'TEARS OF HIKERS I LEFT BEHIND' stacked in three lines of cream-colored text, heavily outlined in warm rust for contrast against the deep green backdrop, each line slightly increasing in size for a triumphant, chest-out feel. Below it, in smaller hand-lettered mustard script, the supporting tag 'TRAIL CHAMP' sits inside a simple warm-brown horizontal banner shape for legibility. No illustrated scenes, no mountains, no characters — pure bold lettering composition is the entire design. Flat print-style shading only, no gradients or metallics.",
+    "seo_anchor_keyword": "camping mug"
+  },
+  "keyword_allocation": {
+    "primary": "camping mug",
+    "secondary": [
+      "hiking mug",
+      "custom camping mug"
+    ],
+    "long_tails": [
+      "custom camping mug with lid",
+      "camping mug in a box",
+      "national park lover mug",
+      "mountain hiking mug",
+      "camping mugs personalized"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-08-10T14:43:39.839462Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/camping_hiking_20260810T143612910400_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a79e3246a5db4d16409018b/65216/6310/camping-mug-tears-of-the-trail-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a79e3246a5db4d16409018b/mug_45.png",
+    "output/mockups/6a79e3246a5db4d16409018b/mug_46.png",
+    "output/mockups/6a79e3246a5db4d16409018b/mug_47.png",
+    "output/mockups/6a79e3246a5db4d16409018b/mug_07.png",
+    "output/mockups/6a79e3246a5db4d16409018b/mug_09.png"
+  ]
+}
