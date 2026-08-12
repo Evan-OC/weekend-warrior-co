@@ -1,0 +1,51 @@
+{
+  "printify_product_id": "6a7c83be029d04117604aac8",
+  "etsy_url": null,
+  "lane": "hunting",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "hunting",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Decoy Duty Badge",
+    "visual_description": "A round badge design on a cream (#F4EBD4) background with a thin forest green (#2C5F3F) circular border. Centered above the text is a small, simple illustrated cartoon duck decoy bobbing on a few flat stylized water ripples, rendered in flat warm brown (#6B4226) and warm rust (#B25A3E) with bold clean outlines, no gradients or shading. Below the decoy illustration, in a bold condensed sans typeface, the hero line reads 'NOT RETIRED, JUST DECOYING' rendered in warm rust (#B25A3E) for strong contrast against the cream background. Beneath that, in a smaller bold condensed sans, the supporting tag reads 'WATERFOWL HUNTER' in forest green (#2C5F3F). The lower third of the badge is left as a clean, flat, uncluttered cream space that flows naturally into the border with no illustration or texture crossing it, ready for later overlay.",
+    "seo_anchor_keyword": "waterfowl hunter mug"
+  },
+  "keyword_allocation": {
+    "primary": "waterfowl hunter mug",
+    "secondary": [
+      "elk hunting mug",
+      "duck hunting mug"
+    ],
+    "long_tails": [
+      "custom hunting mug",
+      "hunting camp mug",
+      "personalized hunting mug",
+      "turkey hunting gift for man",
+      "funny hunting mug"
+    ],
+    "attributes": {
+      "recipient": "hunter",
+      "style": "rustic",
+      "primary_color": "brown",
+      "secondary_color": "green",
+      "personalization_type": "name"
+    },
+    "rationale": "Waterfowl hunter mug leads with the best score/low competition and fits a woodsy hunting design, while elk and duck hunting mugs add complementary high-demand terms; the long tails balance custom/personalized appeal with niche species terms to capture broader search intent with less competition.",
+    "degraded": false
+  },
+  "published_at": "2026-08-12T14:33:29.549525Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/hunting_20260812T142849907112_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a7c83be029d04117604aac8/65216/6310/waterfowl-hunter-hunting-mug-decoy-duty-badge-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a7c83be029d04117604aac8/mug_22.png",
+    "output/mockups/6a7c83be029d04117604aac8/mug_26.png",
+    "output/mockups/6a7c83be029d04117604aac8/mug_28.png",
+    "output/mockups/6a7c83be029d04117604aac8/mug_39.png",
+    "output/mockups/6a7c83be029d04117604aac8/mug_40.png"
+  ]
+}
