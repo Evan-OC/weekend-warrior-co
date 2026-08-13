@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6a7dd6de01ec47c8a902ce23",
+  "etsy_url": null,
+  "lane": "golf",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "golf",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Not Retired, Golf Is Hard Work",
+    "visual_description": "A small cartoon illustration of a golf ball with a cracked, tired cartoon face sitting atop a tee, sweat drop beside it, drawn in bold flat woodsy colors with thick confident outlines. Above the illustration, bold condensed sans hero text reads 'NOT RETIRED, GOLF IS HARD WORK' in cream lettering with a warm-brown outline that strongly contrasts the forest-green badge background. Below the illustration, a small hand-lettered supporting tag reads 'FULL-TIME GOLFER' in mustard, contrasting cleanly against the cream lower badge zone. Background is a clean forest-green circular badge with a thin warm-rust border ring, no clutter, flat print-ready illustration style, no gradients, no photorealism.",
+    "seo_anchor_keyword": "golf mug handmade"
+  },
+  "keyword_allocation": {
+    "primary": "golf mug handmade",
+    "secondary": [
+      "golf team mug",
+      "custom golf mug"
+    ],
+    "long_tails": [
+      "golf mug with spoon golf club",
+      "golf mug fathers day",
+      "golf retirement gift for men",
+      "golf mug for dad",
+      "golfer gift for him"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "golfer",
+      "holiday": "Father's Day",
+      "style": "woodsy",
+      "primary_color": "brown",
+      "secondary_color": "green",
+      "personalization_type": "name"
+    },
+    "rationale": "Prioritized 'golf mug handmade' for its strong autocomplete rank and low competition, paired with high-authority broad terms and long-tail gift-occasion phrases to capture both discovery traffic and niche searches; structured fields align with a rustic woodsy palette and common golfer gift-giving occasions like Father's Day and retirement.",
+    "degraded": false
+  },
+  "published_at": "2026-08-13T14:40:23.131604Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/golf_20260813T143548959925_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a7dd6de01ec47c8a902ce23/65216/6310/golf-mug-handmade-not-retired-golf-is-hard-work-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a7dd6de01ec47c8a902ce23/mug_41.png",
+    "output/mockups/6a7dd6de01ec47c8a902ce23/mug_42.png",
+    "output/mockups/6a7dd6de01ec47c8a902ce23/mug_43.png",
+    "output/mockups/6a7dd6de01ec47c8a902ce23/mug_44.png",
+    "output/mockups/6a7dd6de01ec47c8a902ce23/mug_45.png"
+  ]
+}

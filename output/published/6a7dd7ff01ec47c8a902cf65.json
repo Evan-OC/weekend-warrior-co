@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6a7dd7ff01ec47c8a902cf65",
+  "etsy_url": null,
+  "lane": "saltwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "saltwater_fishing",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Warning Stack Bold Poster",
+    "visual_description": "A bold typography-only poster badge on a deep navy background. Large, heavy, condensed all-caps lettering in weathered white fills the upper two-thirds, stacked in three confident lines reading 'WARNING: WILL ABSOLUTELY TALK ABOUT FISHING' with the word FISHING oversized for emphasis. A small rust-colored fishing hook icon is tucked beside the colon like a punctuation mark, doubling as a design accent, not an illustrated scene. Below the stacked headline, a slim rope-tan horizontal banner holds the smaller supporting tag 'SALTWATER EDITION' in bold condensed sans, deep teal outline for contrast against the tan banner. Clean geometric badge border in deep teal frames the whole composition.",
+    "seo_anchor_keyword": "custom saltwater fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "custom saltwater fishing mug",
+    "secondary": [
+      "saltwater fishing mug",
+      "offshore fishing mug"
+    ],
+    "long_tails": [
+      "snook fishing mug",
+      "redfish fishing mug",
+      "mahi mahi fishing mug",
+      "tarpon mug",
+      "inshore fishing gift"
+    ],
+    "attributes": {
+      "occasion": "Just Because",
+      "recipient": "Him",
+      "holiday": "Father's Day",
+      "style": "Nautical",
+      "primary_color": "Navy",
+      "secondary_color": "White",
+      "personalization_type": "Name"
+    },
+    "rationale": "Custom saltwater fishing mug leads with strong autocomplete rank and very low competition while directly matching the nautical, personalization-friendly angle; supporting terms broaden reach across species-specific searches (snook, redfish, mahi mahi, tarpon) that have low result counts and clear buyer intent.",
+    "degraded": false
+  },
+  "published_at": "2026-08-13T14:45:13.766941Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/saltwater_fishing_20260813T144023132068_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a7dd7ff01ec47c8a902cf65/65216/6310/saltwater-fishing-mug-warning-stack-bold-poster-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a7dd7ff01ec47c8a902cf65/mug_46.png",
+    "output/mockups/6a7dd7ff01ec47c8a902cf65/mug_47.png",
+    "output/mockups/6a7dd7ff01ec47c8a902cf65/mug_07.png",
+    "output/mockups/6a7dd7ff01ec47c8a902cf65/mug_09.png",
+    "output/mockups/6a7dd7ff01ec47c8a902cf65/mug_22.png"
+  ]
+}
