@@ -1,0 +1,50 @@
+{
+  "printify_product_id": "6a7f2525ca4632bc7b07e123",
+  "etsy_url": null,
+  "lane": "hunting",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "hunting",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Warning Label Waterfowl",
+    "visual_description": "A bold typography-only poster badge on a solid forest green background. The dominant hero line 'WARNING: WILL TALK ABOUT WATERFOWL' is stacked in three tiers of huge, condensed bold sans caps, each tier a different palette color (cream, mustard, warm rust) so every word pops with strong contrast against the deep green backdrop, mimicking a hazard-warning stencil look with a slight hand-stamped edge. Below the stacked warning text, a thin mustard divider bar separates it from the smaller supporting tag 'WATERFOWL HUNTER' set in warm rust bold condensed letters outlined in cream for contrast. No illustrated duck, decoy, or scene of any kind — the entire badge is pure lettering and simple geometric divider bars, with a circular cream border ring framing the whole composition like a stencil badge.",
+    "seo_anchor_keyword": "waterfowl hunter mug"
+  },
+  "keyword_allocation": {
+    "primary": "waterfowl hunter mug",
+    "secondary": [
+      "elk hunting mug",
+      "duck hunting mug"
+    ],
+    "long_tails": [
+      "custom hunting mug",
+      "personalized hunting mug",
+      "hunting camp mug",
+      "turkey hunting gift for man",
+      "funny hunting mug"
+    ],
+    "attributes": {
+      "recipient": "Hunter",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green"
+    },
+    "rationale": "Waterfowl hunter mug leads with the strongest score and low competition, while elk and duck hunting mug reinforce the woodsy hunting niche without cannibalizing the primary term. The long-tail picks target more specific, lower-competition phrases (camp, personalized, turkey, funny) that still align with a rustic hunting aesthetic and give room to rank.",
+    "degraded": false
+  },
+  "published_at": "2026-08-14T14:26:36.646531Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/hunting_20260814T142057863270_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a7f2525ca4632bc7b07e123/65216/6310/waterfowl-hunter-hunting-mug-warning-label-waterfowl-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a7f2525ca4632bc7b07e123/mug_26.png",
+    "output/mockups/6a7f2525ca4632bc7b07e123/mug_28.png",
+    "output/mockups/6a7f2525ca4632bc7b07e123/mug_39.png",
+    "output/mockups/6a7f2525ca4632bc7b07e123/mug_40.png",
+    "output/mockups/6a7f2525ca4632bc7b07e123/mug_41.png"
+  ]
+}

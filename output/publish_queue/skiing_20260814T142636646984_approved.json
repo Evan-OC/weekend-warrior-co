@@ -1,0 +1,104 @@
+{
+  "design_id": "skiing_20260814T142636646984_approved",
+  "lane": "skiing",
+  "candidate": {
+    "candidate_id": "skiing_20260814T142636646984_0",
+    "design_run_id": "skiing_20260814T142636646984",
+    "image_path": "output/candidates/skiing_20260814T142636646984/candidate_0.png",
+    "illustration_path": "output/candidates/skiing_20260814T142636646984/candidate_0.png",
+    "image_url": "https://ideogram.ai/api/images/ephemeral/OFmOid1-VwKMS4r_hzVgiQ.png?exp=1786804055&sig=62dc79571c024d55e3b611ffb1d6653e501472039a70a9b38f663831740579c8",
+    "ideogram_prompt": {
+      "concept_name": "Warning: Will Absolutely Talk About Skiing",
+      "seo_anchor_keyword": "custom ski mug",
+      "visual_description": "Bold typography poster design, no illustration or scene, just massive confident condensed sans lettering filling the badge. Top line 'WARNING: WILL ABSOLUTELY' arcs slightly over a huge second line 'TALK ABOUT SKIING' in bold_condensed_sans style, set in cream (#F4EBD4) with a thick warm_rust (#B25A3E) outline for strong contrast against a deep forest_green (#2C5F3F) background. Below the main text, a smaller hand-lettered tag 'POWDER DAYS ONLY' sits in mustard (#D4A24C), tucked into the bottom third of the badge on a flat horizontal band. Thin ski-pole-shaped dividers in warm_brown frame the top and bottom edges of the badge for subtle texture without illustration.",
+      "top_text_content": "Warning: Will Absolutely Talk About Skiing",
+      "bottom_text_content": "Powder Days Only",
+      "palette_hex_codes": [
+        "#2C5F3F",
+        "#F4EBD4",
+        "#B25A3E",
+        "#D4A24C",
+        "#6B4226"
+      ],
+      "personalization_zone": {
+        "width_pct_of_badge": 0.65,
+        "position": "bottom_third",
+        "shape": "horizontal_rectangle",
+        "max_chars": 20,
+        "single_line": true,
+        "detected_bottom_y_px": null
+      },
+      "ideogram_prompt_string": "Bold typography-only poster design for a custom ski mug, no illustrated character or scene, the saying itself in large confident lettering is the entire design. Huge bold_condensed_sans lettering reading 'WARNING: WILL ABSOLUTELY TALK ABOUT SKIING' in cream #F4EBD4 with a thick warm_rust #B25A3E outline, strongly contrasting against a solid deep forest_green #2C5F3F background. Below it, smaller hand-lettered supporting text 'POWDER DAYS ONLY' in mustard #D4A24C on a flat horizontal band in the bottom third. Thin warm_brown #6B4226 ski-pole-shaped line accents frame top and bottom edges. Witty, dry, self-aware tone. Flat vector poster style, no gradients, no metallics, no neon, no photorealism, no watercolor, no meme fonts, no distress texture, no cutesy clip art. Render as a bold typography-forward poster design: the main phrase \"Warning: Will Absolutely Talk About Skiing\" as large, central hero text, and the short tag \"Powder Days Only\" smaller beneath it. Spell both EXACTLY as given. No illustrated character or scene \u2014 text is the entire visual, laid out with strong hierarchy and generous spacing. The text color must strongly contrast the background it sits on. Transparent background. Design floats on empty transparent canvas with no background color. PNG with alpha channel.",
+      "negative_prompt": "photorealistic, watercolor, floral, meme font, digital gradient, cutesy clip art, neon colors, pastel pink, hot magenta, digital cyan, chrome, metallic, blank rectangle, empty placeholder, illustrated scene, character, distress texture, halftone, low contrast text, year, established, since, est., cream background, tan background, colored background, background frame, background border, paper texture background, solid background rectangle, blank rectangle, empty ribbon, empty banner, blank placeholder, empty text zone, unfinished text area, misspelled text, garbled text, invisible text, low contrast text, cream text on cream background, matching color text and background, illegible text, Est., Established, ESTD, Since, founding year, date, year number, YYYY, 2024, 2025",
+      "lane": "skiing",
+      "palette": "woodsy",
+      "degraded": false
+    },
+    "qc_verdict": {
+      "candidate_id": "candidate_0",
+      "hard_fail_results": {
+        "text_rendered_correctly": true,
+        "text_contrast_adequate": true,
+        "text_does_not_overlap_illustration_badly": true,
+        "composition_centered_and_safe": true,
+        "no_ai_artifacts": true,
+        "palette_compliance": true,
+        "no_blank_placeholder_areas": true,
+        "style_compliance": true,
+        "content_safety": true
+      },
+      "overall_pass": true,
+      "quality_score": 84,
+      "dimension_scores": {
+        "aesthetic_cohesion": 85,
+        "layout_composition": 80,
+        "text_hierarchy": 88,
+        "palette_execution": 88,
+        "emotional_appeal": 82
+      },
+      "rationale": "Bold, cohesive woodsy-palette typography with strong contrast and clear hierarchy, though the tilted badge perspective and tight text spacing slightly crowd the composition."
+    },
+    "created_at": "2026-08-14T14:27:47.590036"
+  },
+  "personalization_track": "none",
+  "approved_at": "2026-08-14T14:28:59.462795",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/skiing_20260814T142636646984_approved/design.png",
+  "listing_content": {
+    "title": "Skiing Mug | Warning: Will Absolutely Talk About Skiing, Funny Saying Design",
+    "description": "Custom ski mug \u2014 gets the message across before they've even had their coffee: skiing is the only topic on the agenda today.\n\nPerfect for:\n- The friend who plans vacations around snow forecasts\n- Anyone who owns more ski gear than regular clothes\n- Apres-ski mornings when coffee is the pre-game\n- Chairlift small talk that always circles back to powder\n- The mountain house cabinet that needs one more mug\n\nFeatures:\n- Bold condensed lettering wraps the mug like a warning label\n- Deep forest green background with warm rust outline for contrast\n- Hand-lettered mustard 'Powder Days Only' tag on a horizontal band\n- Ski-pole-shaped dividers frame the top and bottom edges\n- Sturdy ceramic build ready for daily apres-ski duty\n\nA guaranteed grin for anyone who thinks lift tickets count as a personality trait.\n\nDesigns created with AI-assisted illustration tools, curated and quality-checked by the shop owner.",
+    "tags": [
+      "skiing mug gift",
+      "gift for him",
+      "ski resort mug",
+      "ski instructor gift",
+      "apres ski mug",
+      "snowboarding mug",
+      "ski season gift",
+      "mountain lover mug",
+      "powder day mug",
+      "ski chalet decor",
+      "gift for skier",
+      "ski lover gift idea",
+      "gift for him winter"
+    ],
+    "attributes": {
+      "occasion": "Christmas",
+      "recipient": "Him",
+      "style": "Funny",
+      "primary_color": "Forest Green",
+      "secondary_color": "Cream",
+      "personalization_type": "None",
+      "material": "Ceramic",
+      "capacity": "11oz",
+      "room": "Kitchen",
+      "craft_type": "Printing",
+      "holiday": "Christmas"
+    },
+    "recommended_price_usd": 22.0,
+    "personalization_settings": null,
+    "degraded": false
+  }
+}
