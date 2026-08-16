@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a81c18a42e8d58d9209fcd5",
+  "etsy_url": null,
+  "lane": "freshwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "freshwater_fishing",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Caught Bigger Than Your Excuse",
+    "visual_description": "A bold badge-style mug design on a cream background: a small simple cartoon illustration of a grinning walleye fish with exaggerated glassy eyes and a fishing hook in its mouth, drawn in bold flat forest-green and warm-rust linework, positioned in the upper two-thirds of the badge as the supporting icon. Below the fish, in bold condensed sans hand-lettered style, the confident brag 'Caught Bigger Than Your Excuse' is rendered in warm-brown letters that strongly contrast against the cream background. Underneath that, a smaller mustard-colored supporting tag reads 'Walleye Fishing' in a simpler condensed sans font, also high-contrast against the cream. The layout is a rustic circular badge outline in forest-green, no distress texture, clean flat illustration style, no photorealism, no gradients, no metallic or neon colors.",
+    "seo_anchor_keyword": "walleye fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "walleye fishing mug",
+    "secondary": [
+      "muskie fishing mug",
+      "trout fishing mug"
+    ],
+    "long_tails": [
+      "fishing tournament gift",
+      "fly fishing mug",
+      "custom fishing mug",
+      "fishing mug for dad",
+      "fisherman gift ideas"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "Dad",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "Walleye fishing mug tops the list with the best score and low competition, directly matching the freshwater fishing niche, while muskie and trout mugs add complementary species-specific appeal. The long-tail picks target lower-competition, higher-intent phrases (tournament, fly, custom, dad, gift ideas) to capture niche search traffic, and the woodsy palette pairs naturally with rustic brown/green tones and dad-focused gifting.",
+    "degraded": false
+  },
+  "published_at": "2026-08-16T13:58:27.301851Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/freshwater_fishing_20260816T135300811925_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a81c18a42e8d58d9209fcd5/65216/6310/walleye-fishing-mug-caught-bigger-than-your-excuse-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a81c18a42e8d58d9209fcd5/mug_43.png",
+    "output/mockups/6a81c18a42e8d58d9209fcd5/mug_44.png",
+    "output/mockups/6a81c18a42e8d58d9209fcd5/mug_45.png",
+    "output/mockups/6a81c18a42e8d58d9209fcd5/mug_46.png",
+    "output/mockups/6a81c18a42e8d58d9209fcd5/mug_47.png"
+  ]
+}

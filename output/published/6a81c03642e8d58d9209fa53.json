@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a81c03642e8d58d9209fa53",
+  "etsy_url": null,
+  "lane": "boating",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "boating",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Best Pontoon Dad Ever",
+    "visual_description": "Bold typography-only poster badge, no illustrated scene. Navy (#1D3557) background fills the entire circular badge. Dominating the upper two-thirds, the words 'BEST PONTOON DAD EVER' are rendered in huge, heavy, bold condensed sans-serif capital letters (Bebas Neue/Anton style) in weathered white (#F1E7D0), stacked across three confident lines, filling most of the badge width with tight kerning for high visual impact. A thin rope-tan (#C9A96E) rule line separates the hero text from a smaller curved banner beneath it reading 'PONTOON CREW' in bold rust (#B25A3E) condensed sans lettering, strongly contrasting against the navy backdrop. A simple flat deep-teal (#2A6F73) horizontal stripe sits at the very bottom of the badge as a graphic anchor point for the design's lower third. No boats, anchors, characters, or scenes are illustrated — pure lettering and geometric line work only, clean vector poster style.",
+    "seo_anchor_keyword": "pontoon boat mug"
+  },
+  "keyword_allocation": {
+    "primary": "pontoon boat mug",
+    "secondary": [
+      "boat name mug",
+      "custom boat mug"
+    ],
+    "long_tails": [
+      "personalized boat mug",
+      "funny boat mug",
+      "sport fisher mug",
+      "boat retirement gift",
+      "yacht owner gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Him",
+      "style": "Nautical",
+      "primary_color": "Navy",
+      "secondary_color": "White",
+      "personalization_type": "Boat Name"
+    },
+    "rationale": "Pontoon boat mug leads with a low result count and strong autocomplete relevance for boating gear, while boat name and custom boat mug capture the personalization angle that drives conversions in this niche. The long tails target retirement, funny, and sport fishing niches with less competition but clear buyer intent.",
+    "degraded": false
+  },
+  "published_at": "2026-08-16T13:53:00.811495Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/boating_20260816T134816230534_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a81c03642e8d58d9209fa53/65216/6310/pontoon-boat-boating-mug-best-pontoon-dad-ever-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a81c03642e8d58d9209fa53/mug_28.png",
+    "output/mockups/6a81c03642e8d58d9209fa53/mug_39.png",
+    "output/mockups/6a81c03642e8d58d9209fa53/mug_40.png",
+    "output/mockups/6a81c03642e8d58d9209fa53/mug_41.png",
+    "output/mockups/6a81c03642e8d58d9209fa53/mug_42.png"
+  ]
+}
