@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a83131e6a73fb86cd02bf5a",
+  "etsy_url": null,
+  "lane": "golf",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "golf",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "The Smug Ball",
+    "visual_description": "A small, simple illustrated cartoon golf ball with a smirking face, sunglasses, and stubby little arms crossed confidently sits perched on a tee in the lower-left of a circular woodsy badge. Bold condensed sans hero text arcs across the top third in cream lettering outlined in forest green for strong contrast against a warm-rust textured background: 'I Make Par Look Easy'. Background is a solid warm-brown badge circle with a thin mustard ring border, flat illustrated style, no gradients, no photorealism, no distress texture.",
+    "seo_anchor_keyword": "golf mug handmade"
+  },
+  "keyword_allocation": {
+    "primary": "golf mug handmade",
+    "secondary": [
+      "golf team mug",
+      "golf mug with spoon golf club"
+    ],
+    "long_tails": [
+      "personalized golf mug",
+      "golf mug fathers day",
+      "funny golf mug",
+      "golf retirement gift for men",
+      "golf mug for women"
+    ],
+    "attributes": {},
+    "rationale": "",
+    "degraded": false
+  },
+  "published_at": "2026-08-17T13:58:46.544242Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/golf_20260817T135132785267_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a83131e6a73fb86cd02bf5a/65216/6310/golf-mug-handmade-the-smug-ball-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a83131e6a73fb86cd02bf5a/mug_07.png",
+    "output/mockups/6a83131e6a73fb86cd02bf5a/mug_09.png",
+    "output/mockups/6a83131e6a73fb86cd02bf5a/mug_22.png",
+    "output/mockups/6a83131e6a73fb86cd02bf5a/mug_26.png",
+    "output/mockups/6a83131e6a73fb86cd02bf5a/mug_28.png"
+  ]
+}
