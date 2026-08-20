@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a870a50090b666b78017c08",
+  "etsy_url": null,
+  "lane": "camping_hiking",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "camping_hiking",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Hiking Is Full of Important Choices",
+    "visual_description": "Bold typography poster badge on a cream (#F4EBD4) background, no illustrated scene or characters. Large confident bold condensed sans lettering dominates the upper two-thirds in deep forest green (#2C5F3F), reading 'HIKING IS FULL OF IMPORTANT CHOICES' stacked across three lines for maximum readability. Below it, a smaller hand-lettered casual line in warm rust (#B25A3E) reads 'TRAIL LIFE' as the supporting tag. A thin mustard (#D4A24C) rule line separates the two text blocks for structure. Subtle warm-brown (#6B4226) geometric accents — a few simple angular mountain-peak line strokes — frame the top and bottom edges of the badge without forming a full illustration, keeping the saying itself as the entire visual focus. Flat print-poster aesthetic, no gradients, no distress texture, no metallics, strong contrast throughout so every word pops crisply against the cream backdrop.",
+    "seo_anchor_keyword": "hiking mug"
+  },
+  "keyword_allocation": {
+    "primary": "hiking mug",
+    "secondary": [
+      "camping mug",
+      "national park mug"
+    ],
+    "long_tails": [
+      "national park lover mug",
+      "mountain hiking mug",
+      "custom camping mug",
+      "camping mugs personalized",
+      "funny camping mug"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Hiker",
+      "style": "Rustic",
+      "primary_color": "Forest Green",
+      "secondary_color": "Brown",
+      "personalization_type": "Name"
+    },
+    "rationale": "‘Hiking mug’ offers strong rank-1 autocomplete relevance with moderate competition, while ‘camping mug’ and ‘national park mug’ add broad woodsy-themed reach; the long tails target lower-competition niches (national park lovers, mountain hiking, custom/personalized camping mugs) that align with the outdoor, nature-inspired design concept.",
+    "degraded": false
+  },
+  "published_at": "2026-08-20T14:10:17.446603Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/camping_hiking_20260820T140518246056_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a870a50090b666b78017c08/65216/6310/hiking-mug-hiking-is-full-of-important-choices-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a870a50090b666b78017c08/mug_09.png",
+    "output/mockups/6a870a50090b666b78017c08/mug_22.png",
+    "output/mockups/6a870a50090b666b78017c08/mug_26.png",
+    "output/mockups/6a870a50090b666b78017c08/mug_28.png",
+    "output/mockups/6a870a50090b666b78017c08/mug_39.png"
+  ]
+}
