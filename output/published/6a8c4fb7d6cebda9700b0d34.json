@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a8c4fb7d6cebda9700b0d34",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "The Chatty Paddle Caption",
+    "visual_description": "A small, simple illustrated cartoon pickleball paddle character with stubby cartoon arms, a wide grin, and round sunglasses, mid-swing at a dinking ball that has motion lines behind it, drawn in a flat hand-lettered illustrated-caption style on a cream (#F4EBD4) background. Above the character in bold condensed sans hand-lettered forest green (#2C5F3F) lettering that strongly contrasts the cream background reads 'Warning: Will Absolutely Talk About Pickleball' as the hero caption text arched slightly over the illustration. Below the paddle character, small warm rust (#B25A3E) hand-lettered script reads 'Dink Responsibly' as a short supporting tag sitting just under the illustration. Mustard (#D4A24C) accent dots and a thin warm brown (#6B4226) outline frame the badge edge.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "pickleball mug",
+      "funny pickleball mug"
+    ],
+    "long_tails": [
+      "pickleball team mug",
+      "custom pickleball mug",
+      "pickleball tournament gift",
+      "pickleball retirement gift",
+      "pickleball coach gift"
+    ],
+    "attributes": {
+      "occasion": "Just Because",
+      "recipient": "Pickleball Player",
+      "style": "Funny",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "The top-ranked, lowest-competition term 'dink responsibly mug' is a strong witty pun that fits the woodsy palette and pickleball niche perfectly, while 'pickleball mug' and 'funny pickleball mug' provide broad complementary coverage; the long tails target gifting occasions (team, custom, tournament, retirement, coach) with lower competition and clear buyer intent.",
+    "degraded": false
+  },
+  "published_at": "2026-08-24T14:07:43.737018Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/pickleball_20260824T140313578652_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a8c4fb7d6cebda9700b0d34/65216/6310/dink-responsibly-pickleball-mug-the-chatty-paddle-caption-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a8c4fb7d6cebda9700b0d34/mug_22.png",
+    "output/mockups/6a8c4fb7d6cebda9700b0d34/mug_26.png",
+    "output/mockups/6a8c4fb7d6cebda9700b0d34/mug_28.png",
+    "output/mockups/6a8c4fb7d6cebda9700b0d34/mug_39.png",
+    "output/mockups/6a8c4fb7d6cebda9700b0d34/mug_40.png"
+  ]
+}
