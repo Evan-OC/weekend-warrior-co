@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a8da2821ac5ce105e0a3c31",
+  "etsy_url": null,
+  "lane": "camping_hiking",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "camping_hiking",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Trailhead Talker",
+    "visual_description": "A round badge design on a warm cream background with a bold forest-green border ring. Center-top features a small hand-illustrated cartoon hiking boot with laces and a tiny mustard-yellow sole, standing on a simple rust-brown mountain silhouette line. Directly below the boot illustration, bold condensed sans hero text in dark forest-green reads 'Warning: will absolutely talk about national parks', arced slightly to follow the badge curve, sitting on the cream background for strong contrast. Beneath that, a smaller warm-rust supporting tag reads 'National Parks' in a simple flat horizontal band near the bottom of the badge.",
+    "seo_anchor_keyword": "national park lover mug"
+  },
+  "keyword_allocation": {
+    "primary": "national park lover mug",
+    "secondary": [
+      "mountain hiking mug",
+      "hiking mug"
+    ],
+    "long_tails": [
+      "custom camping mugs with logo",
+      "custom camping mug with lid",
+      "camping mugs personalized",
+      "camping mug dog",
+      "camper gift for dad"
+    ],
+    "attributes": {
+      "occasion": "birthday",
+      "recipient": "hiker",
+      "style": "woodsy",
+      "primary_color": "forest green",
+      "secondary_color": "brown",
+      "personalization_type": "name"
+    },
+    "rationale": "Prioritized 'national park lover mug' for its strong autocomplete rank and moderate competition, paired with broad high-traffic hiking/mountain terms, while long tails target lower-competition custom and niche camping variants that fit a woodsy outdoor aesthetic.",
+    "degraded": false
+  },
+  "published_at": "2026-08-25T14:13:27.178672Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/camping_hiking_20260825T140918603767_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a8da2821ac5ce105e0a3c31/65216/6310/national-park-lover-camping-hiking-mug-trailhead-talker-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a8da2821ac5ce105e0a3c31/mug_26.png",
+    "output/mockups/6a8da2821ac5ce105e0a3c31/mug_28.png",
+    "output/mockups/6a8da2821ac5ce105e0a3c31/mug_39.png",
+    "output/mockups/6a8da2821ac5ce105e0a3c31/mug_40.png",
+    "output/mockups/6a8da2821ac5ce105e0a3c31/mug_41.png"
+  ]
+}

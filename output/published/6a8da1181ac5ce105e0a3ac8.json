@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6a8da1181ac5ce105e0a3ac8",
+  "etsy_url": null,
+  "lane": "golf",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "golf",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Handicap Is Overtime",
+    "visual_description": "A bold typography-only poster badge on a forest green background. The main saying 'I'M NOT RETIRED, MY HANDICAP IS FULL-TIME' is stacked in three confident lines of a heavy bold condensed sans typeface, filling the upper two-thirds of the badge, rendered in cream with a warm rust drop-shadow for strong contrast against the green. The dot above the 'I' in 'RETIRED' is replaced with a small mustard golf ball graphic, the only non-letter element, keeping the design purely typographic. Thin warm brown rule lines frame the top and bottom of the badge for a clean poster-like border, no illustrations, no scenery, no golfer figure — just striking layered lettering.",
+    "seo_anchor_keyword": "golf mug handmade"
+  },
+  "keyword_allocation": {
+    "primary": "golf mug handmade",
+    "secondary": [
+      "golf team mug",
+      "funny golf mug"
+    ],
+    "long_tails": [
+      "golf mug with spoon golf club",
+      "golf mug fathers day",
+      "golf retirement gift for men",
+      "golf mug for dad",
+      "golfer gift for him"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "golfer",
+      "holiday": "Father's Day",
+      "style": "woodsy",
+      "primary_color": "brown",
+      "secondary_color": "green",
+      "personalization_type": "name"
+    },
+    "rationale": "Golf mug handmade leads with strong autocomplete rank and low competition, while golf team mug and funny golf mug add broad but still favorable-ranked complements; the long tails target niche low-competition phrases (spoon/club novelty, dad/fathers day gifting, retirement) that align with a woodsy, rustic golfer gift aesthetic.",
+    "degraded": false
+  },
+  "published_at": "2026-08-25T14:07:13.022653Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/golf_20260825T140146489798_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a8da1181ac5ce105e0a3ac8/65216/6310/golf-mug-handmade-handicap-is-overtime-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a8da1181ac5ce105e0a3ac8/mug_46.png",
+    "output/mockups/6a8da1181ac5ce105e0a3ac8/mug_47.png",
+    "output/mockups/6a8da1181ac5ce105e0a3ac8/mug_07.png",
+    "output/mockups/6a8da1181ac5ce105e0a3ac8/mug_09.png",
+    "output/mockups/6a8da1181ac5ce105e0a3ac8/mug_22.png"
+  ]
+}
