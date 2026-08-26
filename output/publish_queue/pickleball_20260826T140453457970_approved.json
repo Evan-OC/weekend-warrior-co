@@ -1,0 +1,103 @@
+{
+  "design_id": "pickleball_20260826T140453457970_approved",
+  "lane": "pickleball",
+  "candidate": {
+    "candidate_id": "pickleball_20260826T140453457970_0",
+    "design_run_id": "pickleball_20260826T140453457970",
+    "image_path": "output/candidates/pickleball_20260826T140453457970/candidate_0.png",
+    "illustration_path": "output/candidates/pickleball_20260826T140453457970/candidate_0.png",
+    "image_url": "https://ideogram.ai/api/images/ephemeral/mrYX8TaFU6SeLgXJ8dZEhQ.png?exp=1787839583&sig=0701820fb648464a3dd56d4b0f8c465ee7a35968db3f67fa3731bf8b0797f5f0",
+    "ideogram_prompt": {
+      "concept_name": "Never Heard Of Her Typography Poster",
+      "seo_anchor_keyword": "dink responsibly mug",
+      "visual_description": "A bold, typography-only poster badge with a cream (#F4EBD4) background. The dominant hero text 'DINK RESPONSIBLY? NEVER HEARD OF HER' fills the upper two-thirds in massive, confident, bold condensed sans lettering in deep forest green (#2C5F3F), stacked across three lines with tight kerning and slight staggered baseline for playful rhythm, each line a different scale to create visual hierarchy \u2014 no paddle, no ball, no illustrated character, no scene, just powerful lettering as the entire design. A thick mustard (#D4A24C) rule line separates the hero text from a lower horizontal band. In that lower band, the short supporting tag 'PICKLEBALL LEGEND' appears in smaller bold hand-lettered casual caps in warm rust (#B25A3E), sitting on the cream background for strong contrast. A subtle warm brown (#6B4226) border frames the whole badge. Flat, poster-style, high contrast, no gradients, no texture, no photorealism.",
+      "top_text_content": "Dink Responsibly? Never Heard Of Her",
+      "bottom_text_content": "Pickleball Legend",
+      "palette_hex_codes": [
+        "#2C5F3F",
+        "#F4EBD4",
+        "#B25A3E",
+        "#D4A24C",
+        "#6B4226"
+      ],
+      "personalization_zone": {
+        "width_pct_of_badge": 0.65,
+        "position": "bottom_third",
+        "shape": "horizontal_rectangle",
+        "max_chars": 20,
+        "single_line": true,
+        "detected_bottom_y_px": null
+      },
+      "ideogram_prompt_string": "Bold typography-only poster badge design for a pickleball mug, no illustrated character or scene, the saying itself in large confident lettering IS the entire design. Cream (#F4EBD4) flat background. Hero text 'DINK RESPONSIBLY? NEVER HEARD OF HER' rendered in massive bold condensed sans caps (Bebas Neue / Anton style), deep forest green (#2C5F3F) color, stacked across three lines with tight kerning and varied scale for hierarchy, filling the upper two-thirds of the badge. A thick mustard (#D4A24C) horizontal rule line divides hero text from a lower band. Below, smaller bold hand-lettered casual caps read 'PICKLEBALL LEGEND' in warm rust (#B25A3E), placed directly on the cream background so the rust text strongly contrasts against the light cream for maximum legibility. Thin warm brown (#6B4226) border frames the circular badge edge. Flat vector poster style, crisp clean edges, no gradients, no distress texture, no metallic or neon colors, no photorealism, no watercolor, no cutesy clip art, no meme font, witty dry self-aware brag tone. Render as a bold typography-forward poster design: the main phrase \"Dink Responsibly? Never Heard Of Her\" as large, central hero text, and the short tag \"Pickleball Legend\" smaller beneath it. Spell both EXACTLY as given. No illustrated character or scene \u2014 text is the entire visual, laid out with strong hierarchy and generous spacing. The text color must strongly contrast the background it sits on. Transparent background. Design floats on empty transparent canvas with no background color. PNG with alpha channel.",
+      "negative_prompt": "photorealistic, watercolor, floral, meme font, digital gradient, cutesy clip art, neon colors, pastel pink, hot magenta, digital cyan, chrome, metallic, blank rectangle, empty placeholder, illustrated character, paddle illustration, ball illustration, scene background, low contrast text, blurry text, misspelled text, extra text, year references, established date, cream background, tan background, colored background, background frame, background border, paper texture background, solid background rectangle, blank rectangle, empty ribbon, empty banner, blank placeholder, empty text zone, unfinished text area, misspelled text, garbled text, invisible text, low contrast text, cream text on cream background, matching color text and background, illegible text, Est., Established, ESTD, Since, founding year, date, year number, YYYY, 2024, 2025",
+      "lane": "pickleball",
+      "palette": "woodsy",
+      "degraded": false
+    },
+    "qc_verdict": {
+      "candidate_id": "candidate_0",
+      "hard_fail_results": {
+        "text_rendered_correctly": true,
+        "text_contrast_adequate": true,
+        "text_does_not_overlap_illustration_badly": true,
+        "composition_centered_and_safe": true,
+        "no_ai_artifacts": true,
+        "palette_compliance": true,
+        "no_blank_placeholder_areas": true,
+        "style_compliance": true,
+        "content_safety": true
+      },
+      "overall_pass": true,
+      "quality_score": 88,
+      "dimension_scores": {
+        "aesthetic_cohesion": 90,
+        "layout_composition": 85,
+        "text_hierarchy": 88,
+        "palette_execution": 92,
+        "emotional_appeal": 85
+      },
+      "rationale": "Clean, high-contrast typography badge that closely matches the brief's woodsy palette and hierarchy, with confident bold lettering, a well-placed mustard rule, and rust tagline, though the hero text could use slightly more staggered rhythm and tighter margin balance for a truly premium finish."
+    },
+    "created_at": "2026-08-26T14:06:36.359360"
+  },
+  "personalization_track": "none",
+  "approved_at": "2026-08-26T14:07:44.723066",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/pickleball_20260826T140453457970_approved/design.png",
+  "listing_content": {
+    "title": "Dink Responsibly Pickleball Mug | Never Heard Of Her Typography Poster, Witty Saying Design",
+    "description": "Dink responsibly mug \u2014 This is the mug for the woman who dinks with zero regrets and even less remorse.\n\nPerfect for:\n- The pickleball player who dominates every rec league match\n- Your dink partner who takes zero prisoners at the net\n- Retirement gifts for the newly-minted court legend\n- Coffee breaks between tournament games\n- Anyone who considers 'sorry' a four-letter word on the court\n\nFeatures:\n- Bold typography-only badge design, no clipart or cartoon paddles here\n- Deep forest green and warm rust lettering on a cream background\n- Thick mustard rule line separates hero text from the tagline band\n- Warm brown border frames the whole poster-style badge\n- High-contrast, flat design that stays sharp wash after wash\n\nGive it to the pickleball legend in your life and let her wear the title proudly, mug in hand.\n\nDesigns created with AI-assisted illustration tools, curated and quality-checked by the shop owner.",
+    "tags": [
+      "dink responsibly mug",
+      "pickleball mug gift",
+      "pickleball mug",
+      "gift for her",
+      "retirement gift",
+      "pickleball coach",
+      "pickleball mom mug",
+      "pickleball christmas",
+      "pickleball legend",
+      "dink queen mug",
+      "funny saying mug",
+      "pickleball gift idea",
+      "witty mug gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Her",
+      "style": "Witty",
+      "primary_color": "Forest Green",
+      "secondary_color": "Cream",
+      "personalization_type": "None",
+      "material": "Ceramic",
+      "capacity": "11oz",
+      "room": "Kitchen",
+      "craft_type": "Printing"
+    },
+    "recommended_price_usd": 22.0,
+    "personalization_settings": null,
+    "degraded": false
+  }
+}
