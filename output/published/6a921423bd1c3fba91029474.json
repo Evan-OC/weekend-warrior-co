@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a921423bd1c3fba91029474",
+  "etsy_url": null,
+  "lane": "freshwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "freshwater_fishing",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Walleye Fear My Sonar",
+    "visual_description": "A bold, all-typography poster badge design on a deep forest green background. The main saying 'WALLEYE FEAR MY SONAR' is stacked in three lines of massive, bold condensed sans-serif lettering in cream, filling the upper two-thirds of the badge, with the word 'SONAR' rendered largest for emphasis. A thin mustard-colored double-line rule separates the main saying from the supporting tag below. Beneath the rule, the words 'WALLEYE FISHING' appear in smaller bold condensed sans lettering in warm rust, curved slightly to add confident energy. Small angular accent marks (like sonar ping lines) in warm brown flank the text for texture without becoming an illustrated scene. No fish, boat, or lure graphics — pure lettering-driven composition. Flat design, no gradients, no distress texture, entirely typography-only.",
+    "seo_anchor_keyword": "walleye fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "walleye fishing mug",
+    "secondary": [
+      "muskie fishing mug",
+      "fishing mughandpainted"
+    ],
+    "long_tails": [
+      "fishing tournament gift",
+      "trout fishing mug",
+      "fly fishing mug",
+      "bass fishing mug",
+      "custom fishing mug"
+    ],
+    "attributes": {},
+    "rationale": "Deterministic fallback: top 8 keyword-bank terms by score (Claude unavailable).",
+    "degraded": true
+  },
+  "published_at": "2026-08-28T23:07:13.240138Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/freshwater_fishing_20260828T230145155711_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a921423bd1c3fba91029474/65216/6310/walleye-fishing-mug-walleye-fear-my-sonar-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a921423bd1c3fba91029474/mug_47.png",
+    "output/mockups/6a921423bd1c3fba91029474/mug_07.png",
+    "output/mockups/6a921423bd1c3fba91029474/mug_09.png",
+    "output/mockups/6a921423bd1c3fba91029474/mug_22.png",
+    "output/mockups/6a921423bd1c3fba91029474/mug_26.png"
+  ]
+}

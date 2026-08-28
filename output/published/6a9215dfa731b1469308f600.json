@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6a9215dfa731b1469308f600",
+  "etsy_url": null,
+  "lane": "saltwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "saltwater_fishing",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Best Bait Dad Ever",
+    "visual_description": "A round nautical badge on a deep navy background with a rope-tan circular border. At the top center sits a small, simple illustrated cartoon fishing lure with a hook and two googly-eyed treble hooks, rendered in flat rust and deep teal shapes with clean bold outlines — playful but minimal, like a caption icon rather than a full scene. Below the lure, in bold condensed sans hand-set lettering in weathered white for strong contrast against the navy, the main caption reads 'Best Bait Dad Ever' as the hero text. Beneath that, in smaller rope-tan condensed sans letters, the supporting tag reads 'Saltwater Fishing'. The bottom third of the badge is a clean flat horizontal navy band left uncluttered for later personalization, but nothing is drawn as an obvious blank box — the design reads as complete and finished on its own.",
+    "seo_anchor_keyword": "custom saltwater fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "custom saltwater fishing mug",
+    "secondary": [
+      "saltwater fishing mug",
+      "redfish fishing mug"
+    ],
+    "long_tails": [
+      "offshore fisherman gift",
+      "snook fishing mug",
+      "mahi mahi fishing mug",
+      "tarpon mug",
+      "inshore fishing gift"
+    ],
+    "attributes": {
+      "occasion": "Just Because",
+      "recipient": "Fisherman",
+      "holiday": "Father's Day",
+      "style": "Nautical",
+      "primary_color": "Navy",
+      "secondary_color": "White",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "Prioritized 'custom saltwater fishing mug' for its top score, personalization angle, and very low competition, paired with the highest-scoring saltwater and species-specific terms; long tails target niche species and offshore/inshore angler gifts with low result counts for easier ranking.",
+    "degraded": false
+  },
+  "published_at": "2026-08-28T23:14:42.161206Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/saltwater_fishing_20260828T230958997385_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a9215dfa731b1469308f600/65216/6310/saltwater-fishing-mug-best-bait-dad-ever-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a9215dfa731b1469308f600/mug_28.png",
+    "output/mockups/6a9215dfa731b1469308f600/mug_39.png",
+    "output/mockups/6a9215dfa731b1469308f600/mug_40.png",
+    "output/mockups/6a9215dfa731b1469308f600/mug_41.png",
+    "output/mockups/6a9215dfa731b1469308f600/mug_42.png"
+  ]
+}
