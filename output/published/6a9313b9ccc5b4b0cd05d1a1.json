@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a9313b9ccc5b4b0cd05d1a1",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "My Paddle Thinks About Me Too",
+    "visual_description": "A bold typography-only poster badge with a warm rust (#B25A3E) background. Large, confident bold condensed sans lettering in cream (#F4EBD4) fills the upper two-thirds, stacked across three lines reading 'MY PADDLE THINKS ABOUT ME TOO' with the word PADDLE oversized and centered for emphasis. Beneath it, a smaller hand-lettered cream script line reads 'Dink Responsibly' sitting on a thin mustard (#D4A24C) underline rule. No illustrated paddle, ball, or scene — the lettering itself is the entire design, arranged in a tight, poster-like hierarchy with generous negative space around the badge edge and a thin forest green (#2C5F3F) border frame.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "funny pickleball mug",
+      "pickleball mom mug"
+    ],
+    "long_tails": [
+      "custom pickleball mug",
+      "personalized pickleball mug",
+      "pickleball retirement gift",
+      "pickleball tournament gift",
+      "pickleball coach gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Pickleball Player",
+      "style": "Funny",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "'dink responsibly mug' is the top-scoring, low-competition term and fits a humorous woodsy pickleball design perfectly, while the secondary and long-tail picks capture strong personalization and gifting search intent (mom, coach, retirement, tournament) without overlapping keywords.",
+    "degraded": false
+  },
+  "published_at": "2026-08-29T17:17:47.789301Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/pickleball_20260829T171320346080_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a9313b9ccc5b4b0cd05d1a1/65216/6310/dink-responsibly-pickleball-mug-my-paddle-thinks-about-me-too-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a9313b9ccc5b4b0cd05d1a1/mug_43.png",
+    "output/mockups/6a9313b9ccc5b4b0cd05d1a1/mug_44.png",
+    "output/mockups/6a9313b9ccc5b4b0cd05d1a1/mug_45.png",
+    "output/mockups/6a9313b9ccc5b4b0cd05d1a1/mug_46.png",
+    "output/mockups/6a9313b9ccc5b4b0cd05d1a1/mug_47.png"
+  ]
+}
