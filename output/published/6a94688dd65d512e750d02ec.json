@@ -1,0 +1,54 @@
+{
+  "printify_product_id": "6a94688dd65d512e750d02ec",
+  "etsy_url": null,
+  "lane": "golf",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "golf",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Grandpa Par-tee",
+    "visual_description": "A woodsy-styled circular badge on cream background. At the top, a small simple illustrated cartoon golf ball with a friendly dimpled face sits on a tee, mid-wobble, with two curved swoosh lines suggesting a wild slice, drawn in bold flat line art with no gradients or shading. Below the illustration, bold condensed sans hero text reads 'World's Best Grandpa Golfer' in forest green with a thick cream outline for strong contrast against the warm rust badge background. Beneath that, a smaller hand-lettered supporting tag reads 'Fairway Legend' in warm brown. Border of the badge is a simple hand-drawn wobbly circle line in forest green.",
+    "seo_anchor_keyword": "golf mug handmade"
+  },
+  "keyword_allocation": {
+    "primary": "golf mug handmade",
+    "secondary": [
+      "golf team mug",
+      "personalized golf mug"
+    ],
+    "long_tails": [
+      "golf mug for women",
+      "golf mug for men",
+      "golf mug fathers day",
+      "golf retirement gift for men",
+      "golf mug for dad"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "Golfer",
+      "holiday": "Father's Day",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "‘golf mug handmade’ tops the scored list with strong autocomplete rank and low competition, while ‘golf team mug’ and ‘personalized golf mug’ add proven high-rank, complementary demand; the long tails target specific, lower-competition audience segments (gender, dad, retirement, holiday) to capture niche searches. The woodsy palette suggests earthy brown/green tones and a rustic style, with custom name personalization fitting the strong ‘personalized/custom golf mug’ search trend.",
+    "degraded": false
+  },
+  "published_at": "2026-08-30T17:32:10.321143Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/golf_20260830T172630443220_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a94688dd65d512e750d02ec/65216/6310/golf-mug-handmade-grandpa-par-tee-funny-saying-design.jpg?camera_label=front",
+    "https://images.printify.com/mockup/6a94688dd65d512e750d02ec/104692/101750/golf-mug-handmade-grandpa-par-tee-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a94688dd65d512e750d02ec/mug_07.png",
+    "output/mockups/6a94688dd65d512e750d02ec/mug_09.png",
+    "output/mockups/6a94688dd65d512e750d02ec/mug_22.png",
+    "output/mockups/6a94688dd65d512e750d02ec/mug_26.png",
+    "output/mockups/6a94688dd65d512e750d02ec/mug_28.png"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "printify_product_id": "6a9469db55e820711a012624",
+  "etsy_url": null,
+  "lane": "saltwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "saltwater_fishing",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "My Anchor Thinks About Me Too",
+    "visual_description": "Typography-only poster badge on a deep navy background (#1D3557). Large, bold condensed sans lettering fills the upper two-thirds of the circular badge, stacked in three confident lines reading 'MY ANCHOR THINKS ABOUT ME TOO' in weathered white (#F1E7D0) with a heavy rust (#B25A3E) drop shadow for contrast against the navy. The word 'ANCHOR' is oversized and centered, its negative space subtly echoing an anchor's cross-bar silhouette purely through letterform spacing and weight — no illustrated icon, just type. A thin rope-tan (#C9A96E) rule line separates the hero saying from a smaller supporting line below reading 'SALTWATER FISHING' in a hand-lettered casual style, deep teal (#2A6F73) ink on the weathered-white rule band for strong contrast. Overall composition is confident, dry-humored, and gift-card-poster in feel, entirely typographic with no illustrated scenes or characters.",
+    "seo_anchor_keyword": "custom saltwater fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "custom saltwater fishing mug",
+    "secondary": [
+      "saltwater fishing mug",
+      "redfish fishing mug"
+    ],
+    "long_tails": [
+      "offshore fishing mug",
+      "tarpon mug",
+      "snook fishing mug",
+      "mahi mahi fishing mug",
+      "inshore fishing gift"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Fisherman",
+      "holiday": "Father's Day",
+      "style": "Nautical",
+      "primary_color": "Navy Blue",
+      "secondary_color": "White",
+      "personalization_type": "Name"
+    },
+    "rationale": "Custom saltwater fishing mug leads with the lowest competition (8 results) while directly matching the lane and personalization angle, backed by strong species-specific and saltwater terms with low result counts and high scores for long-tail ranking room.",
+    "degraded": false
+  },
+  "published_at": "2026-08-30T17:37:44.923769Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/saltwater_fishing_20260830T173210321625_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a9469db55e820711a012624/65216/6310/saltwater-fishing-mug-my-anchor-thinks-about-me-too-witty-saying-design.jpg?camera_label=front",
+    "https://images.printify.com/mockup/6a9469db55e820711a012624/104692/101750/saltwater-fishing-mug-my-anchor-thinks-about-me-too-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a9469db55e820711a012624/mug_39.png",
+    "output/mockups/6a9469db55e820711a012624/mug_40.png",
+    "output/mockups/6a9469db55e820711a012624/mug_41.png",
+    "output/mockups/6a9469db55e820711a012624/mug_42.png",
+    "output/mockups/6a9469db55e820711a012624/mug_43.png"
+  ]
+}
