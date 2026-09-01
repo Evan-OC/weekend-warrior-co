@@ -1,0 +1,51 @@
+{
+  "printify_product_id": "6a970c4097c8515eb106b7ee",
+  "etsy_url": null,
+  "lane": "hunting",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "hunting",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Important Duck Decisions",
+    "visual_description": "A round badge-style mug design on a cream background with a thin forest green border. At the top, a small, simple illustrated icon of a cartoon mallard duck standing on a wooden decoy, drawn in a bold flat illustrated-caption style with clean black outlines and warm rust and mustard coloring. Below the icon, in bold condensed sans typography in warm brown ink that strongly contrasts the cream background, the hero caption reads 'Waterfowl Hunting Is Full Of Important Choices'. Beneath that, a smaller supporting line in forest green reads 'Duck Hunter' in a clean condensed sans tag style. The layout is centered and balanced, with the illustration acting as a lighthearted supporting visual to the deadpan joke rather than the main subject.",
+    "seo_anchor_keyword": "waterfowl hunter mug"
+  },
+  "keyword_allocation": {
+    "primary": "waterfowl hunter mug",
+    "secondary": [
+      "elk hunting mug",
+      "duck hunting mug"
+    ],
+    "long_tails": [
+      "custom hunting mug",
+      "hunting camp mug",
+      "personalized hunting mug",
+      "turkey hunting gift for man",
+      "funny hunting mug"
+    ],
+    "attributes": {
+      "recipient": "Men",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "Waterfowl hunter mug tops the list with strong autocomplete rank and low competition, making it the ideal primary term, while elk and duck hunting mug add broad appeal without cannibalizing search intent. The long tails target specific, lower-competition niches (custom, camp, personalized, turkey, funny) that still align with the woodsy hunting theme and give the listing room to rank.",
+    "degraded": false
+  },
+  "published_at": "2026-09-01T17:34:57.919154Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/hunting_20260901T173000631869_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a970c4097c8515eb106b7ee/65216/6310/waterfowl-hunter-hunting-mug-important-duck-decisions-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a970c4097c8515eb106b7ee/mug_45.png",
+    "output/mockups/6a970c4097c8515eb106b7ee/mug_46.png",
+    "output/mockups/6a970c4097c8515eb106b7ee/mug_47.png",
+    "output/mockups/6a970c4097c8515eb106b7ee/mug_07.png",
+    "output/mockups/6a970c4097c8515eb106b7ee/mug_09.png"
+  ]
+}
