@@ -1,0 +1,51 @@
+{
+  "printify_product_id": "6a985aecf81fe0d9c604288e",
+  "etsy_url": null,
+  "lane": "boating",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "boating",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Tears Of Everyone I Beat Docking",
+    "visual_description": "Typography-only poster badge on a weathered_white background. Large bold condensed sans lettering stacked in three centered lines reads 'TEARS OF EVERYONE I BEAT DOCKING' in deep navy, with the word DOCKING rendered biggest for emphasis. Beneath it, a thin rope-tan divider line made of a simple coiled rope motif separates the saying from a smaller bold tag reading 'PONTOON CAPTAIN' in rust, set inside a clean horizontal band near the bottom. No illustrated boats, characters, or scenes — pure bold lettering poster composition with generous margins.",
+    "seo_anchor_keyword": "pontoon boat mug"
+  },
+  "keyword_allocation": {
+    "primary": "pontoon boat mug",
+    "secondary": [
+      "boat name mug",
+      "custom boat mug"
+    ],
+    "long_tails": [
+      "personalized boat mug",
+      "funny boat mug",
+      "sailboat mug",
+      "boat retirement gift",
+      "yacht owner gift"
+    ],
+    "attributes": {
+      "recipient": "Boat Lover",
+      "style": "Nautical",
+      "primary_color": "Navy Blue",
+      "secondary_color": "White",
+      "personalization_type": "Custom Boat Name"
+    },
+    "rationale": "Pontoon boat mug leads with strong autocomplete rank and a favorable score, while boat name mug and custom boat mug reinforce the personalization angle that's popular in this lane. The long-tail set captures varied buyer intents (funny, retirement, sailboat, yacht) with lower competition, and the nautical style with navy/white palette matches classic boating aesthetics.",
+    "degraded": false
+  },
+  "published_at": "2026-09-02T17:22:58.185733Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/boating_20260902T171820253816_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a985aecf81fe0d9c604288e/65216/6310/pontoon-boat-boating-mug-tears-of-everyone-i-beat-docking-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a985aecf81fe0d9c604288e/mug_46.png",
+    "output/mockups/6a985aecf81fe0d9c604288e/mug_47.png",
+    "output/mockups/6a985aecf81fe0d9c604288e/mug_07.png",
+    "output/mockups/6a985aecf81fe0d9c604288e/mug_09.png",
+    "output/mockups/6a985aecf81fe0d9c604288e/mug_22.png"
+  ]
+}

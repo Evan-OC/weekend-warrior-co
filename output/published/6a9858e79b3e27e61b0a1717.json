@@ -1,0 +1,51 @@
+{
+  "printify_product_id": "6a9858e79b3e27e61b0a1717",
+  "etsy_url": null,
+  "lane": "skiing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "skiing",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Cocoa Or Schnapps",
+    "visual_description": "A warm cream circular badge with a small hand-illustrated steaming mug of hot cocoa topped with a tiny marshmallow on one side and a small illustrated hip flask on the other, both sitting on a rustic warm-brown wooden lodge table with tiny snowflakes falling above. Centered above them in bold condensed forest-green sans-serif lettering with a mustard outline for strong contrast against the cream background reads the main saying, and below in smaller warm-rust hand-lettered casual script sits the supporting tag. Flat illustrated style, no gradients, no distress texture, crisp clean linework suitable for mug printing.",
+    "seo_anchor_keyword": "custom ski mug"
+  },
+  "keyword_allocation": {
+    "primary": "custom ski mug",
+    "secondary": [
+      "personalized ski mug",
+      "ski resort mug"
+    ],
+    "long_tails": [
+      "ski instructor gift",
+      "apres ski mug",
+      "mountain lover mug",
+      "ski season gift",
+      "snowboarder gift"
+    ],
+    "attributes": {
+      "recipient": "skier",
+      "style": "rustic",
+      "primary_color": "brown",
+      "secondary_color": "green",
+      "personalization_type": "name"
+    },
+    "rationale": "‘Custom ski mug’ leads with strong autocomplete rank and clear personalization angle, paired with ‘personalized ski mug’ and ‘ski resort mug’ for complementary high-intent coverage; long tails target lower-competition niches (instructors, apres-ski, mountain lovers, seasonal gifting, snowboarders) that still align with a woodsy, mountain-lodge aesthetic suited to rustic brown/green styling and name personalization.",
+    "degraded": false
+  },
+  "published_at": "2026-09-02T17:14:18.823943Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/skiing_20260902T170927817035_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a9858e79b3e27e61b0a1717/65216/6310/skiing-mug-cocoa-or-schnapps-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a9858e79b3e27e61b0a1717/mug_22.png",
+    "output/mockups/6a9858e79b3e27e61b0a1717/mug_26.png",
+    "output/mockups/6a9858e79b3e27e61b0a1717/mug_28.png",
+    "output/mockups/6a9858e79b3e27e61b0a1717/mug_39.png",
+    "output/mockups/6a9858e79b3e27e61b0a1717/mug_40.png"
+  ]
+}
