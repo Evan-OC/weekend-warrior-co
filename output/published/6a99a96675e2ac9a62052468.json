@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6a99a96675e2ac9a62052468",
+  "etsy_url": null,
+  "lane": "golf",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "golf",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Pants Pattern Panic",
+    "visual_description": "A cheerful cartoon pair of loud plaid golf pants with tiny legs standing at attention, one hand scratching its head in confusion, illustrated in a simple flat vector caption style on a warm rust circular badge background with a cream inner panel. Bold condensed sans hero text 'CHOOSING GOLF PANTS IS SERIOUS BUSINESS' arcs above the pants character in cream, strongly contrasting the rust background. Beneath the illustration, a smaller mustard supporting line reads 'STYLE MATTERS' in bold condensed sans, contrasting the cream inner panel. Forest green accent stitching lines frame the badge edge, warm brown outline detailing, no gradients, no metallic sheen, hand-lettered casual energy but clean and legible.",
+    "seo_anchor_keyword": "golf mug handmade"
+  },
+  "keyword_allocation": {
+    "primary": "golf mug handmade",
+    "secondary": [
+      "golf team mug",
+      "custom golf mug"
+    ],
+    "long_tails": [
+      "golf mug with spoon golf club",
+      "personalized golf mug",
+      "golf mug fathers day",
+      "funny golf mug",
+      "golf retirement gift for men"
+    ],
+    "attributes": {
+      "occasion": "Fathers Day",
+      "recipient": "golfer",
+      "holiday": "Father's Day",
+      "style": "woodsy",
+      "primary_color": "brown",
+      "secondary_color": "green",
+      "personalization_type": "name"
+    },
+    "rationale": "Prioritizes the top-scoring low-competition term 'golf mug handmade' as primary since it best fits a woodsy, artisanal design, paired with strong complementary terms and a mix of niche long-tails (spoon design, fathers day, retirement) that have real ranking headroom.",
+    "degraded": false
+  },
+  "published_at": "2026-09-03T17:10:15.155502Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/golf_20260903T170540087369_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a99a96675e2ac9a62052468/65216/6310/golf-mug-handmade-pants-pattern-panic-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a99a96675e2ac9a62052468/mug_26.png",
+    "output/mockups/6a99a96675e2ac9a62052468/mug_28.png",
+    "output/mockups/6a99a96675e2ac9a62052468/mug_39.png",
+    "output/mockups/6a99a96675e2ac9a62052468/mug_40.png",
+    "output/mockups/6a99a96675e2ac9a62052468/mug_41.png"
+  ]
+}

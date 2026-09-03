@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6a99aa84d29a10ddcc07d62c",
+  "etsy_url": null,
+  "lane": "saltwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "saltwater_fishing",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Tears Of Every Angler Poster",
+    "visual_description": "Typography-only poster badge for an offshore fishing mug. On a deep navy background bordered by a thin rope-tan twisted-rope frame, huge bold condensed sans lettering in weathered white reads 'TEARS OF EVERY ANGLER I OUT-FISHED' stacked across four centered lines, the words scaled to fill the upper two-thirds of the badge. A thick rust horizontal underline separates the hero text from a smaller rope-tan condensed line below reading 'OFFSHORE FISHING' set inside a flat rectangular banner. No illustrated fish, boat, or scene of any kind — only confident, oversized lettering as the entire design. Text colors strongly contrast their navy backdrop for maximum legibility on a mug print.",
+    "seo_anchor_keyword": "offshore fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "offshore fishing mug",
+    "secondary": [
+      "tarpon mug",
+      "custom saltwater fishing mug"
+    ],
+    "long_tails": [
+      "redfish fishing mug",
+      "snook fishing mug",
+      "mahi mahi fishing mug",
+      "saltwater fishing mug",
+      "marlin mug"
+    ],
+    "attributes": {},
+    "rationale": "Deterministic fallback: top 8 keyword-bank terms by score (Claude unavailable).",
+    "degraded": true
+  },
+  "published_at": "2026-09-03T17:14:58.563595Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/saltwater_fishing_20260903T171015155987_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a99aa84d29a10ddcc07d62c/65216/6310/offshore-fishing-mug-tears-of-every-angler-poster-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a99aa84d29a10ddcc07d62c/mug_42.png",
+    "output/mockups/6a99aa84d29a10ddcc07d62c/mug_43.png",
+    "output/mockups/6a99aa84d29a10ddcc07d62c/mug_44.png",
+    "output/mockups/6a99aa84d29a10ddcc07d62c/mug_45.png",
+    "output/mockups/6a99aa84d29a10ddcc07d62c/mug_46.png"
+  ]
+}
