@@ -1,0 +1,51 @@
+{
+  "printify_product_id": "6a9af78f5f7601845b071be9",
+  "etsy_url": null,
+  "lane": "hunting",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "hunting",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Tears of the Ducks I Outsmarted",
+    "visual_description": "A bold typography-only poster badge with a deep forest green background. Centered near the top, the phrase 'TEARS OF THE DUCKS I OUTSMARTED' is rendered in massive, bold condensed sans-serif capital letters in cream, stacked across three confident lines, filling most of the upper two-thirds of the badge with a slight rustic hand-worn edge to the letterforms. Below it, a thin mustard horizontal divider line separates the hero text from a smaller supporting line reading 'WATERFOWL HUNTER' in bold warm rust condensed sans-serif capitals, centered. No illustrated ducks, decoys, or scenery — purely large confident lettering fills the circular badge frame, with a subtle warm brown ring border. Cream and mustard text strongly contrast the dark forest green background for maximum legibility.",
+    "seo_anchor_keyword": "waterfowl hunter mug"
+  },
+  "keyword_allocation": {
+    "primary": "waterfowl hunter mug",
+    "secondary": [
+      "elk hunting mug",
+      "duck hunting mug"
+    ],
+    "long_tails": [
+      "custom hunting mug",
+      "hunting camp mug",
+      "personalized hunting mug",
+      "turkey hunting gift for man",
+      "funny hunting mug"
+    ],
+    "attributes": {
+      "recipient": "Him",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "Waterfowl hunter mug leads with the best score and lowest competition, while elk and duck hunting mug add strong complementary volume; the long tails balance niche hunting terms with personalization and camp/funny angles to capture varied search intent without heavy competition.",
+    "degraded": false
+  },
+  "published_at": "2026-09-04T16:55:33.097253Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/hunting_20260904T165130374534_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a9af78f5f7601845b071be9/65216/6310/waterfowl-hunter-hunting-mug-tears-of-the-ducks-i-outsmarted-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a9af78f5f7601845b071be9/mug_47.png",
+    "output/mockups/6a9af78f5f7601845b071be9/mug_07.png",
+    "output/mockups/6a9af78f5f7601845b071be9/mug_09.png",
+    "output/mockups/6a9af78f5f7601845b071be9/mug_22.png",
+    "output/mockups/6a9af78f5f7601845b071be9/mug_26.png"
+  ]
+}

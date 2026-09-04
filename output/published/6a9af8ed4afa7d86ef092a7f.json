@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6a9af8ed4afa7d86ef092a7f",
+  "etsy_url": null,
+  "lane": "pickleball",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "pickleball",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Retired Paddle, Hard Work Ahead",
+    "visual_description": "A simple flat illustrated cartoon pickleball paddle character with sunglasses and a relaxed grin, lounging in a mini hammock strung between two pickleball court net posts, one hand holding a tiny lemonade glass. Above the illustration, bold condensed hand-lettered caption text reads 'I'M NOT RETIRED, DINKING IS HARD WORK' in warm rust with a cream outline for strong contrast against the forest green background. Below the illustration, a smaller supporting tag reads 'DINK RESPONSIBLY' in mustard, sitting on a flat cream ribbon banner near the bottom of the badge. Background is a solid forest green circular badge with subtle warm brown border, no gradients, no photorealism, no distress texture, clean woodsy funny-saying mug design.",
+    "seo_anchor_keyword": "dink responsibly mug"
+  },
+  "keyword_allocation": {
+    "primary": "dink responsibly mug",
+    "secondary": [
+      "pickleball team mug",
+      "funny pickleball mug"
+    ],
+    "long_tails": [
+      "custom pickleball mug",
+      "personalized pickleball mug",
+      "pickleball mom mug",
+      "pickleball retirement gift",
+      "pickleball coach gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Pickleball Player",
+      "style": "Woodsy",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "\"Dink responsibly mug\" leads with the lowest competition and highest score while staying spot-on for a witty pickleball design, and pairing it with team/funny variants covers both humor and group-gift searches. The long tails target custom, personalized, mom, retirement, and coach niches to capture lower-competition, high-intent traffic without straying from the woodsy pickleball theme.",
+    "degraded": false
+  },
+  "published_at": "2026-09-04T17:01:35.072550Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/pickleball_20260904T165659613217_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a9af8ed4afa7d86ef092a7f/65216/6310/dink-responsibly-pickleball-mug-retired-paddle-hard-work-ahead-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a9af8ed4afa7d86ef092a7f/mug_28.png",
+    "output/mockups/6a9af8ed4afa7d86ef092a7f/mug_39.png",
+    "output/mockups/6a9af8ed4afa7d86ef092a7f/mug_40.png",
+    "output/mockups/6a9af8ed4afa7d86ef092a7f/mug_41.png",
+    "output/mockups/6a9af8ed4afa7d86ef092a7f/mug_42.png"
+  ]
+}
