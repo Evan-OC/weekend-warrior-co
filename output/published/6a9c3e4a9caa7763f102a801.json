@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6a9c3e4a9caa7763f102a801",
+  "etsy_url": null,
+  "lane": "golf",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "golf",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Victory Tears Collection",
+    "visual_description": "A hand-lettered casual script poster badge, typography only, arranged on a warm-brown circular background with a mustard border ring. The main saying 'TEARS OF MY GOLF FOURSOME' curves in a confident upward arc across the center in bold cream hand-lettered script with a forest-green outline for contrast. Below the arc, a small straight line of bold condensed sans reads 'TROPHY CASE' in mustard, sitting on a thin cream rule. No illustrated objects, golfers, or scenery — the entire design is built from expressive lettering and simple line rules, with clear open space left beneath for later name placement.",
+    "seo_anchor_keyword": "golf mug handmade"
+  },
+  "keyword_allocation": {
+    "primary": "golf mug handmade",
+    "secondary": [
+      "custom golf mug",
+      "personalized golf mug"
+    ],
+    "long_tails": [
+      "golf mug fathers day",
+      "golf retirement gift for men",
+      "golf mug for women",
+      "golf coach gift",
+      "golf mug for dad"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "golfer",
+      "holiday": "Father's Day",
+      "style": "woodsy",
+      "primary_color": "brown",
+      "secondary_color": "green",
+      "personalization_type": "name"
+    },
+    "rationale": "Golf mug handmade tops the list with strong score and low competition, complemented by high-intent custom/personalized variants that support the woodsy, personalization-friendly design; long tails target father's day, retirement, and gendered gift searches with lower saturation.",
+    "degraded": false
+  },
+  "published_at": "2026-09-05T16:09:38.473816Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/golf_20260905T160519514743_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a9c3e4a9caa7763f102a801/65216/6310/golf-mug-handmade-victory-tears-collection-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6a9c3e4a9caa7763f102a801/mug_43.png",
+    "output/mockups/6a9c3e4a9caa7763f102a801/mug_44.png",
+    "output/mockups/6a9c3e4a9caa7763f102a801/mug_45.png",
+    "output/mockups/6a9c3e4a9caa7763f102a801/mug_46.png",
+    "output/mockups/6a9c3e4a9caa7763f102a801/mug_47.png"
+  ]
+}
