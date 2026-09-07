@@ -1,0 +1,51 @@
+{
+  "printify_product_id": "6a9f0033b1762a798303a34d",
+  "etsy_url": null,
+  "lane": "camping_hiking",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "camping_hiking",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Warning Label Poster",
+    "visual_description": "A bold, typography-only poster badge on a forest green circular background with a thin mustard ring border. The words stack in tight, confident bold condensed sans lettering: 'WARNING:' in warm rust at the top, 'WILL ABSOLUTELY TALK ABOUT' in cream directly below it at a slightly smaller scale, and 'CAMPING' in large mustard letters dominating the middle, all left-aligned like an official caution label. Beneath the main stack, a small warm brown horizontal ribbon banner holds the supporting tag 'TRAIL TALK' in bold cream lettering, sitting flat in the lower third and left completely open below it for later name placement. No illustrated scenery, no icons, no characters — pure large-scale lettering is the entire design, with a small hand-drawn exclamation mark motif made only from simple bold linework for emphasis.",
+    "seo_anchor_keyword": "custom camping mug with lid"
+  },
+  "keyword_allocation": {
+    "primary": "custom camping mug with lid",
+    "secondary": [
+      "custom camping mugs with logo",
+      "national park lover mug"
+    ],
+    "long_tails": [
+      "camping mug in a box",
+      "camper gifts for girls",
+      "hiker gifts for him",
+      "camping mugs personalized",
+      "mountain hiking mug"
+    ],
+    "attributes": {
+      "recipient": "Hikers",
+      "style": "Rustic",
+      "primary_color": "Green",
+      "secondary_color": "Brown",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "Prioritized high-intent, personalization-focused terms like 'custom camping mug with lid' and 'custom camping mugs with logo' that directly match a woodsy camping mug product while offering lower competition than generic 'camping mug' searches; paired with 'national park lover mug' for nature appeal, and rounded out with specific long-tail phrases (gift sets, personalized, in-a-box) that have room to rank.",
+    "degraded": false
+  },
+  "published_at": "2026-09-07T18:21:57.492966Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/camping_hiking_20260907T181539539625_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6a9f0033b1762a798303a34d/65216/6310/camping-hiking-mug-warning-label-poster-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6a9f0033b1762a798303a34d/mug_07.png",
+    "output/mockups/6a9f0033b1762a798303a34d/mug_09.png",
+    "output/mockups/6a9f0033b1762a798303a34d/mug_22.png",
+    "output/mockups/6a9f0033b1762a798303a34d/mug_26.png",
+    "output/mockups/6a9f0033b1762a798303a34d/mug_28.png"
+  ]
+}
