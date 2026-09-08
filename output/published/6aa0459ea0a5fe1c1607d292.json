@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6aa0459ea0a5fe1c1607d292",
+  "etsy_url": null,
+  "lane": "saltwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "saltwater_fishing",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "My Fish Stories Get Bigger",
+    "visual_description": "A circular badge-style mug design on a deep navy (#1D3557) background with a rope-tan (#C9A96E) rope-knot border ring. Center-left features a small, simply-illustrated cartoon saltwater fish winking one eye, its body drawn mid-stretch with a rust-orange (#B25A3E) dashed motion line showing it growing larger, plus a tiny fishing hook icon dangling above it — the illustration is playful and simple, not detailed or photorealistic. Bold condensed sans hero text in weathered-white (#F1E7D0), which strongly contrasts the navy background, curves across the upper-middle of the badge reading 'MY FISH STORIES GET BIGGER'. Below the illustration, a smaller bold tag in deep-teal (#2A6F73) outlined for contrast reads 'SALTWATER ANGLER'. Flat vector-style shapes, screen-print poster aesthetic, no gradients, no photorealism, clean bold linework throughout, lower third of the badge left uncluttered and flat for later name placement but not visually empty or blank.",
+    "seo_anchor_keyword": "custom saltwater fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "custom saltwater fishing mug",
+    "secondary": [
+      "saltwater fishing mug",
+      "offshore fishing mug"
+    ],
+    "long_tails": [
+      "redfish fishing mug",
+      "snook fishing mug",
+      "mahi mahi fishing mug",
+      "tarpon mug",
+      "inshore fishing gift"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Fisherman",
+      "holiday": "Father's Day",
+      "style": "Nautical",
+      "primary_color": "Navy Blue",
+      "secondary_color": "White",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "Custom saltwater fishing mug leads with strong low-competition personalization intent and directly matches the nautical palette, while species-specific long tails (redfish, snook, mahi mahi, tarpon) offer niche, low-result-count ranking opportunities for saltwater anglers.",
+    "degraded": false
+  },
+  "published_at": "2026-09-08T17:30:09.787241Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/saltwater_fishing_20260908T172534280513_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6aa0459ea0a5fe1c1607d292/65216/6310/saltwater-fishing-mug-my-fish-stories-get-bigger-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6aa0459ea0a5fe1c1607d292/mug_09.png",
+    "output/mockups/6aa0459ea0a5fe1c1607d292/mug_22.png",
+    "output/mockups/6aa0459ea0a5fe1c1607d292/mug_26.png",
+    "output/mockups/6aa0459ea0a5fe1c1607d292/mug_28.png",
+    "output/mockups/6aa0459ea0a5fe1c1607d292/mug_39.png"
+  ]
+}

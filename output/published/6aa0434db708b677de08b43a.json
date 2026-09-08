@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6aa0434db708b677de08b43a",
+  "etsy_url": null,
+  "lane": "freshwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "freshwater_fishing",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Stacked Bold Walleye Warning",
+    "visual_description": "Typography-only poster badge, no illustrated scene. Forest green (#2C5F3F) rectangular background fills the badge edge to edge. Giant bold hand-lettered casual script-meets-sans hybrid fills nearly the whole space, stacked in four tight lines, reading 'FAIR WARNING WALLEYE TALK INCOMING' in mustard (#D4A24C) letters with a subtle cream (#F4EBD4) outline for maximum pop against the forest green background. In the bottom third, a flat cream (#F4EBD4) horizontal bar holds compact bold warm rust (#B25A3E) text reading 'Gone Fishing', rust contrasting sharply against the cream bar. No fish, no water, no scene elements — the massive lettering itself is the entire visual.",
+    "seo_anchor_keyword": "walleye fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "walleye fishing mug",
+    "secondary": [
+      "trout fishing mug",
+      "fly fishing mug"
+    ],
+    "long_tails": [
+      "muskie fishing mug",
+      "fishing mughandpainted",
+      "custom fishing mug",
+      "personalized fishing mug",
+      "fishing mug for dad"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Dad",
+      "holiday": "Father's Day",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "Walleye fishing mug leads with the lowest competition and top autocomplete rank while directly matching the freshwater fishing lane; trout and fly fishing mugs add strong complementary species-specific coverage, and the long tails target low-competition niches like muskie and handpainted styles plus gifting angles for Dad.",
+    "degraded": false
+  },
+  "published_at": "2026-09-08T17:20:14.939139Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/freshwater_fishing_20260908T171533731140_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6aa0434db708b677de08b43a/65216/6310/walleye-fishing-mug-stacked-bold-walleye-warning-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6aa0434db708b677de08b43a/mug_39.png",
+    "output/mockups/6aa0434db708b677de08b43a/mug_40.png",
+    "output/mockups/6aa0434db708b677de08b43a/mug_41.png",
+    "output/mockups/6aa0434db708b677de08b43a/mug_42.png",
+    "output/mockups/6aa0434db708b677de08b43a/mug_43.png"
+  ]
+}
