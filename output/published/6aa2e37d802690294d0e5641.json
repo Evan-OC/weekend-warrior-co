@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6aa2e37d802690294d0e5641",
+  "etsy_url": null,
+  "lane": "boating",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "boating",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Best Trolling Grandpa Ever",
+    "visual_description": "A bold, typography-only poster design filling the entire round badge with no illustrated scene or character. The words 'BEST TROLLING GRANDPA EVER' are stacked in oversized, bold condensed sans lettering (Bebas Neue / Anton style), with 'TROLLING' rendered largest and centered in rust orange (#B25A3E) for the punchline emphasis, 'BEST' and 'EVER' in smaller weathered white (#F1E7D0) lettering above and below, and 'GRANDPA' in deep teal (#2A6F73) sandwiched between. A thin rope-tan (#C9A96E) knotted rope line curls beneath the main text as a purely typographic flourish, not a scene element. Below that, a short supporting tag 'BOAT CAPTAIN' appears in a compact bold condensed sans font in navy (#1D3557) set inside a clean horizontal rope-tan banner shape for strong contrast against the weathered white background. All text sits on a solid navy (#1D3557) circular badge background for maximum contrast, with clean bold linework and confident letterforms — no gradients, no photorealism, no clip art, no metallic or neon colors, no distress texture.",
+    "seo_anchor_keyword": "boat name mug"
+  },
+  "keyword_allocation": {
+    "primary": "boat name mug",
+    "secondary": [
+      "custom boat mug",
+      "personalized boat mug"
+    ],
+    "long_tails": [
+      "pontoon boat mug",
+      "boat captain gift",
+      "boat retirement gift",
+      "yacht owner gift",
+      "funny boat mug"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Him",
+      "style": "Nautical",
+      "primary_color": "Navy",
+      "secondary_color": "White",
+      "personalization_type": "Boat Name"
+    },
+    "rationale": "Boat name mug leads with strong autocomplete rank and moderate competition, tying directly to the personalized/custom nautical niche, while secondary and long-tail picks capture adjacent high-intent searches (custom, personalized, pontoon, captain, retirement) with room to rank.",
+    "degraded": false
+  },
+  "published_at": "2026-09-10T17:08:06.092267Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/boating_20260910T170257802919_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6aa2e37d802690294d0e5641/65216/6310/boat-name-boating-mug-best-trolling-grandpa-ever-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6aa2e37d802690294d0e5641/mug_40.png",
+    "output/mockups/6aa2e37d802690294d0e5641/mug_41.png",
+    "output/mockups/6aa2e37d802690294d0e5641/mug_42.png",
+    "output/mockups/6aa2e37d802690294d0e5641/mug_43.png",
+    "output/mockups/6aa2e37d802690294d0e5641/mug_44.png"
+  ]
+}
