@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6aa57b94a34327c2b60ad0f4",
+  "etsy_url": null,
+  "lane": "golf",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "golf",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Fore-Ever My Favorite Golfer",
+    "visual_description": "A bold typography-only poster badge on a deep forest green background. The hero phrase 'FORE-EVER MY FAVORITE GOLFER' is stacked in three lines of huge, confident bold condensed cream sans-serif lettering filling the upper two-thirds of the badge, with the word 'FORE-EVER' rendered largest at the top and a tiny golf-ball dot replacing the period after it for a playful pun cue. A thin mustard rule line separates the hero text from a warm rust horizontal banner beneath it holding the small supporting tag 'GRANDPA EDITION' in bold cream condensed sans letters, strongly contrasting against the rust field. Overall composition is clean, poster-like, no illustrated scenes or characters, no distress texture, edges finished with a simple thin cream border.",
+    "seo_anchor_keyword": "golf mug handmade"
+  },
+  "keyword_allocation": {
+    "primary": "golf mug handmade",
+    "secondary": [
+      "golf team mug",
+      "golf mug with spoon golf club"
+    ],
+    "long_tails": [
+      "golf mug fathers day",
+      "golf retirement gift for men",
+      "golf mug for women",
+      "golf mug for men",
+      "golf coach gift"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "Golfer",
+      "holiday": "Father's Day",
+      "style": "Woodsy",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "Selected the highest-scoring, low-competition terms (golf mug handmade, golf team mug, golf mug with spoon golf club) as primary/secondary to maximize visibility while staying true to the golf niche, and rounded out with specific, lower-competition long-tail gift-occasion phrases (fathers day, retirement, for women/men, coach) that still rank well. The woodsy palette suggests earthy brown/green tones and a rustic style, fitting a Father's Day golfer gift with custom name personalization.",
+    "degraded": false
+  },
+  "published_at": "2026-09-12T16:21:42.187466Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/golf_20260912T161654239663_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6aa57b94a34327c2b60ad0f4/65216/6310/golf-mug-handmade-fore-ever-my-favorite-golfer-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6aa57b94a34327c2b60ad0f4/mug_45.png",
+    "output/mockups/6aa57b94a34327c2b60ad0f4/mug_46.png",
+    "output/mockups/6aa57b94a34327c2b60ad0f4/mug_47.png",
+    "output/mockups/6aa57b94a34327c2b60ad0f4/mug_07.png",
+    "output/mockups/6aa57b94a34327c2b60ad0f4/mug_09.png"
+  ]
+}
