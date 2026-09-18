@@ -1,0 +1,50 @@
+{
+  "printify_product_id": "6aad6ff2a815f1ab24059fa5",
+  "etsy_url": null,
+  "lane": "camping_hiking",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "camping_hiking",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Talk About National Parks",
+    "visual_description": "A round badge design on a cream (#F4EBD4) background featuring a small, simple illustrated cartoon pine tree standing next to a tiny mountain peak icon with a sun poking out behind it, both rendered in bold flat forest green (#2C5F3F) and warm rust (#B25A3E) with clean line work, no gradients or photorealism. Below the illustration, bold condensed sans hero text reads 'Warning: Will Absolutely Talk About National Parks' in warm brown (#6B4226) with a thick cream outline so it pops sharply against the green and rust illustration elements. Beneath that, a smaller supporting line reads 'National Parks' in mustard (#D4A24C) bold condensed sans, sitting on a flat, even cream strip with no texture so it reads clearly.",
+    "seo_anchor_keyword": "national park lover mug"
+  },
+  "keyword_allocation": {
+    "primary": "national park lover mug",
+    "secondary": [
+      "mountain hiking mug",
+      "national park mug"
+    ],
+    "long_tails": [
+      "custom camping mugs with logo",
+      "custom camping mug with lid",
+      "camper gift for dad",
+      "camping mug set",
+      "camping mug dog"
+    ],
+    "attributes": {
+      "recipient": "Hiker",
+      "style": "Woodsy",
+      "primary_color": "green",
+      "secondary_color": "brown"
+    },
+    "rationale": "With no specific design theme given, I prioritized broadly relevant, nature/outdoors-focused terms with strong rank-1 autocomplete standing and moderate competition (national park lover mug, mountain hiking mug, national park mug) over the top-scored but off-topic 'cookie cutter'/'bulk' terms, then filled long tails with lower-competition, more specific camping mug variants to capture niche gift searches.",
+    "degraded": false
+  },
+  "published_at": "2026-09-18T17:11:05.386393Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/camping_hiking_20260918T170451153850_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6aad6ff2a815f1ab24059fa5/65216/6310/national-park-lover-camping-hiking-mug-talk-about-national-parks-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6aad6ff2a815f1ab24059fa5/mug_41.png",
+    "output/mockups/6aad6ff2a815f1ab24059fa5/mug_42.png",
+    "output/mockups/6aad6ff2a815f1ab24059fa5/mug_43.png",
+    "output/mockups/6aad6ff2a815f1ab24059fa5/mug_44.png",
+    "output/mockups/6aad6ff2a815f1ab24059fa5/mug_45.png"
+  ]
+}

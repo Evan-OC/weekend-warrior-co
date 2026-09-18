@@ -1,0 +1,45 @@
+{
+  "printify_product_id": "6aad7130cfcb7f7d84040035",
+  "etsy_url": null,
+  "lane": "hunting",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "hunting",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Duck Call Confession",
+    "visual_description": "A small simple illustrated cartoon duck call whistle icon (rendered in flat warm_rust with mustard highlights) sits like a caption icon above a bold hand-lettered saying on a cream badge background with a forest_green border ring. Below the icon, bold condensed sans text reads 'WARNING: WILL ABSOLUTELY TALK ABOUT DUCK CALLS' in warm_brown for strong contrast against the cream field, arranged on two short stacked lines. No photorealism, no gradients, flat screenprint-style shapes only.",
+    "seo_anchor_keyword": "waterfowl hunter mug"
+  },
+  "keyword_allocation": {
+    "primary": "waterfowl hunter mug",
+    "secondary": [
+      "elk hunting mug",
+      "duck hunting mug"
+    ],
+    "long_tails": [
+      "custom hunting mug",
+      "hunting camp mug",
+      "personalized hunting mug",
+      "turkey hunting gift for man",
+      "funny hunting mug"
+    ],
+    "attributes": {},
+    "rationale": "Deterministic fallback: top 8 keyword-bank terms by score (Claude unavailable).",
+    "degraded": true
+  },
+  "published_at": "2026-09-18T17:15:21.251451Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/hunting_20260918T171105386866_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6aad7130cfcb7f7d84040035/65216/6310/waterfowl-hunter-hunting-mug-duck-call-confession-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6aad7130cfcb7f7d84040035/mug_46.png",
+    "output/mockups/6aad7130cfcb7f7d84040035/mug_47.png",
+    "output/mockups/6aad7130cfcb7f7d84040035/mug_07.png",
+    "output/mockups/6aad7130cfcb7f7d84040035/mug_09.png",
+    "output/mockups/6aad7130cfcb7f7d84040035/mug_22.png"
+  ]
+}
