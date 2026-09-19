@@ -1,7 +1,7 @@
 {
-  "last_daily_run": "2026-09-19T16:26:29.857149Z",
+  "last_daily_run": "2026-09-19T17:16:52.091402Z",
   "published_today": 2,
-  "lane_rotation_cursor": 3,
+  "lane_rotation_cursor": 4,
   "fallback_mode": false,
   "fallback_reason": null,
   "last_weekly_run": null,
@@ -13,7 +13,7 @@
     "hunting": 5,
     "skiing": 5,
     "freshwater_fishing": 5,
-    "golf": 4
+    "golf": 5
   },
   "saying_substyle_cursors": {
     "pickleball": 1,
@@ -23,7 +23,7 @@
     "hunting": 0,
     "skiing": 0,
     "freshwater_fishing": 0,
-    "golf": 1
+    "golf": 0
   },
   "lanes_published_today": [
     "boating",
