@@ -1,0 +1,52 @@
+{
+  "printify_product_id": "6aaeb8dc290cca5ba603cb1b",
+  "etsy_url": null,
+  "lane": "boating",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "boating",
+    "palette": "nautical",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Professional At Doing Nothing",
+    "visual_description": "Typography-only poster design, no illustrated scene. Rust-colored background fills the entire badge. The main saying 'PROFESSIONAL AT DOING NOTHING' dominates the design in massive bold condensed sans lettering in navy, arranged in four stacked lines with the word 'NOTHING' scaled largest for comedic emphasis, all rendered in navy for strong contrast against the rust background. Beneath, a weathered-white horizontal tag holds the supporting text 'PONTOON BOAT' in tight condensed sans, rendered in rust for contrast against the white tag. Confident, deadpan brag energy, flat poster composition, generous margins, no icons or scenes.",
+    "seo_anchor_keyword": "pontoon boat mug"
+  },
+  "keyword_allocation": {
+    "primary": "pontoon boat mug",
+    "secondary": [
+      "boat name mug",
+      "custom boat mug"
+    ],
+    "long_tails": [
+      "personalized boat mug",
+      "funny boat mug",
+      "sailboat mug",
+      "boat retirement gift",
+      "yacht owner gift"
+    ],
+    "attributes": {
+      "occasion": "Retirement",
+      "recipient": "Boat Owner",
+      "style": "Nautical",
+      "primary_color": "Navy Blue",
+      "secondary_color": "White",
+      "personalization_type": "Custom Name"
+    },
+    "rationale": "Pontoon boat mug leads with a strong autocomplete rank and low competition while staying broadly relevant to a nautical boating design; boat name and custom boat mug reinforce the personalization angle. Long tails target lower-competition niches like retirement, funny, and yacht owner gifting that still align with a boating/nautical mug.",
+    "degraded": false
+  },
+  "published_at": "2026-09-19T16:34:03.796588Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/boating_20260919T162836479795_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6aaeb8dc290cca5ba603cb1b/65216/6310/pontoon-boat-boating-mug-professional-at-doing-nothing-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6aaeb8dc290cca5ba603cb1b/mug_42.png",
+    "output/mockups/6aaeb8dc290cca5ba603cb1b/mug_43.png",
+    "output/mockups/6aaeb8dc290cca5ba603cb1b/mug_44.png",
+    "output/mockups/6aaeb8dc290cca5ba603cb1b/mug_45.png",
+    "output/mockups/6aaeb8dc290cca5ba603cb1b/mug_46.png"
+  ]
+}

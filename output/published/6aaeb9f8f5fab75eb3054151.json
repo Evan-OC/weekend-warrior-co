@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6aaeb9f8f5fab75eb3054151",
+  "etsy_url": null,
+  "lane": "freshwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "freshwater_fishing",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Leaping Walleye Warning",
+    "visual_description": "A small hand-drawn cartoon walleye fish mid-leap, arcing over a simple wavy water line rendered in bold flat shapes, positioned above the text. Bold condensed sans lettering reads 'WARNING: WILL ABSOLUTELY TALK ABOUT WALLEYE' as the hero caption beneath the fish illustration, with a smaller hand-lettered casual script tag 'Walleye Fishing' underneath as the supporting label. Background is a solid cream (#F4EBD4) badge with a forest green (#2C5F3F) circular border. The walleye illustration is warm rust (#B25A3E) and mustard (#D4A24C) with simple flat shading, no gradients. Hero text rendered in warm brown (#6B4226) for strong contrast against the cream background, bold condensed sans style like Anton. Supporting tag in forest green for contrast.",
+    "seo_anchor_keyword": "walleye fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "walleye fishing mug",
+    "secondary": [
+      "muskie fishing mug",
+      "bass fishing mug"
+    ],
+    "long_tails": [
+      "custom fishing mug",
+      "personalized fishing mug",
+      "fishing mug for dad",
+      "fishing gift for dad",
+      "fisherman gift funny"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Dad",
+      "holiday": "Father's Day",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "Walleye fishing mug leads with top autocomplete rank and low competition, perfectly matching the freshwater fishing niche, while muskie and bass mugs add strong species-specific complements with woodsy appeal; the long tails target lower-competition, more specific search intents like personalization and gifting for dad to maximize ranking opportunity.",
+    "degraded": false
+  },
+  "published_at": "2026-09-19T16:38:11.296472Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/freshwater_fishing_20260919T163403797253_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6aaeb9f8f5fab75eb3054151/65216/6310/walleye-fishing-mug-leaping-walleye-warning-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6aaeb9f8f5fab75eb3054151/mug_47.png",
+    "output/mockups/6aaeb9f8f5fab75eb3054151/mug_07.png",
+    "output/mockups/6aaeb9f8f5fab75eb3054151/mug_09.png",
+    "output/mockups/6aaeb9f8f5fab75eb3054151/mug_22.png",
+    "output/mockups/6aaeb9f8f5fab75eb3054151/mug_26.png"
+  ]
+}
