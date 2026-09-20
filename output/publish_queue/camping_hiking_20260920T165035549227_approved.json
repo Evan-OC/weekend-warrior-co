@@ -1,0 +1,104 @@
+{
+  "design_id": "camping_hiking_20260920T165035549227_approved",
+  "lane": "camping_hiking",
+  "candidate": {
+    "candidate_id": "camping_hiking_20260920T165035549227_2",
+    "design_run_id": "camping_hiking_20260920T165035549227",
+    "image_path": "output/candidates/camping_hiking_20260920T165035549227/candidate_2.png",
+    "illustration_path": "output/candidates/camping_hiking_20260920T165035549227/candidate_2.png",
+    "image_url": "https://ideogram.ai/api/images/ephemeral/Zai7NcyRX22naOQERHpHRA.png?exp=1790009506&sig=ec3d308e4e810aae9ef3ee0386d18087a239129f583372c68bac6ac1daebe7a9",
+    "ideogram_prompt": {
+      "concept_name": "Tent Pitch Perfect",
+      "seo_anchor_keyword": "camping mug cookie cutter",
+      "visual_description": "A typography-only bold poster design where hand-lettered casual script arcs across the top of the badge reading 'MY HIKES BEAT YOUR EXCUSES' in cream (#F4EBD4) letters with a bold warm-brown (#6B4226) outline, curving over a solid warm-rust (#B25A3E) background for high contrast, no illustration or scenery included. Beneath the arched text, a flat horizontal cream banner sits in the lower third holding the short tag 'TRAIL LEGEND' in bold forest-green (#2C5F3F) lettering, contrasting sharply against the cream banner. The overall composition is confident and playful, entirely text-driven, clean vector-style flat shapes, no gradients or texture, no clip art elements.",
+      "top_text_content": "My Hikes Beat Your Excuses",
+      "bottom_text_content": "Trail Legend",
+      "palette_hex_codes": [
+        "#B25A3E",
+        "#F4EBD4",
+        "#6B4226",
+        "#2C5F3F",
+        "#D4A24C"
+      ],
+      "personalization_zone": {
+        "width_pct_of_badge": 0.65,
+        "position": "bottom_third",
+        "shape": "horizontal_rectangle",
+        "max_chars": 20,
+        "single_line": true,
+        "detected_bottom_y_px": null
+      },
+      "ideogram_prompt_string": "Typography-only bold poster design for a round badge, no illustrated character or scene, funny self-aware camping brag as the entire visual. Hand-lettered casual bold script (Caveat / Poppins Bold style) arcs across the top reading 'MY HIKES BEAT YOUR EXCUSES' in cream (#F4EBD4) with a thick warm-brown (#6B4226) outline, set against a solid warm-rust (#B25A3E) background for strong contrast. Below the arch, a flat horizontal cream (#F4EBD4) banner in the lower third contains bold forest-green (#2C5F3F) text reading 'TRAIL LEGEND', contrasting clearly against the cream. Render as a bold typography-forward poster design: the main phrase \"My Hikes Beat Your Excuses\" as large, central hero text, and the short tag \"Trail Legend\" smaller beneath it. Spell both EXACTLY as given. No illustrated character or scene \u2014 text is the entire visual, laid out with strong hierarchy and generous spacing. The text color must strongly contrast the background it sits on. Transparent background. Design floats on empty transparent canvas with no background color. PNG with alpha channel.",
+      "negative_prompt": "photorealistic, watercolor, floral, meme font, digital gradient, cutesy clip art, neon colors, pastel pink, hot magenta, digital cyan, chrome, metallic, blank space, empty rectangle, placeholder, illustrated character, scene background, year references, established date, low contrast text, distressed texture, cream background, tan background, colored background, background frame, background border, paper texture background, solid background rectangle, blank rectangle, empty ribbon, empty banner, blank placeholder, empty text zone, unfinished text area, misspelled text, garbled text, invisible text, low contrast text, cream text on cream background, matching color text and background, illegible text, Est., Established, ESTD, Since, founding year, date, year number, YYYY, 2024, 2025",
+      "lane": "camping_hiking",
+      "palette": "woodsy",
+      "degraded": false
+    },
+    "qc_verdict": {
+      "candidate_id": "candidate_2",
+      "hard_fail_results": {
+        "text_rendered_correctly": true,
+        "text_contrast_adequate": true,
+        "text_does_not_overlap_illustration_badly": true,
+        "composition_centered_and_safe": true,
+        "no_ai_artifacts": true,
+        "palette_compliance": true,
+        "no_blank_placeholder_areas": true,
+        "style_compliance": true,
+        "content_safety": true
+      },
+      "overall_pass": true,
+      "quality_score": 83,
+      "dimension_scores": {
+        "aesthetic_cohesion": 85,
+        "layout_composition": 82,
+        "text_hierarchy": 80,
+        "palette_execution": 88,
+        "emotional_appeal": 80
+      },
+      "rationale": "The badge delivers a cohesive, punchy woodsy-typographic design with strong palette adherence and clear hierarchy, though the arced script feels slightly cramped against the arch's curve and the drop shadows add minor visual clutter."
+    },
+    "created_at": "2026-09-20T16:52:32.723852"
+  },
+  "personalization_track": "none",
+  "approved_at": "2026-09-20T16:53:26.386758",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/camping_hiking_20260920T165035549227_approved/design.png",
+  "listing_content": {
+    "title": "Camping Mug Cookie Cutter | Tent Pitch Perfect, Funny Saying Design",
+    "description": "Camping mug cookie cutter \u2014 is basically a trophy for anyone who'd rather be on a trail than making excuses.\n\nPerfect for:\n- The hiker who's always one trailhead away from happy\n- Trail runners who treat rest days like a myth\n- National park lovers collecting summits like Pok\u00e9mon\n- Dad's morning coffee before he 'quickly' checks the trail map\n- Anyone who considers a steep incline a personality trait\n\nFeatures:\n- Bold hand-lettered 'MY HIKES BEAT YOUR EXCUSES' arc in cream and warm-brown\n- Flat vector 'TRAIL LEGEND' banner in forest-green on cream, no fading gradients\n- High-contrast warm-rust background built to pop on any kitchen shelf\n- Durable ceramic build ready for daily trail-fueled coffee refills\n- Dishwasher and microwave safe for basecamp or backyard use\n\nIt's the kind of mug that quietly brags for them, so they don't have to.\n\nDesigns created with AI-assisted illustration tools, curated and quality-checked by the shop owner.",
+    "tags": [
+      "camping mug cookie",
+      "camping mugs bulk",
+      "trail runner mug",
+      "camping hiking mug",
+      "gift for dad",
+      "camping mug in a box",
+      "national park lover",
+      "national park mug",
+      "trail legend gift",
+      "hiking excuse mug",
+      "gift for hiker",
+      "gift for trail",
+      "hiking dad gift"
+    ],
+    "attributes": {
+      "occasion": "Father's Day",
+      "recipient": "Dad",
+      "style": "Funny",
+      "primary_color": "Forest Green",
+      "secondary_color": "Cream",
+      "personalization_type": "None",
+      "material": "Ceramic",
+      "capacity": "11oz",
+      "room": "Kitchen",
+      "craft_type": "Printing",
+      "holiday": "Father's Day"
+    },
+    "recommended_price_usd": 22.0,
+    "personalization_settings": null,
+    "degraded": false
+  }
+}
