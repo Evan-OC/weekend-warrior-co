@@ -1,7 +1,7 @@
 {
-  "last_daily_run": "2026-09-21T18:39:27.836106Z",
+  "last_daily_run": "2026-09-21T19:25:21.238258Z",
   "published_today": 1,
-  "lane_rotation_cursor": 5,
+  "lane_rotation_cursor": 7,
   "fallback_mode": false,
   "fallback_reason": null,
   "last_weekly_run": null,
@@ -9,8 +9,8 @@
     "pickleball": 0,
     "boating": 0,
     "saltwater_fishing": 0,
-    "camping_hiking": 6,
-    "hunting": 6,
+    "camping_hiking": 0,
+    "hunting": 0,
     "skiing": 6,
     "freshwater_fishing": 6,
     "golf": 6
@@ -19,8 +19,8 @@
     "pickleball": 0,
     "boating": 0,
     "saltwater_fishing": 0,
-    "camping_hiking": 1,
-    "hunting": 1,
+    "camping_hiking": 0,
+    "hunting": 0,
     "skiing": 1,
     "freshwater_fishing": 1,
     "golf": 1
