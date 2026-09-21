@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6ab17a7154af80850b0273ca",
+  "etsy_url": null,
+  "lane": "freshwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "freshwater_fishing",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Undefeated In The Walleye Wars",
+    "visual_description": "A bold typography-only poster badge on a solid forest green circular background. The main saying 'UNDEFEATED IN THE WALLEYE WARS' is arranged in three stacked lines of large, confident, bold condensed sans lettering in cream, filling the upper two-thirds of the badge with a slight upward arc for swagger. Below it, in a smaller mustard-yellow hand-lettered casual script, sits the supporting tag 'WALLEYE FISHING' as a single flat horizontal line. A thin warm-rust double-ring border frames the whole badge. No illustrated fish, boat, or scene — purely bold stacked type as the entire design, with subtle warm-brown drop shadow behind the largest line for depth and strong contrast against the green backdrop.",
+    "seo_anchor_keyword": "walleye fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "walleye fishing mug",
+    "secondary": [
+      "muskie fishing mug",
+      "trout fishing mug"
+    ],
+    "long_tails": [
+      "custom fishing mug",
+      "personalized fishing mug",
+      "fishing mug for dad",
+      "fishing tournament gift",
+      "fisherman gift ideas"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Fisherman",
+      "holiday": "Father's Day",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "Walleye and muskie fishing mug lead with top autocomplete rank and very low competition, fitting a woodsy freshwater theme, while trout adds species diversity; the long-tails target dad/gift-giving intent with lower saturation for easier ranking.",
+    "degraded": false
+  },
+  "published_at": "2026-09-21T18:43:54.635663Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/freshwater_fishing_20260921T183927836420_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6ab17a7154af80850b0273ca/65216/6310/walleye-fishing-mug-undefeated-in-the-walleye-wars-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6ab17a7154af80850b0273ca/mug_28.png",
+    "output/mockups/6ab17a7154af80850b0273ca/mug_39.png",
+    "output/mockups/6ab17a7154af80850b0273ca/mug_40.png",
+    "output/mockups/6ab17a7154af80850b0273ca/mug_41.png",
+    "output/mockups/6ab17a7154af80850b0273ca/mug_42.png"
+  ]
+}
