@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6ab413088f4a3dfeaf093684",
+  "etsy_url": null,
+  "lane": "hunting",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "hunting",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "My Duck Blind Thinks Of Me Too",
+    "visual_description": "A bold typography-only poster badge on a solid forest green background. The main saying 'MY DUCK BLIND THINKS OF ME TOO' is stacked across the upper two-thirds in large, bold condensed sans lettering rendered in cream, with the words 'MY DUCK BLIND' on one line, 'THINKS OF' on the next, and 'ME TOO' largest and centered below, each line kerned tight for a confident poster feel. A thin mustard rule line separates the saying from the supporting tag 'WATERFOWL HUNTER' set in smaller warm rust bold condensed sans letters just below, both fully baked into the design with no illustrated scene, character, or texture — pure lettering composition. A subtle warm brown border frames the whole badge.",
+    "seo_anchor_keyword": "waterfowl hunter mug"
+  },
+  "keyword_allocation": {
+    "primary": "waterfowl hunter mug",
+    "secondary": [
+      "duck hunting mug",
+      "hunting camp mug"
+    ],
+    "long_tails": [
+      "custom hunting mug",
+      "personalized hunting mug",
+      "funny hunting mug",
+      "turkey hunting gift for man",
+      "elk hunting mug"
+    ],
+    "attributes": {
+      "occasion": "Christmas",
+      "recipient": "Hunter",
+      "holiday": "Christmas",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "waterfowl hunter mug leads with the best score and low competition while directly matching the hunting/woodsy lane, and pairing it with duck and camp hunting terms plus personalization-focused long tails maximizes both relevance and ranking opportunity.",
+    "degraded": false
+  },
+  "published_at": "2026-09-23T17:59:31.066769Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/hunting_20260923T175438846618_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6ab413088f4a3dfeaf093684/65216/6310/waterfowl-hunter-hunting-mug-my-duck-blind-thinks-of-me-too-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6ab413088f4a3dfeaf093684/mug_43.png",
+    "output/mockups/6ab413088f4a3dfeaf093684/mug_44.png",
+    "output/mockups/6ab413088f4a3dfeaf093684/mug_45.png",
+    "output/mockups/6ab413088f4a3dfeaf093684/mug_46.png",
+    "output/mockups/6ab413088f4a3dfeaf093684/mug_47.png"
+  ]
+}
