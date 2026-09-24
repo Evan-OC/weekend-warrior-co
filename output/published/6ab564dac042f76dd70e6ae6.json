@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6ab564dac042f76dd70e6ae6",
+  "etsy_url": null,
+  "lane": "freshwater_fishing",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "freshwater_fishing",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Does My Net Miss Me Too",
+    "visual_description": "A cream (#F4EBD4) circular badge with a warm-brown (#6B4226) inner ring frame, entirely typography-driven with no illustrated scene. The main saying 'DOES MY NET MISS ME TOO' arcs gently across the upper two-thirds in bold hand-lettered casual script mixed with a condensed sans weight, rendered in deep forest-green (#2C5F3F) for strong contrast against the cream. Directly beneath it, a compact supporting tag 'WALLEYE ANGLER' sits in a flat horizontal mustard (#D4A24C) banner using bold condensed sans caps. No net illustration, no fish, no scene — only lettering and a thin decorative rule line.",
+    "seo_anchor_keyword": "walleye fishing mug"
+  },
+  "keyword_allocation": {
+    "primary": "walleye fishing mug",
+    "secondary": [
+      "trout fishing mug",
+      "bass fishing mug"
+    ],
+    "long_tails": [
+      "fishing tournament gift",
+      "fly fishing mug",
+      "custom fishing mug",
+      "personalized fishing mug",
+      "fishing gift for dad"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Dad",
+      "holiday": "Father's Day",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "Walleye fishing mug leads with a strong autocomplete rank and low competition, while trout and bass fishing mugs add complementary species-specific appeal within the woodsy freshwater theme; long tails balance gifting intent (dad, tournament, custom) with lower-competition niche terms.",
+    "degraded": false
+  },
+  "published_at": "2026-09-24T18:00:51.226078Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/freshwater_fishing_20260924T175642859636_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6ab564dac042f76dd70e6ae6/65216/6310/walleye-fishing-mug-does-my-net-miss-me-too-witty-saying-design.jpg?camera_label=front",
+    "output/mockups/6ab564dac042f76dd70e6ae6/mug_44.png",
+    "output/mockups/6ab564dac042f76dd70e6ae6/mug_45.png",
+    "output/mockups/6ab564dac042f76dd70e6ae6/mug_46.png",
+    "output/mockups/6ab564dac042f76dd70e6ae6/mug_47.png",
+    "output/mockups/6ab564dac042f76dd70e6ae6/mug_07.png"
+  ]
+}
