@@ -1,0 +1,53 @@
+{
+  "printify_product_id": "6ab6b75128570436b206270b",
+  "etsy_url": null,
+  "lane": "hunting",
+  "personalization_track": "none",
+  "design_brief": {
+    "lane": "hunting",
+    "palette": "woodsy",
+    "theme": null,
+    "occasion": null,
+    "concept_name": "Thermos of Important Choices",
+    "visual_description": "A small, simply illustrated cartoon thermos with steam curling up sits beside a stack of shotgun shells, both rendered in a bold flat-illustration style with clean black outlines. Below the icon, in a bold condensed sans typeface, the main caption reads 'Waterfowl Hunting Is Full Of Important Choices' in cream (#F4EBD4) lettering with a warm-brown (#6B4226) outline for strong contrast against the forest-green (#2C5F3F) badge background. Beneath that, a smaller supporting line reads 'Waterfowl Hunter' in mustard (#D4A24C) block letters. The badge has a rustic woodsy circular border in warm rust (#B25A3E), with the illustrated thermos-and-shells icon acting as the visual punchline supporting the deadpan joke about trivial gear decisions.",
+    "seo_anchor_keyword": "waterfowl hunter mug"
+  },
+  "keyword_allocation": {
+    "primary": "waterfowl hunter mug",
+    "secondary": [
+      "elk hunting mug",
+      "duck hunting mug"
+    ],
+    "long_tails": [
+      "custom hunting mug",
+      "hunting camp mug",
+      "personalized hunting mug",
+      "turkey hunting gift for man",
+      "funny hunting mug"
+    ],
+    "attributes": {
+      "occasion": "Birthday",
+      "recipient": "Him",
+      "holiday": "Father's Day",
+      "style": "Rustic",
+      "primary_color": "Brown",
+      "secondary_color": "Green",
+      "personalization_type": "Name"
+    },
+    "rationale": "Waterfowl hunter mug leads with the lowest competition and strongest autocomplete signal for the hunting/woodsy lane, while elk and duck hunting mugs add complementary big-game and waterfowl coverage; the long tails balance camp/personalization angles with lower result counts for easier ranking.",
+    "degraded": false
+  },
+  "published_at": "2026-09-25T18:04:59.487900Z",
+  "variant_paths": {},
+  "print_base_path": null,
+  "listing_photo_path": null,
+  "design_path": "output/approved/hunting_20260925T175950356646_approved/design.png",
+  "mockup_image_urls": [
+    "https://images.printify.com/mockup/6ab6b75128570436b206270b/65216/6310/waterfowl-hunter-hunting-mug-thermos-of-important-choices-funny-saying-design.jpg?camera_label=front",
+    "output/mockups/6ab6b75128570436b206270b/mug_09.png",
+    "output/mockups/6ab6b75128570436b206270b/mug_22.png",
+    "output/mockups/6ab6b75128570436b206270b/mug_26.png",
+    "output/mockups/6ab6b75128570436b206270b/mug_28.png",
+    "output/mockups/6ab6b75128570436b206270b/mug_39.png"
+  ]
+}
